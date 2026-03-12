@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academics | Precious Sprouts Schools</title>
+  <meta name="description" content="Explore academic programs at Precious Sprouts Schools: Crèche, Primary, Junior &amp; Senior Secondary with STEM, Islamic studies, Arabic, and boarding.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+  /* Tabs Navigation - centered */
+  .tab-wrap { display: flex; justify-content: center; margin-bottom: 3rem; }
+
+  /* Academic Level Content */
+  .level-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .level-split.reverse .level-img { order: -1; }
+
+  .level-img img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 22px;
+    box-shadow: 0 24px 56px rgba(0,0,0,0.12);
+  }
+  .level-content .level-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1rem;
+  }
+  .level-content h2 { margin: 0; }
+
+  /* Subject chips */
+  .subject-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 1.25rem 0;
+  }
+  .chip {
+    display: inline-block;
+    background: rgba(135,206,235,0.12);
+    border: 1px solid rgba(135,206,235,0.25);
+    color: var(--clr-navy);
+    font-size: .75rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 99px;
+    letter-spacing: .5px;
+  }
+
+  /* Highlights Grid */
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .highlight-card {
+    background: var(--clr-white);
+    border-radius: 18px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.07);
+    border-bottom: 4px solid transparent;
+    transition: all var(--t-normal);
+  }
+  .highlight-card:hover { transform: translateY(-6px); border-bottom-color: var(--clr-gold); }
+  .highlight-card .hi-icon { font-size: 2.5rem; margin-bottom: .75rem; display: block; }
+  .highlight-card h4 { color: var(--clr-navy); font-size: 1rem; margin-bottom: .3rem; }
+  .highlight-card p  { font-size: .82rem; }
+
+  /* Boarding banner */
+  .boarding-banner {
+    background: linear-gradient(135deg, var(--clr-navy) 0%, #003d5c 100%);
+    border-radius: 24px;
+    padding: 3.5rem;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    margin-top: 3.5rem;
+  }
+  .boarding-banner::before {
+    content: '🏠';
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10rem;
+    opacity: .06;
+  }
+  .boarding-banner h2 { color: white; margin-bottom: 1rem; }
+  .boarding-banner p  { color: rgba(255,255,255,0.65); }
+  .boarding-features {
+    display: grid;
+    gap: 10px;
+  }
+  .boarding-feat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255,255,255,0.8);
+    font-size: .88rem;
+    font-weight: 500;
+  }
+  .boarding-feat-check {
+    width: 22px; height: 22px;
+    background: var(--clr-gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .7rem;
+    color: var(--clr-navy-dark);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 1024px) {
+    .level-split { grid-template-columns: 1fr; gap: 3rem; }
+    .level-split.reverse .level-img { order: 0; }
+    .highlights-grid { grid-template-columns: 1fr 1fr; }
+    .boarding-banner { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    .highlights-grid { grid-template-columns: 1fr; }
+  }
+  </style>
+</head>
+<body>
+
+<a href="https://wa.me/2348060089905" class="wa-fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<header>
+  <div class="container nav-container">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🌱</div>
+      <div class="logo-text-wrap">
+        <span class="logo-name">Precious Sprouts</span>
+        <span class="logo-sub">Schools · إكتساب العلم</span>
+      </div>
+    </a>
+    <button class="menu-toggle" aria-label="Toggle Navigation"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="academics.html" class="active">Academics</a>
+      <a href="admissions.html">Admissions</a>
+      <a href="student-life.html">Student Life</a>
+      <a href="news.html">News</a>
+      <a href="contact.html">Contact</a>
+      <a href="admissions.html" class="btn-apply">Apply Now ↗</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Page Banner -->
+<section class="page-banner">
+  <div class="arch-left"></div>
+  <div class="arch-right"></div>
+  <div class="container page-banner-inner">
+    <span class="section-label">What We Teach</span>
+    <h1>Academic Programs</h1>
+    <p class="breadcrumb"><a href="index.html">Home</a> / Academics</p>
+  </div>
+</section>
+
+<!-- Tabs -->
+<section class="bg-ivory" data-tabs>
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Choose a Level</span>
+      <h2>Education at Every Stage</h2>
+      <p>Explore each level of our comprehensive, faith-integrated, and globally competitive curriculum.</p>
+    </div>
+
+    <div class="tab-wrap">
+      <div class="tab-nav" role="tablist">
+        <button class="tab-btn active" data-tab="tab-creche" role="tab">Crèche &amp; Nursery</button>
+        <button class="tab-btn" data-tab="tab-primary" role="tab">Primary</button>
+        <button class="tab-btn" data-tab="tab-jss" role="tab">Junior Secondary</button>
+        <button class="tab-btn" data-tab="tab-sss" role="tab">Senior Secondary</button>
+      </div>
+    </div>
+
+    <!-- Crèche Tab -->
+    <div class="tab-panel active" id="tab-creche">
+      <div class="level-split reveal">
+        <div class="level-content">
+          <div class="level-header">
+            <h2>Crèche &amp; Nursery</h2>
+            <span class="level-badge">Ages 1–5</span>
+          </div>
+          <p>Our early childhood programme lays the critical foundation for lifelong learning. Recognising that children at this stage learn best through exploration and play, we employ a vibrant, Montessori-inspired curriculum infused with Islamic values from day one.</p>
+          <div class="subject-chips">
+            <span class="chip">Play-Based Learning</span>
+            <span class="chip">Quran Stories</span>
+            <span class="chip">Early Phonics</span>
+            <span class="chip">Numeracy Foundations</span>
+            <span class="chip">Social Skills</span>
+            <span class="chip">Arts &amp; Crafts</span>
+            <span class="chip">Arabic Basics</span>
+          </div>
+          <ul class="check-list">
+            <li><strong>Early Childhood Development:</strong> Fostering cognitive, motor, and social skills in a highly nurturing Islamic environment.</li>
+            <li><strong>Play-Based Learning:</strong> Abstract concepts introduced through guided play, Islamic stories, music, and storytelling.</li>
+            <li><strong>Quran &amp; Arabic:</strong> Age-appropriate introduction to Quran recitation and Arabic letters from age 3.</li>
+            <li><strong>Foundational Literacy:</strong> Phonics and early reading to build confidence before Primary.</li>
+          </ul>
+          <a href="admissions.html" class="btn btn-primary mt-3">Apply for Crèche/Nursery</a>
+        </div>
+        <div class="level-img">
+          <img src="https://images.unsplash.com/photo-1587739506698-38ee0d3ea6fe?q=80&w=1200&auto=format&fit=crop" alt="Young children in play-based learning">
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary Tab -->
+    <div class="tab-panel" id="tab-primary">
+      <div class="level-split reverse reveal">
+        <div class="level-content">
+          <div class="level-header">
+            <h2>Primary School</h2>
+            <span class="level-badge">Ages 6–11</span>
+          </div>
+          <p>In the primary section, we build upon foundational skills through a rich, integrated curriculum that balances rigorous academics with creative exploration. Students develop strong analytical skills, a love for learning, and deep Islamic character.</p>
+          <div class="subject-chips">
+            <span class="chip">Mathematics</span>
+            <span class="chip">English Language</span>
+            <span class="chip">Basic Science</span>
+            <span class="chip">Social Studies</span>
+            <span class="chip">Islamic Studies</span>
+            <span class="chip">Arabic</span>
+            <span class="chip">Yoruba/Hausa</span>
+            <span class="chip">Computer Studies</span>
+            <span class="chip">Creative Arts</span>
+          </div>
+          <ul class="check-list">
+            <li><strong>Core Academic Subjects:</strong> Strong emphasis on Mathematics, English, Basic Sciences, and Social Studies.</li>
+            <li><strong>Creativity &amp; Discovery:</strong> Art, music, and digital literacy to encourage innovative thinking.</li>
+            <li><strong>Multilingual:</strong> English, Yoruba/Hausa, and Arabic classes embedded in the timetable.</li>
+            <li><strong>Continuous Assessment:</strong> Regular evaluations to track progress and provide personalised support.</li>
+          </ul>
+          <a href="admissions.html" class="btn btn-primary mt-3">Apply for Primary</a>
+        </div>
+        <div class="level-img">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1200&auto=format&fit=crop" alt="Primary school students studying">
+        </div>
+      </div>
+    </div>
+
+    <!-- JSS Tab -->
+    <div class="tab-panel" id="tab-jss">
+      <div class="level-split reveal">
+        <div class="level-content">
+          <div class="level-header">
+            <h2>Junior Secondary</h2>
+            <span class="level-badge">Ages 12–14 | Boarding</span>
+          </div>
+          <p>The Junior Secondary marks a significant transition phase. We focus on deepening academic knowledge while strongly emphasising leadership, critical thinking, and personal responsibility. Boarding is available with a structured, safe, and enriching residential programme.</p>
+          <div class="subject-chips">
+            <span class="chip">Mathematics</span>
+            <span class="chip">English</span>
+            <span class="chip">Basic Technology</span>
+            <span class="chip">Business Studies</span>
+            <span class="chip">Islamic Studies</span>
+            <span class="chip">Arabic</span>
+            <span class="chip">Civic Education</span>
+            <span class="chip">Computer Science</span>
+            <span class="chip">Agricultural Science</span>
+          </div>
+          <ul class="check-list">
+            <li><strong>BECE Preparation:</strong> Comprehensive preparation for the Basic Education Certificate Examination.</li>
+            <li><strong>Leadership &amp; Responsibility:</strong> Prefect system, class roles, and club leadership to build integrity.</li>
+            <li><strong>Critical Thinking:</strong> Projects, debates, science experiments, and analytical learning.</li>
+            <li><strong>Boarding Programme:</strong> Secure, structured, and supervised residential living for JSS boarders.</li>
+          </ul>
+          <a href="admissions.html" class="btn btn-primary mt-3">Apply for JSS</a>
+        </div>
+        <div class="level-img">
+          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop" alt="Junior secondary students in class discussion">
+        </div>
+      </div>
+    </div>
+
+    <!-- SSS Tab -->
+    <div class="tab-panel" id="tab-sss">
+      <div class="level-split reverse reveal">
+        <div class="level-content">
+          <div class="level-header">
+            <h2>Senior Secondary</h2>
+            <span class="level-badge">Ages 15–18 | Boarding</span>
+          </div>
+          <p>Our Senior Secondary programme is tailored for pre-university readiness. We equip students not just to excel in WAEC/NECO, but to seamlessly transition into global higher education and careers with confidence, values, and the skills of the 21st century.</p>
+          <div class="subject-chips">
+            <span class="chip">Sciences (Phy/Chem/Bio)</span>
+            <span class="chip">Mathematics</span>
+            <span class="chip">English</span>
+            <span class="chip">Economics</span>
+            <span class="chip">Government</span>
+            <span class="chip">Islamic Studies</span>
+            <span class="chip">Arabic</span>
+            <span class="chip">ICT</span>
+            <span class="chip">Commerce</span>
+            <span class="chip">Literature</span>
+          </div>
+          <ul class="check-list">
+            <li><strong>WAEC/NECO Excellence:</strong> Intensive coaching, mock exams, and subject mastery tracking.</li>
+            <li><strong>Subject Streaming:</strong> Science, Arts, and Commercial tracks with expert career counselling.</li>
+            <li><strong>University Readiness:</strong> JAMB preparation, scholarship guidance, and tertiary transition support.</li>
+            <li><strong>Boarding Programme:</strong> Premium, secure boarding with structured study periods, counselling, and recreation.</li>
+          </ul>
+          <a href="admissions.html" class="btn btn-primary mt-3">Apply for SSS</a>
+        </div>
+        <div class="level-img">
+          <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200&auto=format&fit=crop" alt="Senior secondary students preparing for exams">
+        </div>
+      </div>
+    </div>
+
+    <!-- Boarding Banner -->
+    <div class="boarding-banner reveal">
+      <div>
+        <span class="section-label">For JSS &amp; SSS Students</span>
+        <h2>Safe, Structured Boarding</h2>
+        <p>Our boarding programme provides a home away from home — structured study halls, Quran circles, sports, and supervised recreation in a safe, Islamic environment.</p>
+        <a href="admissions.html" class="btn btn-gold mt-2">Enquire About Boarding</a>
+      </div>
+      <div class="boarding-features">
+        <div class="boarding-feat"><div class="boarding-feat-check">✓</div> 24/7 security and supervision</div>
+        <div class="boarding-feat"><div class="boarding-feat-check">✓</div> Structured study periods daily</div>
+        <div class="boarding-feat"><div class="boarding-feat-check">✓</div> Halal meals &amp; dietary care</div>
+        <div class="boarding-feat"><div class="boarding-feat-check">✓</div> Quran &amp; Tahajjud circles</div>
+        <div class="boarding-feat"><div class="boarding-feat-check">✓</div> Sports &amp; recreational activities</div>
+        <div class="boarding-feat"><div class="boarding-feat-check">✓</div> Counselling &amp; pastoral care</div>
+        <div class="boarding-feat"><div class="boarding-feat-check">✓</div> Parent communication system</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Special Programs Highlights -->
+<section class="bg-gray">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Special Focus Areas</span>
+      <h2>What Sets Us Apart</h2>
+      <p>Beyond the standard curriculum, we invest in enrichments that make Precious Sprouts graduates truly stand out.</p>
+    </div>
+    <div class="highlights-grid">
+      <div class="highlight-card reveal">
+        <span class="hi-icon">💻</span>
+        <h4>Computer &amp; STEM Lab</h4>
+        <p>Modern computer lab with internet access, coding tools, and science lab for hands-on experiments from Primary upwards.</p>
+      </div>
+      <div class="highlight-card reveal reveal-delay-1">
+        <span class="hi-icon">🕌</span>
+        <h4>Islamic Studies &amp; Arabic</h4>
+        <p>Quran memorisation, Tafseer, Hadith studies, and full Arabic language programmes integrated across all levels.</p>
+      </div>
+      <div class="highlight-card reveal reveal-delay-2">
+        <span class="hi-icon">🌍</span>
+        <h4>Multilingual Programme</h4>
+        <p>English, Yoruba, Hausa, and Arabic — building truly multilingual graduates ready for a globalised world.</p>
+      </div>
+      <div class="highlight-card reveal reveal-delay-3">
+        <span class="hi-icon">🔬</span>
+        <h4>Project-Based Learning</h4>
+        <p>Real-world project challenges, science fairs, and creative problem-solving incorporated into the weekly timetable.</p>
+      </div>
+      <div class="highlight-card reveal reveal-delay-4">
+        <span class="hi-icon">🏆</span>
+        <h4>Competitions &amp; Awards</h4>
+        <p>Inter-school Olympiads, spelling bees, debate contests, and cultural festivals celebrating every talent.</p>
+      </div>
+      <div class="highlight-card reveal reveal-delay-5">
+        <span class="hi-icon">🌱</span>
+        <h4>Green Earth &amp; Eco Club</h4>
+        <p>Environmental stewardship, school garden, recycling drives, and nature awareness as part of our school culture.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand footer-col">
+        <div class="logo" style="margin-bottom:1rem;">
+          <div class="logo-icon">🌱</div>
+          <div class="logo-text-wrap">
+            <span class="logo-name">Precious Sprouts</span>
+            <span class="logo-sub">Schools · إكتساب العلم</span>
+          </div>
+        </div>
+        <p>"Sprouting Graciously" — Providing qualitative, modern, and morally sound education for the leaders of tomorrow.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Twitter/X">X</a>
+          <a href="https://wa.me/2348060089905" aria-label="WhatsApp" target="_blank">WA</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="about.html">→ About Us</a></li>
+          <li><a href="academics.html">→ Academics</a></li>
+          <li><a href="admissions.html">→ Admissions</a></li>
+          <li><a href="student-life.html">→ Student Life</a></li>
+          <li><a href="faculty.html">→ Faculty &amp; Staff</a></li>
+          <li><a href="gallery.html">→ Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>53, Oduduwa Street, Governor Road, Ikotun, Lagos</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92l-.08 2z"/></svg>
+          <a href="tel:+2348060089905">08060089905</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:temi2teach@gmail.com">temi2teach@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-col footer-newsletter">
+        <h4>Stay Updated</h4>
+        <p style="color:rgba(255,255,255,0.5);font-size:.85rem;">Get school news, term dates &amp; announcements.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault();">
+          <input type="email" placeholder="Your email address" aria-label="Email for newsletter">
+          <button type="submit">GO</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <script>document.write(new Date().getFullYear())</script> Precious Sprouts Schools. All rights reserved.</p>
+      <div style="display:flex;gap:1.5rem;"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

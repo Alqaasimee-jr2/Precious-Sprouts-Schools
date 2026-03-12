@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Calendar | Precious Sprouts Schools</title>
+  <meta name="description" content="View the academic calendar for Precious Sprouts Schools — term dates, holidays, examinations, and events.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+  /* Term Cards */
+  .term-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin-top:3rem; }
+  .term-card { background:var(--clr-white); border-radius:20px; overflow:hidden; box-shadow:0 10px 32px rgba(0,0,0,0.07); }
+  .term-card-header { padding:1.5rem; color:white; position:relative; }
+  .term-card-header h3 { color:white; margin:0; font-size:1.1rem; }
+  .term-card-header span { color:rgba(255,255,255,.7); font-size:.78rem; }
+  .term-1 .term-card-header { background:linear-gradient(135deg,var(--clr-navy),var(--clr-navy-light)); }
+  .term-2 .term-card-header { background:linear-gradient(135deg,var(--clr-green),var(--clr-green-light)); }
+  .term-3 .term-card-header { background:linear-gradient(135deg,var(--clr-gold-dark),var(--clr-gold)); }
+  .term-card-body { padding:1.25rem 1.5rem; }
+  .cal-event { display:flex; align-items:flex-start; gap:10px; padding:.6rem 0; border-bottom:1px dashed var(--clr-gray); }
+  .cal-event:last-child { border-bottom:none; }
+  .cal-date { background:var(--clr-gray); border-radius:8px; padding:4px 10px; font-size:.72rem; font-weight:700; color:var(--clr-navy); white-space:nowrap; flex-shrink:0; }
+  .cal-text { font-size:.82rem; color:var(--clr-text); }
+  .cal-tag { display:inline-block; font-size:.65rem; font-weight:700; padding:2px 8px; border-radius:99px; margin-left:6px; vertical-align:middle; }
+  .tag-exam { background:rgba(212,175,55,.15); color:var(--clr-gold-dark); }
+  .tag-holiday { background:rgba(34,139,34,.12); color:var(--clr-green); }
+  .tag-event { background:rgba(0,51,102,.08); color:var(--clr-navy); }
+  .tag-islamic { background:rgba(135,206,235,.2); color:var(--clr-sky-dark); }
+  @media (max-width:1024px) { .term-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<a href="https://wa.me/2348060089905" class="wa-fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+<header>
+  <div class="container nav-container">
+    <a href="index.html" class="logo"><div class="logo-icon">🌱</div><div class="logo-text-wrap"><span class="logo-name">Precious Sprouts</span><span class="logo-sub">Schools · إكتساب العلم</span></div></a>
+    <button class="menu-toggle" aria-label="Toggle Navigation"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="mainNav">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="academics.html">Academics</a>
+      <a href="admissions.html">Admissions</a><a href="student-life.html">Student Life</a>
+      <a href="news.html">News</a><a href="contact.html">Contact</a>
+      <a href="admissions.html" class="btn-apply">Apply Now ↗</a>
+    </nav>
+  </div>
+</header>
+<section class="page-banner">
+  <div class="arch-left"></div><div class="arch-right"></div>
+  <div class="container page-banner-inner">
+    <span class="section-label">Plan Ahead</span>
+    <h1>School Calendar 2024/2025</h1>
+    <p class="breadcrumb"><a href="index.html">Home</a> / School Calendar</p>
+  </div>
+</section>
+<section class="bg-ivory">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Academic Year</span>
+      <h2>Term Dates &amp; Key Events</h2>
+      <p>All term dates, examinations, Islamic observances, public holidays, and school events for the 2024/2025 academic year.</p>
+    </div>
+    <!-- Legend -->
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:2rem;">
+      <span class="cal-tag tag-exam" style="font-size:.8rem;padding:5px 14px;">📝 Examinations</span>
+      <span class="cal-tag tag-holiday" style="font-size:.8rem;padding:5px 14px;">🌿 Holidays</span>
+      <span class="cal-tag tag-event" style="font-size:.8rem;padding:5px 14px;">🎊 School Events</span>
+      <span class="cal-tag tag-islamic" style="font-size:.8rem;padding:5px 14px;">🌙 Islamic Observances</span>
+    </div>
+    <div class="term-grid">
+      <!-- Term 1 -->
+      <div class="term-card term-1 reveal">
+        <div class="term-card-header"><h3>First Term</h3><span>September 2024 – December 2024</span></div>
+        <div class="term-card-body">
+          <div class="cal-event"><span class="cal-date">Sept 9</span><span class="cal-text">Academic Session Resumes <span class="cal-tag tag-event">Event</span></span></div>
+          <div class="cal-event"><span class="cal-date">Sept 20</span><span class="cal-text">Mawlid an-Nabi Celebration <span class="cal-tag tag-islamic">Islamic</span></span></div>
+          <div class="cal-event"><span class="cal-date">Oct 1</span><span class="cal-text">Independence Day Holiday <span class="cal-tag tag-holiday">Holiday</span></span></div>
+          <div class="cal-event"><span class="cal-date">Oct 18</span><span class="cal-text">Mid-Term Break (1 week) <span class="cal-tag tag-holiday">Holiday</span></span></div>
+          <div class="cal-event"><span class="cal-date">Nov 4–15</span><span class="cal-text">First Term Continuous Assessment <span class="cal-tag tag-exam">Exam</span></span></div>
+          <div class="cal-event"><span class="cal-date">Nov 22</span><span class="cal-text">Parents Open Day &amp; Prize Giving <span class="cal-tag tag-event">Event</span></span></div>
+          <div class="cal-event"><span class="cal-date">Dec 6</span><span class="cal-text">First Term Examination Begins <span class="cal-tag tag-exam">Exam</span></span></div>
+          <div class="cal-event"><span class="cal-date">Dec 20</span><span class="cal-text">First Term Ends / Vacation Begins <span class="cal-tag tag-holiday">Holiday</span></span></div>
+        </div>
+      </div>
+      <!-- Term 2 -->
+      <div class="term-card term-2 reveal reveal-delay-1">
+        <div class="term-card-header"><h3>Second Term</h3><span>January 2025 – March 2025</span></div>
+        <div class="term-card-body">
+          <div class="cal-event"><span class="cal-date">Jan 6</span><span class="cal-text">Second Term Resumes <span class="cal-tag tag-event">Event</span></span></div>
+          <div class="cal-event"><span class="cal-date">Jan 10</span><span class="cal-text">Inter-House Sports Preparations Begin <span class="cal-tag tag-event">Event</span></span></div>
+          <div class="cal-event"><span class="cal-date">Feb 7</span><span class="cal-text">Mid-Term Break <span class="cal-tag tag-holiday">Holiday</span></span></div>
+          <div class="cal-event"><span class="cal-date">Feb 14</span><span class="cal-text">Inter-House Sports Day <span class="cal-tag tag-event">Event</span></span></div>
+          <div class="cal-event"><span class="cal-date">Mar 1–10</span><span class="cal-text">Ramadan Tarbiyah Programme <span class="cal-tag tag-islamic">Islamic</span></span></div>
+          <div class="cal-event"><span class="cal-date">Mar 14–25</span><span class="cal-text">Second Term Examinations <span class="cal-tag tag-exam">Exam</span></span></div>
+          <div class="cal-event"><span class="cal-date">Mar 28</span><span class="cal-text">Eid al-Fitr Break Begins <span class="cal-tag tag-islamic">Islamic</span></span></div>
+          <div class="cal-event"><span class="cal-date">Apr 4</span><span class="cal-text">Second Term Ends <span class="cal-tag tag-holiday">Holiday</span></span></div>
+        </div>
+      </div>
+      <!-- Term 3 -->
+      <div class="term-card term-3 reveal reveal-delay-2">
+        <div class="term-card-header"><h3>Third Term</h3><span>April 2025 – July 2025</span></div>
+        <div class="term-card-body">
+          <div class="cal-event"><span class="cal-date">Apr 22</span><span class="cal-text">Third Term Resumes <span class="cal-tag tag-event">Event</span></span></div>
+          <div class="cal-event"><span class="cal-date">May 1</span><span class="cal-text">Workers' Day Holiday <span class="cal-tag tag-holiday">Holiday</span></span></div>
+          <div class="cal-event"><span class="cal-date">May 29</span><span class="cal-text">Democracy Day Holiday <span class="cal-tag tag-holiday">Holiday</span></span></div>
+          <div class="cal-event"><span class="cal-date">June 6</span><span class="cal-text">Mid-Term Break <span class="cal-tag tag-holiday">Holiday</span></span></div>
+          <div class="cal-event"><span class="cal-date">June 6</span><span class="cal-text">Eid al-Adha Holiday <span class="cal-tag tag-islamic">Islamic</span></span></div>
+          <div class="cal-event"><span class="cal-date">June 30–Jul 11</span><span class="cal-text">Third Term Examinations <span class="cal-tag tag-exam">Exam</span></span></div>
+          <div class="cal-event"><span class="cal-date">Jul 14</span><span class="cal-text">Graduation &amp; Prize Giving <span class="cal-tag tag-event">Event</span></span></div>
+          <div class="cal-event"><span class="cal-date">Jul 18</span><span class="cal-text">Long Vacation Begins <span class="cal-tag tag-holiday">Holiday</span></span></div>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--clr-muted);font-size:.82rem;margin-top:2rem;">* Dates are subject to revision. Please follow our WhatsApp announcements for real-time updates. <a href="https://wa.me/2348060089905" style="color:var(--clr-gold);font-weight:700;">Join the broadcast →</a></p>
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand footer-col"><div class="logo" style="margin-bottom:1rem;"><div class="logo-icon">🌱</div><div class="logo-text-wrap"><span class="logo-name">Precious Sprouts</span><span class="logo-sub">Schools · إكتساب العلم</span></div></div><p>"Sprouting Graciously"</p><div class="social-links"><a href="#" aria-label="Facebook">FB</a><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="Twitter/X">X</a><a href="https://wa.me/2348060089905" target="_blank">WA</a></div></div>
+      <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="about.html">→ About Us</a></li><li><a href="academics.html">→ Academics</a></li><li><a href="admissions.html">→ Admissions</a></li><li><a href="student-life.html">→ Student Life</a></li><li><a href="gallery.html">→ Gallery</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><div class="footer-contact-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92l-.08 2z"/></svg><a href="tel:+2348060089905">08060089905</a></div></div>
+      <div class="footer-col footer-newsletter"><h4>Stay Updated</h4><form class="newsletter-form" onsubmit="event.preventDefault();"><input type="email" placeholder="Your email address"><button type="submit">GO</button></form></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; <script>document.write(new Date().getFullYear())</script> Precious Sprouts Schools. All rights reserved.</p></div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

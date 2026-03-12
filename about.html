@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Precious Sprouts Schools</title>
+  <meta name="description" content="Discover the story, mission, vision, ethos and values behind Precious Sprouts Schools — an Islamic Nigerian school in Ikotun, Lagos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+  /* Story Section */
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .story-img-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 14px;
+  }
+  .story-img-grid img {
+    border-radius: 14px;
+    width: 100%;
+    object-fit: cover;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+  }
+  .story-img-grid img:first-child {
+    grid-column: 1 / -1;
+    height: 280px;
+  }
+  .story-img-grid img:not(:first-child) { height: 170px; }
+
+  /* Mission Vision */
+  .mv-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+  .mv-card {
+    background: var(--clr-white);
+    border-radius: 20px;
+    padding: 2.5rem;
+    text-align: center;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.07);
+    border-top: 4px solid var(--clr-gold);
+    transition: transform var(--t-normal);
+  }
+  .mv-card:hover { transform: translateY(-6px); }
+  .mv-icon { font-size: 3rem; margin-bottom: 1rem; display: block; }
+  .mv-card h3 { color: var(--clr-navy); margin-bottom: .75rem; }
+
+  /* Values */
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .value-card {
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+    padding: 2.2rem 1.5rem;
+    text-align: center;
+    transition: all var(--t-normal);
+    cursor: default;
+  }
+  .value-card:hover {
+    background: rgba(212,175,55,0.12);
+    border-color: rgba(212,175,55,0.25);
+    transform: translateY(-6px);
+  }
+  .value-card .value-icon { font-size: 2.6rem; margin-bottom: 1rem; display: block; }
+  .value-card h3 { color: var(--clr-gold); font-size: 1.1rem; margin-bottom: .5rem; }
+  .value-card p  { color: rgba(255,255,255,0.6); font-size: .84rem; margin: 0; }
+
+  /* Leadership */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+  .team-card {
+    background: var(--clr-white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 32px rgba(0,0,0,0.08);
+    text-align: center;
+    transition: transform var(--t-normal), box-shadow var(--t-normal);
+  }
+  .team-card:hover { transform: translateY(-6px); box-shadow: 0 24px 56px rgba(0,0,0,0.12); }
+  .team-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+  }
+  .team-body { padding: 1.5rem; }
+  .team-body h4 { font-size: 1.05rem; color: var(--clr-navy); margin-bottom: .2rem; }
+  .team-body span { font-size: .8rem; color: var(--clr-gold); font-weight: 600; letter-spacing: .5px; }
+  .team-body p { font-size: .83rem; margin-top: .5rem; }
+
+  @media (max-width: 1024px) {
+    .story-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .values-grid { grid-template-columns: 1fr 1fr; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .mv-grid { grid-template-columns: 1fr; }
+    .values-grid { grid-template-columns: 1fr 1fr; }
+    .team-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .values-grid { grid-template-columns: 1fr; }
+  }
+  </style>
+</head>
+<body>
+
+<a href="https://wa.me/2348060089905" class="wa-fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<header>
+  <div class="container nav-container">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🌱</div>
+      <div class="logo-text-wrap">
+        <span class="logo-name">Precious Sprouts</span>
+        <span class="logo-sub">Schools · إكتساب العلم</span>
+      </div>
+    </a>
+    <button class="menu-toggle" aria-label="Toggle Navigation"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About</a>
+      <a href="academics.html">Academics</a>
+      <a href="admissions.html">Admissions</a>
+      <a href="student-life.html">Student Life</a>
+      <a href="news.html">News</a>
+      <a href="contact.html">Contact</a>
+      <a href="admissions.html" class="btn-apply">Apply Now ↗</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Page Banner -->
+<section class="page-banner">
+  <div class="arch-left"></div>
+  <div class="arch-right"></div>
+  <div class="container page-banner-inner">
+    <span class="section-label">Who We Are</span>
+    <h1>About Our School</h1>
+    <p class="breadcrumb"><a href="index.html">Home</a> / About Us</p>
+  </div>
+</section>
+
+<!-- Our Story -->
+<section class="bg-ivory">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-img-grid reveal-left">
+        <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=1200&auto=format&fit=crop" alt="Students learning together at Precious Sprouts">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=800&auto=format&fit=crop" alt="Classroom activities">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=800&auto=format&fit=crop" alt="Students engaged in learning">
+      </div>
+      <div class="reveal-right">
+        <span class="section-label">Our Origin</span>
+        <div class="gold-divider gold-divider-left mt-1"></div>
+        <h2>Our Story &amp; History</h2>
+        <p>
+          Located in the heart of Ikotun, Lagos at 53 Oduduwa Street, Governor Road, Precious Sprouts Schools 
+          was founded with a deep passion for qualitative, Islamic-rooted, and accessible education. 
+          Our journey began with a vision: to create a sacred, nurturing haven where young minds — 
+          diverse, multilingual, and full of potential — could be guided to reach their fullest potential.
+        </p>
+        <p>
+          Over the years, we have grown from a modest nursery into a fully consolidated institution 
+          serving Crèche, Primary, Junior and Senior Secondary students, with boarding facilities 
+          designed for the comfort and development of our secondary students.
+        </p>
+        <p>
+          At Precious Sprouts, we don't just teach — we inspire, we mentor, and we make young 
+          leaders. Every student who walks through our gates is a sprout; it is our sacred calling to 
+          water them with knowledge, faith, and love until they rise and flourish.
+        </p>
+        <div class="quote-highlight mt-3">
+          <p>"Our mission is to partner with parents in preparing competent, responsible, and independent lifelong learners rooted in Islamic values and African pride."</p>
+          <cite>— Madam Gbadamosi-Falade, Head of School</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="bg-gray">
+  <div class="container text-center">
+    <span class="section-label">Direction &amp; Purpose</span>
+    <div class="gold-divider mt-1"></div>
+    <h2 style="margin-top:.75rem;">Our Mission &amp; Vision</h2>
+    <p style="font-size:1.1rem;color:var(--clr-navy);font-weight:600;margin:.5rem auto 0;max-width:500px;">School Motto: "Sprouting Graciously" — إنبات بكل رقي</p>
+
+    <div class="mv-grid">
+      <div class="mv-card reveal">
+        <span class="mv-icon">🌟</span>
+        <h3>Our Vision</h3>
+        <p>To be the premier Islamic educational institution in Lagos, recognized nationally for producing well-rounded, innovative, morally grounded, and globally competitive leaders who excel in every sphere of life.</p>
+      </div>
+      <div class="mv-card reveal reveal-delay-1">
+        <span class="mv-icon">🎯</span>
+        <h3>Our Mission</h3>
+        <p>To provide a highly conducive, safe, and inspiring learning environment where skilled educators use modern Islamic pedagogical approaches to nurture academic excellence and exceptional character in every student.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Core Values -->
+<section class="bg-navy islamic-pattern" style="padding:90px 0;">
+  <div class="container text-center">
+    <span class="section-label">What Guides Us</span>
+    <div class="gold-divider mt-1"></div>
+    <h2 style="color:white;margin-top:.75rem;">Our Core Values</h2>
+    <p style="color:rgba(255,255,255,0.6);max-width:580px;margin:0 auto 0;">The fundamental beliefs that guide our daily operations, teaching, and every interaction at Precious Sprouts.</p>
+
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <span class="value-icon">⚖️</span>
+        <h3>Discipline (Inzibat)</h3>
+        <p>Self-control, responsibility, and ordered conduct in all aspects of school life.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-1">
+        <span class="value-icon">📚</span>
+        <h3>Excellence (Itqan)</h3>
+        <p>Pursuing the highest standards of learning — academically and spiritually.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-2">
+        <span class="value-icon">🌱</span>
+        <h3>Character (Akhlaq)</h3>
+        <p>Growing integrity, empathy, and strong Islamic morals in every environment.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-3">
+        <span class="value-icon">🛡️</span>
+        <h3>Safety (Aman)</h3>
+        <p>Ensuring a physically, spiritually, and emotionally secure space for all learners.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Leadership Team -->
+<section class="bg-ivory">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Our People</span>
+      <h2>School Leadership</h2>
+      <p>Guided by dedicated professionals who are passionate about every child's success.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <img class="team-img" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop" alt="Head of School - Madam Gbadamosi-Falade">
+        <div class="team-body">
+          <h4>Madam Gbadamosi-Falade</h4>
+          <span>Head of School</span>
+          <p>15+ years of nurturing academic excellence and Islamic character development across all school levels.</p>
+        </div>
+      </div>
+      <div class="team-card reveal reveal-delay-1">
+        <img class="team-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=800&auto=format&fit=crop" alt="Academic Director">
+        <div class="team-body">
+          <h4>Dr. Ibrahim Al-Hassan</h4>
+          <span>Academic Director</span>
+          <p>Spearheads curriculum innovation blending Nigerian national standards with international best practices.</p>
+        </div>
+      </div>
+      <div class="team-card reveal reveal-delay-2">
+        <img class="team-img" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=800&auto=format&fit=crop" alt="Head of Islamic Studies">
+        <div class="team-body">
+          <h4>Ustadha Khadijah Bello</h4>
+          <span>Head of Islamic Studies</span>
+          <p>Oversees the integration of Quran, Arabic, and Tarbiyah across all departments and boarding programmes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section reveal" style="position:relative;background:linear-gradient(135deg,var(--clr-navy-dark),var(--clr-navy));padding:80px 0;text-align:center;overflow:hidden;">
+  <div class="container" style="position:relative;z-index:1;">
+    <h2 style="color:white;">See Our School in Person</h2>
+    <p style="color:rgba(255,255,255,0.7);margin:0 auto 2rem;max-width:500px;">Schedule a tour today and meet the team that will be shaping your child's future.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="contact.html" class="btn btn-gold">Book a School Visit</a>
+      <a href="admissions.html" class="btn btn-outline-white">Apply for Admission</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand footer-col">
+        <div class="logo" style="margin-bottom:1rem;">
+          <div class="logo-icon">🌱</div>
+          <div class="logo-text-wrap">
+            <span class="logo-name">Precious Sprouts</span>
+            <span class="logo-sub">Schools · إكتساب العلم</span>
+          </div>
+        </div>
+        <p>"Sprouting Graciously" — Providing qualitative, modern, and morally sound education for the leaders of tomorrow.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Twitter/X">X</a>
+          <a href="https://wa.me/2348060089905" aria-label="WhatsApp" target="_blank">WA</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="about.html">→ About Us</a></li>
+          <li><a href="academics.html">→ Academics</a></li>
+          <li><a href="admissions.html">→ Admissions</a></li>
+          <li><a href="student-life.html">→ Student Life</a></li>
+          <li><a href="faculty.html">→ Faculty &amp; Staff</a></li>
+          <li><a href="gallery.html">→ Gallery</a></li>
+          <li><a href="news.html">→ News &amp; Events</a></li>
+          <li><a href="calendar.html">→ School Calendar</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>53, Oduduwa Street, Governor Road, Ikotun, Lagos</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92l-.08 2z"/></svg>
+          <a href="tel:+2348060089905">08060089905</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:temi2teach@gmail.com">temi2teach@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-col footer-newsletter">
+        <h4>Stay Updated</h4>
+        <p style="color:rgba(255,255,255,0.5);font-size:.85rem;">Get school news, term dates &amp; announcements.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault();">
+          <input type="email" placeholder="Your email address" aria-label="Email for newsletter">
+          <button type="submit">GO</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <script>document.write(new Date().getFullYear())</script> Precious Sprouts Schools. All rights reserved.</p>
+      <div style="display:flex;gap:1.5rem;">
+        <a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="contact.html">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

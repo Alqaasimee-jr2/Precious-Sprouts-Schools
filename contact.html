@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Precious Sprouts Schools</title>
+  <meta name="description" content="Contact Precious Sprouts Schools in Ikotun, Lagos. Find our location, phone number, email and send us a message or chat on WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+  /* Contact Layout */
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 3rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+
+  .contact-info-col {}
+  .contact-card {
+    background: var(--clr-white);
+    border-radius: 18px;
+    padding: 1.75rem;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.07);
+    margin-bottom: 1.25rem;
+    border-left: 4px solid var(--clr-gold);
+  }
+  .contact-card h3 {
+    color: var(--clr-navy);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--clr-gray);
+  }
+  .contact-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: .85rem;
+    font-size: .88rem;
+  }
+  .contact-detail-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: rgba(212,175,55,0.1);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+    color: var(--clr-gold-dark);
+  }
+  .contact-detail-text strong { display: block; font-size: .8rem; color: var(--clr-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+  .contact-detail-text span, .contact-detail-text a { color: var(--clr-text); font-size: .9rem; }
+
+  .wa-card {
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    border-radius: 18px;
+    padding: 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    transition: transform var(--t-normal), box-shadow var(--t-normal);
+    box-shadow: 0 8px 24px rgba(37,211,102,0.25);
+    border-left: none;
+  }
+  .wa-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(37,211,102,0.35); }
+  .wa-card svg { width: 42px; height: 42px; color: white; flex-shrink: 0; }
+  .wa-card h3 { color: white; margin: 0 0 .2rem; font-size: 1.05rem; }
+  .wa-card p  { color: rgba(255,255,255,0.8); font-size: .82rem; margin: 0; }
+
+  /* Contact Form */
+  .contact-form-card {
+    background: var(--clr-white);
+    border-radius: 22px;
+    padding: 2.5rem;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.07);
+    border-top: 5px solid var(--clr-navy);
+  }
+
+  /* Quick Links Grid */
+  .quick-links-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+  .quick-link-card {
+    background: var(--clr-white);
+    border-radius: 14px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    text-decoration: none;
+    display: block;
+    transition: all var(--t-normal);
+    border-bottom: 3px solid transparent;
+  }
+  .quick-link-card:hover { transform: translateY(-4px); border-bottom-color: var(--clr-gold); }
+  .quick-link-card .ql-icon { font-size: 2rem; margin-bottom: .5rem; display: block; }
+  .quick-link-card h4 { font-size: .92rem; color: var(--clr-navy); margin-bottom: .2rem; }
+  .quick-link-card span { font-size: .78rem; color: var(--clr-gold); font-weight: 600; }
+
+  /* Map placeholder */
+  .map-placeholder {
+    background: linear-gradient(135deg, var(--clr-gray), #e8e8e8);
+    border-radius: 18px;
+    height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 3rem;
+    border: 2px dashed rgba(0,51,102,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+  .map-placeholder h3 { color: var(--clr-navy); }
+  .map-placeholder p  { color: var(--clr-muted); text-align: center; max-width: 400px; }
+
+  @media (max-width: 1024px) {
+    .contact-layout { grid-template-columns: 1fr; }
+    .quick-links-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .quick-links-grid { grid-template-columns: 1fr 1fr; }
+    .contact-form-card { padding: 1.5rem; }
+  }
+  </style>
+</head>
+<body>
+
+<a href="https://wa.me/2348060089905" class="wa-fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<header>
+  <div class="container nav-container">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🌱</div>
+      <div class="logo-text-wrap">
+        <span class="logo-name">Precious Sprouts</span>
+        <span class="logo-sub">Schools · إكتساب العلم</span>
+      </div>
+    </a>
+    <button class="menu-toggle" aria-label="Toggle Navigation"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="academics.html">Academics</a>
+      <a href="admissions.html">Admissions</a>
+      <a href="student-life.html">Student Life</a>
+      <a href="news.html">News</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="admissions.html" class="btn-apply">Apply Now ↗</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Page Banner -->
+<section class="page-banner">
+  <div class="arch-left"></div>
+  <div class="arch-right"></div>
+  <div class="container page-banner-inner">
+    <span class="section-label">We'd Love to Hear from You</span>
+    <h1>Contact Us</h1>
+    <p class="breadcrumb"><a href="index.html">Home</a> / Contact</p>
+  </div>
+</section>
+
+<!-- Contact Content -->
+<section class="bg-ivory">
+  <div class="container">
+    <div class="contact-layout">
+
+      <!-- Left: Info cards -->
+      <div>
+        <div class="contact-card reveal">
+          <h3>📍 Location</h3>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📍</div>
+            <div class="contact-detail-text">
+              <strong>Address</strong>
+              <span>53, Oduduwa Street, Governor Road,<br>Ikotun, Lagos State, Nigeria</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">🕐</div>
+            <div class="contact-detail-text">
+              <strong>School Hours</strong>
+              <span>Mon–Fri: 7:30 AM – 3:30 PM</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">🚌</div>
+            <div class="contact-detail-text">
+              <strong>Nearest Bus Stop</strong>
+              <span>Governor Road, Ikotun. Accessible via BRT and private vehicles.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card reveal reveal-delay-1">
+          <h3>📞 Phone &amp; Email</h3>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📞</div>
+            <div class="contact-detail-text">
+              <strong>Phone / Admissions</strong>
+              <a href="tel:+2348060089905" style="font-size:.95rem;font-weight:600;color:var(--clr-navy);">08060089905</a>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">✉️</div>
+            <div class="contact-detail-text">
+              <strong>Email</strong>
+              <a href="mailto:temi2teach@gmail.com" style="font-size:.92rem;color:var(--clr-navy);">temi2teach@gmail.com</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://wa.me/2348060089905" class="wa-card reveal reveal-delay-2" target="_blank" rel="noopener" style="margin-bottom:1.25rem;display:flex;">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <div>
+            <h3>Chat on WhatsApp</h3>
+            <p>Quick response for parents &amp; prospective families. Tap to start a chat.</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Right: Contact Form -->
+      <div class="contact-form-card reveal reveal-delay-1">
+        <span class="section-label">Send a Message</span>
+        <h2>Get in Touch</h2>
+        <p style="margin-bottom:1.5rem;">We respond to all messages within 24 hours (business days). For urgent matters, please call or WhatsApp us directly.</p>
+
+        <form id="contactForm">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="form-group">
+              <label for="cName">Your Full Name *</label>
+              <input type="text" id="cName" required placeholder="e.g. Ahmad Musa">
+            </div>
+            <div class="form-group">
+              <label for="cPhone">Phone Number *</label>
+              <input type="tel" id="cPhone" required placeholder="080XXXXXXXX">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cEmail">Email Address *</label>
+            <input type="email" id="cEmail" required placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label for="cSubject">Subject</label>
+            <select id="cSubject">
+              <option value="">— Select a topic —</option>
+              <option>Admissions Enquiry</option>
+              <option>Boarding Information</option>
+              <option>Fee Structure</option>
+              <option>Book a School Visit</option>
+              <option>General Enquiry</option>
+              <option>Parent Complaint / Feedback</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cMessage">Your Message *</label>
+            <textarea id="cMessage" rows="4" required placeholder="How can we help you?"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-full" style="font-size:1rem;padding:14px;justify-content:center;">
+            Send Message →
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <div class="map-placeholder reveal">
+      <div style="font-size:3rem;">🗺️</div>
+      <h3>Find Us on the Map</h3>
+      <p>53, Oduduwa Street, Governor Road, Ikotun, Lagos State. To embed our live Google Map, please add the iframe from Google Maps here.</p>
+      <a href="https://maps.google.com/?q=Ikotun+Lagos" target="_blank" class="btn btn-gold">Open in Google Maps ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- Quick Links for Parents -->
+<section class="bg-gray">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Parents Portal</span>
+      <h2>Quick Links for Parents</h2>
+      <p>Everything you need, right at your fingertips.</p>
+    </div>
+    <div class="quick-links-grid">
+      <a href="calendar.html" class="quick-link-card reveal">
+        <span class="ql-icon">📅</span>
+        <h4>Term Dates &amp; Calendar</h4>
+        <span>View school calendar →</span>
+      </a>
+      <a href="#" class="quick-link-card reveal reveal-delay-1">
+        <span class="ql-icon">👔</span>
+        <h4>School Uniform Guide</h4>
+        <span>Download uniform policy →</span>
+      </a>
+      <a href="admissions.html" class="quick-link-card reveal reveal-delay-2">
+        <span class="ql-icon">💳</span>
+        <h4>Fee Payment Info</h4>
+        <span>Understand our fees →</span>
+      </a>
+      <a href="news.html" class="quick-link-card reveal">
+        <span class="ql-icon">📢</span>
+        <h4>Announcements</h4>
+        <span>Latest school news →</span>
+      </a>
+      <a href="admissions.html" class="quick-link-card reveal reveal-delay-1">
+        <span class="ql-icon">📋</span>
+        <h4>Result Portal</h4>
+        <span>Check student results →</span>
+      </a>
+      <a href="https://wa.me/2348060089905" class="quick-link-card reveal reveal-delay-2" target="_blank">
+        <span class="ql-icon">💬</span>
+        <h4>WhatsApp Support</h4>
+        <span>Chat with us directly →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand footer-col">
+        <div class="logo" style="margin-bottom:1rem;">
+          <div class="logo-icon">🌱</div>
+          <div class="logo-text-wrap">
+            <span class="logo-name">Precious Sprouts</span>
+            <span class="logo-sub">Schools · إكتساب العلم</span>
+          </div>
+        </div>
+        <p>"Sprouting Graciously" — Providing qualitative, modern, and morally sound education for the leaders of tomorrow.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Twitter/X">X</a>
+          <a href="https://wa.me/2348060089905" aria-label="WhatsApp" target="_blank">WA</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="about.html">→ About Us</a></li>
+          <li><a href="academics.html">→ Academics</a></li>
+          <li><a href="admissions.html">→ Admissions</a></li>
+          <li><a href="student-life.html">→ Student Life</a></li>
+          <li><a href="faculty.html">→ Faculty &amp; Staff</a></li>
+          <li><a href="gallery.html">→ Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>53, Oduduwa Street, Governor Road, Ikotun, Lagos</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92l-.08 2z"/></svg>
+          <a href="tel:+2348060089905">08060089905</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:temi2teach@gmail.com">temi2teach@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-col footer-newsletter">
+        <h4>Stay Updated</h4>
+        <p style="color:rgba(255,255,255,0.5);font-size:.85rem;">Get school news, term dates &amp; announcements.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault();">
+          <input type="email" placeholder="Your email address" aria-label="Email for newsletter">
+          <button type="submit">GO</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <script>document.write(new Date().getFullYear())</script> Precious Sprouts Schools. All rights reserved.</p>
+      <div style="display:flex;gap:1.5rem;"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
