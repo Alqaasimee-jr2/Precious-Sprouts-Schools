@@ -214,7 +214,7 @@ function initGalleryLightbox() {
    6. FORM HANDLERS
    ================================================================ */
 function initForms() {
-  const schoolWhatsApp = '2348060089905';
+  const schoolWhatsApp = '2348099397370';
 
   /* Admission form - WhatsApp Redirect */
   const admissionForm = document.getElementById('admissionForm');
@@ -298,16 +298,46 @@ function initForms() {
     });
   }
 
-  /* Newsletter forms */
+  /* Newsletter forms - Formspree Integration */
+  const newsletterFormspreeEndpoint = 'https://formspree.io/f/mjgaleqo';
+
   document.querySelectorAll('.newsletter-form').forEach(form => {
-    form.addEventListener('submit', e => {
+    form.addEventListener('submit', async e => {
       e.preventDefault();
       const btn   = form.querySelector('button');
       const input = form.querySelector('input');
-      btn.textContent = '✓';
-      input.placeholder = 'Subscribed!';
-      input.value = '';
-      setTimeout(() => { btn.textContent = 'GO'; input.placeholder = 'Your email address'; }, 3000);
+      const email = input.value;
+      if (!email) return;
+
+      const oldText = btn.textContent;
+      btn.textContent = '...';
+      btn.disabled = true;
+
+      try {
+        const response = await fetch(newsletterFormspreeEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ email: email })
+        });
+
+        if (response.ok) {
+          btn.textContent = '✓';
+          btn.style.background = 'var(--clr-green)';
+          input.placeholder = 'Subscribed!';
+          input.value = '';
+        } else {
+          btn.textContent = 'Err';
+        }
+      } catch (err) {
+        btn.textContent = 'Err';
+      } finally {
+        setTimeout(() => {
+          btn.textContent = oldText;
+          btn.style.background = '';
+          btn.disabled = false;
+          input.placeholder = 'Your email address';
+        }, 3000);
+      }
     });
   });
 }
