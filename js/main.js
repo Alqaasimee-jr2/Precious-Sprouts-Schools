@@ -214,39 +214,87 @@ function initGalleryLightbox() {
    6. FORM HANDLERS
    ================================================================ */
 function initForms() {
-  /* Admission form */
+  const schoolWhatsApp = '2348060089905';
+
+  /* Admission form - WhatsApp Redirect */
   const admissionForm = document.getElementById('admissionForm');
   if (admissionForm) {
     admissionForm.addEventListener('submit', e => {
       e.preventDefault();
       const btn = admissionForm.querySelector('[type=submit]');
-      const original = btn.textContent;
-      btn.textContent = 'Submitting…';
+      
+      /* Gather data */
+      const data = {
+        parent: document.getElementById('parentName')?.value,
+        email:  document.getElementById('email')?.value,
+        phone:  document.getElementById('phone')?.value,
+        level:  document.getElementById('level')?.value,
+        child:  document.getElementById('childName')?.value || 'N/A',
+        age:    document.getElementById('childAge')?.value || 'N/A',
+        msg:    document.getElementById('message')?.value || 'N/A'
+      };
+
+      const waMsg = `*New Admission Inquiry - Precious Sprouts*%0A` +
+                    `---------------------------------%0A` +
+                    `*Parent:* ${data.parent}%0A` +
+                    `*Email:* ${data.email}%0A` +
+                    `*Phone:* ${data.phone}%0A` +
+                    `*Level:* ${data.level}%0A` +
+                    `*Child:* ${data.child} (Age: ${data.age})%0A` +
+                    `*Inquiry:* ${data.msg}`;
+
+      btn.textContent = 'Redirecting to WhatsApp…';
       btn.disabled = true;
+
       setTimeout(() => {
-        btn.textContent = '✓ Inquiry Sent! We\'ll contact you within 24hrs';
+        window.open(`https://wa.me/${schoolWhatsApp}?text=${waMsg}`, '_blank');
+        btn.textContent = '✓ WhatsApp Opened';
         btn.style.background = 'var(--clr-green)';
         admissionForm.reset();
-        setTimeout(() => { btn.textContent = original; btn.style.background = ''; btn.disabled = false; }, 4000);
-      }, 1200);
+        setTimeout(() => { 
+          btn.textContent = 'Submit Inquiry →'; 
+          btn.style.background = ''; 
+          btn.disabled = false; 
+        }, 3000);
+      }, 800);
     });
   }
 
-  /* Contact form */
+  /* Contact form - WhatsApp Redirect */
   const contactForm = document.getElementById('contactForm');
   if (contactForm) {
     contactForm.addEventListener('submit', e => {
       e.preventDefault();
       const btn = contactForm.querySelector('[type=submit]');
-      const original = btn.textContent;
-      btn.textContent = 'Sending…';
+      
+      const name = document.getElementById('cName')?.value;
+      const phone = document.getElementById('cPhone')?.value;
+      const email = document.getElementById('cEmail')?.value;
+      const subject = document.getElementById('cSubject')?.value || 'General Inquiry';
+      const msg = document.getElementById('cMessage')?.value;
+
+      const waMsg = `*New Website Message - Precious Sprouts*%0A` +
+                    `---------------------------------%0A` +
+                    `*Sender:* ${name}%0A` +
+                    `*Phone:* ${phone}%0A` +
+                    `*Email:* ${email}%0A` +
+                    `*Topic:* ${subject}%0A` +
+                    `*Message:* ${msg}`;
+
+      btn.textContent = 'Connecting…';
       btn.disabled = true;
+
       setTimeout(() => {
-        btn.textContent = '✓ Message Sent! We\'ll respond within 24hrs';
+        window.open(`https://wa.me/${schoolWhatsApp}?text=${waMsg}`, '_blank');
+        btn.textContent = '✓ WhatsApp Opened';
         btn.style.background = 'var(--clr-green)';
         contactForm.reset();
-        setTimeout(() => { btn.textContent = original; btn.style.background = ''; btn.disabled = false; }, 4000);
-      }, 1200);
+        setTimeout(() => { 
+          btn.textContent = 'Send Message →'; 
+          btn.style.background = ''; 
+          btn.disabled = false; 
+        }, 3000);
+      }, 800);
     });
   }
 
