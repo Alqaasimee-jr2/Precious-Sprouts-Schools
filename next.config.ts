@@ -54,6 +54,11 @@ const legacyHtmlRedirects = [
   { source: "/gallery.html", destination: "/gallery", statusCode: 301 as const },
   { source: "/news.html", destination: "/news", statusCode: 301 as const },
   { source: "/student-life.html", destination: "/student-life", statusCode: 301 as const },
+  {
+    source: "/news/reading-and-excellence-revelation-symposium",
+    destination: "/news/recognize-encourage-reward-rer-graduation",
+    statusCode: 301 as const,
+  },
 ];
 
 const nextConfig: NextConfig = {

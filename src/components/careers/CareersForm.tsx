@@ -174,14 +174,14 @@ export default function CareersForm({ openings }: CareersFormProps) {
   }
 
   return (
-    <div className="space-y-16">
+    <div className="space-y-12 sm:space-y-16">
       {/* Interactive Open Positions Grid */}
       <div>
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
             Open Opportunities
           </span>
-          <h2 className="mt-2 font-headline text-3xl font-bold text-primary sm:text-4xl">
+          <h2 className="mt-2 font-headline text-2xl font-bold text-primary sm:text-4xl">
             Current Teaching &amp; Pastoral Roles
           </h2>
           <p className="mt-3 text-sm text-on-surface-variant sm:text-base">
@@ -189,7 +189,7 @@ export default function CareersForm({ openings }: CareersFormProps) {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-5 sm:mt-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {openings.map((opening) => {
             const isSelected = selectedRoleId === opening.id;
             return (
@@ -198,7 +198,7 @@ export default function CareersForm({ openings }: CareersFormProps) {
                 type="button"
                 onClick={() => handleSelectRole(opening)}
                 aria-pressed={isSelected}
-                className={`group flex h-full flex-col rounded-3xl border p-6 text-left transition-all duration-300 ${
+                className={`group flex h-full flex-col rounded-3xl border p-5 text-left transition-all duration-300 sm:p-6 ${
                   isSelected
                     ? "border-primary bg-primary-deep text-white shadow-xl shadow-primary/20 ring-2 ring-gold"
                     : "border-outline-variant bg-surface-lowest text-on-surface hover:-translate-y-1 hover:border-gold/70 hover:shadow-lg hover:shadow-primary/5"
@@ -226,7 +226,7 @@ export default function CareersForm({ openings }: CareersFormProps) {
                 </div>
 
                 <h3
-                  className={`mt-4 font-headline text-xl font-bold ${
+                  className={`mt-4 font-headline text-lg font-bold sm:text-xl ${
                     isSelected ? "text-white" : "text-primary"
                   }`}
                 >
@@ -258,7 +258,7 @@ export default function CareersForm({ openings }: CareersFormProps) {
                     <li key={req} className="flex items-start gap-2">
                       <span
                         className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${
-                          isSelected ? "bg-gold-light" : "bg-secondary"
+                          isSelected ? "bg-gold-light" : "bg-sky-deep"
                         }`}
                         aria-hidden="true"
                       />
@@ -293,13 +293,13 @@ export default function CareersForm({ openings }: CareersFormProps) {
         className="mx-auto max-w-3xl scroll-mt-28"
       >
         {status === "success" ? (
-          <div className="rounded-[2rem] border border-secondary/30 bg-surface-lowest p-7 shadow-xl shadow-primary/5 sm:p-10">
+          <div className="rounded-[1.75rem] border border-sky-deep/30 bg-surface-lowest p-5 shadow-xl shadow-primary/5 sm:rounded-[2rem] sm:p-10">
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary-soft text-secondary">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-fixed text-sky-deep">
                 <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
               </div>
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-secondary">
+                <span className="text-xs font-bold uppercase tracking-wider text-sky-deep">
                   Application Submitted
                 </span>
                 <h3 className="font-headline text-2xl font-bold text-primary">
@@ -313,10 +313,10 @@ export default function CareersForm({ openings }: CareersFormProps) {
               attach your full CV / credentials, tap the email button below or follow up via
               WhatsApp.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
                 href={buildMailtoHref()}
-                className="btn-asymmetric btn-press inline-flex items-center gap-2 bg-primary px-6 py-3 text-sm font-bold text-white hover:bg-primary-container"
+                className="btn-asymmetric btn-press inline-flex items-center justify-center gap-2 bg-primary px-6 py-3 text-sm font-bold text-white hover:bg-primary-container"
               >
                 <Mail className="h-4 w-4 text-gold-light" aria-hidden="true" />
                 <span>Email CV Attachment</span>
@@ -325,7 +325,7 @@ export default function CareersForm({ openings }: CareersFormProps) {
                 href={buildWhatsAppUrl(buildWhatsAppSummary())}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-press inline-flex items-center gap-2 rounded-full bg-[#16A34A] px-5 py-3 text-sm font-bold text-white hover:bg-[#15803D]"
+                className="btn-press inline-flex items-center justify-center gap-2 rounded-full bg-sky-deep px-5 py-3 text-sm font-bold text-white hover:bg-primary"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>Follow Up on WhatsApp</span>
@@ -333,7 +333,7 @@ export default function CareersForm({ openings }: CareersFormProps) {
               <button
                 type="button"
                 onClick={handleReset}
-                className="btn-press inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface px-5 py-3 text-sm font-semibold text-primary hover:bg-surface-low"
+                className="btn-press inline-flex items-center justify-center gap-2 rounded-full border border-outline-variant bg-surface px-5 py-3 text-sm font-semibold text-primary hover:bg-surface-low"
               >
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />
                 <span>Apply for Another Role</span>
@@ -341,25 +341,25 @@ export default function CareersForm({ openings }: CareersFormProps) {
             </div>
           </div>
         ) : (
-          <div className="rounded-[2rem] border border-outline-variant bg-surface-lowest p-6 shadow-xl shadow-primary/5 sm:p-10">
-            <span className="inline-block rounded-full bg-gold/20 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-gold-text">
+          <div className="rounded-[1.75rem] border border-outline-variant bg-surface-lowest p-5 shadow-xl shadow-primary/5 sm:rounded-[2rem] sm:p-9">
+            <span className="inline-block rounded-full bg-[#FDF6E3] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-gold-text">
               Educator Application Form
             </span>
-            <h2 className="mt-3 font-headline text-2xl font-bold text-primary sm:text-3xl">
+            <h2 className="mt-2.5 font-headline text-2xl font-bold text-primary sm:text-3xl">
               Apply to Join Precious Sprouts Schools
             </h2>
-            <p className="mt-2 text-sm text-on-surface-variant">
+            <p className="mt-1.5 text-sm text-on-surface-variant">
               Submit your details below, and follow up with your PDF CV to{" "}
               <a
                 href={`mailto:${SITE_CONFIG.contact.email}`}
-                className="font-bold text-primary underline decoration-gold underline-offset-2"
+                className="break-all font-bold text-primary underline decoration-gold underline-offset-2"
               >
                 {SITE_CONFIG.contact.email}
               </a>
               .
             </p>
 
-            <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+            <form onSubmit={handleSubmit} className="mt-6 space-y-4 sm:space-y-5">
               <div className="hidden" aria-hidden="true">
                 <label htmlFor="career-gotcha">Leave empty</label>
                 <input
@@ -373,12 +373,12 @@ export default function CareersForm({ openings }: CareersFormProps) {
                 />
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <label
                   htmlFor="career-position"
                   className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-primary"
                 >
-                  Role Applying For <span className="text-red-600">*</span>
+                  Role Applying For <span className="text-gold-text">*</span>
                 </label>
                 <select
                   id="career-position"
@@ -405,12 +405,12 @@ export default function CareersForm({ openings }: CareersFormProps) {
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <div>
+                <div className="min-w-0">
                   <label
                     htmlFor="career-fullName"
                     className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-primary"
                   >
-                    Full Name <span className="text-red-600">*</span>
+                    Full Name <span className="text-gold-text">*</span>
                   </label>
                   <input
                     id="career-fullName"
@@ -425,12 +425,12 @@ export default function CareersForm({ openings }: CareersFormProps) {
                   />
                 </div>
 
-                <div>
+                <div className="min-w-0">
                   <label
                     htmlFor="career-phone"
                     className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-primary"
                   >
-                    Phone / WhatsApp <span className="text-red-600">*</span>
+                    Phone / WhatsApp <span className="text-gold-text">*</span>
                   </label>
                   <input
                     id="career-phone"
@@ -447,12 +447,12 @@ export default function CareersForm({ openings }: CareersFormProps) {
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <div>
+                <div className="min-w-0">
                   <label
                     htmlFor="career-email"
                     className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-primary"
                   >
-                    Email Address <span className="text-red-600">*</span>
+                    Email Address <span className="text-gold-text">*</span>
                   </label>
                   <input
                     id="career-email"
@@ -467,7 +467,7 @@ export default function CareersForm({ openings }: CareersFormProps) {
                   />
                 </div>
 
-                <div>
+                <div className="min-w-0">
                   <label
                     htmlFor="career-experience"
                     className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-primary"
@@ -490,12 +490,12 @@ export default function CareersForm({ openings }: CareersFormProps) {
                 </div>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <label
                   htmlFor="career-qualification"
                   className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-primary"
                 >
-                  Highest Qualification &amp; Subjects <span className="text-red-600">*</span>
+                  Highest Qualification &amp; Subjects <span className="text-gold-text">*</span>
                 </label>
                 <input
                   id="career-qualification"
@@ -509,13 +509,13 @@ export default function CareersForm({ openings }: CareersFormProps) {
                 />
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <label
                   htmlFor="career-coverNote"
                   className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-primary"
                 >
                   Short Teaching Philosophy &amp; Experience Summary{" "}
-                  <span className="text-red-600">*</span>
+                  <span className="text-gold-text">*</span>
                 </label>
                 <textarea
                   id="career-coverNote"
@@ -532,11 +532,11 @@ export default function CareersForm({ openings }: CareersFormProps) {
               {errorMessage ? (
                 <div
                   role="alert"
-                  className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"
+                  className="rounded-2xl border border-gold/50 bg-[#FDF6E3] p-4 text-sm text-primary-deep"
                 >
                   <div className="flex items-start gap-2.5">
                     <AlertCircle
-                      className="mt-0.5 h-5 w-5 shrink-0 text-amber-700"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-gold-text"
                       aria-hidden="true"
                     />
                     <div className="space-y-3">
@@ -547,14 +547,14 @@ export default function CareersForm({ openings }: CareersFormProps) {
                             href={buildMailtoHref()}
                             className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-white"
                           >
-                            <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                            <Mail className="h-3.5 w-3.5 text-gold-light" aria-hidden="true" />
                             <span>Send via Email</span>
                           </a>
                           <a
                             href={buildWhatsAppUrl(buildWhatsAppSummary())}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-full bg-[#16A34A] px-4 py-2 text-xs font-bold text-white"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-sky-deep px-4 py-2 text-xs font-bold text-white"
                           >
                             <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Send via WhatsApp</span>
@@ -566,11 +566,11 @@ export default function CareersForm({ openings }: CareersFormProps) {
                 </div>
               ) : null}
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="btn-asymmetric btn-press inline-flex items-center gap-2 bg-primary px-8 py-4 text-sm font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary-container disabled:cursor-not-allowed disabled:opacity-70"
+                  className="btn-asymmetric btn-press inline-flex w-full items-center justify-center gap-2 bg-primary px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary-container disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:py-4"
                 >
                   {status === "submitting" ? (
                     <>
@@ -587,7 +587,7 @@ export default function CareersForm({ openings }: CareersFormProps) {
 
                 <a
                   href={`mailto:${SITE_CONFIG.contact.email}?subject=${encodeURIComponent(`CV Submission — ${form.position}`)}`}
-                  className="btn-press inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface px-5 py-3.5 text-sm font-semibold text-primary hover:border-primary/40"
+                  className="btn-press inline-flex w-full items-center justify-center gap-2 rounded-full border border-outline-variant bg-surface px-5 py-3.5 text-sm font-semibold text-primary hover:border-primary/40 sm:w-auto"
                 >
                   <Mail className="h-4 w-4 text-gold-text" aria-hidden="true" />
                   <span>Or Email CV Directly</span>

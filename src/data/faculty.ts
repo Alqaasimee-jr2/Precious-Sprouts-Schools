@@ -39,11 +39,11 @@ export interface CareerOpening {
 }
 
 export const HEAD_OF_SCHOOL_MESSAGE = {
-  greeting: "Assalamu Alaikum Warahmatullah Wabarakatuh.",
+  greeting: "Assalamu Alaikum Warahmatullahi Wabarakatuh.",
   quoteShort:
-    "Assalamu Alaikum Warahmatullah Wabarakatuh. My goal is to ensure that every child who passes through our gates receives the best of both worlds: a top-tier modern education and a solid foundation in the Quran and Sunnah.",
+    "Assalamu Alaikum Warahmatullahi Wabarakatuh. My goal is to ensure that every child who passes through our gates receives the best of both worlds: a top-tier modern education and a solid foundation in the Quran and Sunnah.",
   quoteFull:
-    "Assalamu Alaikum Warahmatullah Wabarakatuh. It is my pleasure to welcome you to Precious Sprouts Schools. As the Head of School, my goal is to ensure that every child who passes through our gates receives the best of both worlds: a top-tier modern education and a solid foundation in the Quran and Sunnah.",
+    "Assalamu Alaikum Warahmatullahi Wabarakatuh. It is my pleasure to welcome you to Precious Sprouts Schools. As the Head of School, my goal is to ensure that every child who passes through our gates receives the best of both worlds: a top-tier modern education and a solid foundation in the Quran and Sunnah.",
   author: "Madam Gbadamosi-Falade",
   title: "Head of School / Proprietress",
 } as const;
@@ -91,7 +91,7 @@ export const LEADERSHIP_TEAM: StaffMember[] = [
     tier: "leadership",
     bio: "Drives our Hifz, Tajweed, and Islamic Tarbiyah curriculum, ensuring deep spiritual growth and Quranic fluency in every student.",
     levelScope: "Whole School Islamic Ethos",
-    accent: "green",
+    accent: "navy",
   },
   {
     id: "mr-daud",
@@ -100,9 +100,9 @@ export const LEADERSHIP_TEAM: StaffMember[] = [
     role: "Head of Admissions",
     department: "Admissions",
     tier: "leadership",
-    bio: "Guides prospective parents through campus tours, placement evaluations, boarding orientation, and enrollment into the Precious Sprouts family.",
+    bio: "Guides prospective parents through campus tours, placement evaluations, boarding orientation, and enrolment into the Precious Sprouts family.",
     levelScope: "Admissions & Family Liaison",
-    accent: "navy",
+    accent: "gold",
   },
 ];
 
@@ -114,7 +114,7 @@ export const TEACHING_STAFF: StaffMember[] = [
     role: "Mathematics & STEM",
     department: "Secondary",
     tier: "faculty",
-    bio: "Dedicated educator specializing in logical reasoning, quantitative problem-solving, and scientific inquiry for external exam mastery.",
+    bio: "Dedicated educator specialising in logical reasoning, quantitative problem-solving, and scientific inquiry for external exam mastery.",
     levelScope: "Secondary",
     accent: "navy",
   },
@@ -149,7 +149,7 @@ export const TEACHING_STAFF: StaffMember[] = [
     tier: "faculty",
     bio: "Nurtures our youngest learners in Crèche and Nursery with warmth, patience, and Montessori-bridged early childhood methods.",
     levelScope: "Crèche & Nursery",
-    accent: "green",
+    accent: "sky",
   },
   {
     id: "umm-rayhaan",
@@ -182,7 +182,7 @@ export const TEACHING_STAFF: StaffMember[] = [
     tier: "faculty",
     bio: "Mentors students on the path of faith, Islamic etiquette (Akhlaq), Fiqh fundamentals, and personal spiritual growth.",
     levelScope: "Islamic Studies",
-    accent: "green",
+    accent: "navy",
   },
   {
     id: "umm-aneesah",
@@ -204,7 +204,7 @@ export const TEACHING_STAFF: StaffMember[] = [
     tier: "faculty",
     bio: "Provides compassionate pastoral guidance, emotional support, study counselling, and career orientation across all school levels.",
     levelScope: "All Levels",
-    accent: "navy",
+    accent: "gold",
   },
 ];
 
@@ -223,7 +223,7 @@ export const FACULTY_FILTER_DEPARTMENTS: Array<"All" | StaffDepartment> = [
 
 export const STAFF_GROUP_BANNER = {
   image: "/images/campus/teacher-group.webp",
-  alt: "The dedicated teaching and leadership team of Precious Sprouts Schools at RER and Graduation",
+  alt: "The dedicated teaching and leadership team of Precious Sprouts Schools at Recognize, Encourage, Reward (RER) and Graduation",
   title: "Our Dedicated Educators",
   subtitle:
     "A united team of qualified, values-driven mentors committed to academic excellence and moral uprightness in every sprout.",
@@ -234,7 +234,7 @@ export const CAREER_PERKS: CareerPerk[] = [
     id: "faith-culture",
     title: "Faith-Aligned Culture",
     description:
-      "Work in a respectful Islamic environment that honors daily prayers, integrity, and purposeful mentorship.",
+      "Work in a respectful Islamic environment that honours daily prayers, integrity, and purposeful mentorship.",
     icon: "heart",
   },
   {
@@ -291,7 +291,7 @@ export const CAREER_OPENINGS: CareerOpening[] = [
   },
   {
     id: "quran-arabic-ustaz",
-    title: "Quran (Tahfeez / Tajweed) & Arabic Instructor",
+    title: "Quran (Hifz / Tajweed) & Arabic Instructor",
     department: "Islamic Studies",
     employmentType: "Full-Time",
     location: "Ikotun, Lagos (On-site)",

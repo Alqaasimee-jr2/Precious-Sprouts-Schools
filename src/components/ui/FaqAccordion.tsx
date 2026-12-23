@@ -27,7 +27,7 @@ export default function FaqAccordion({
   if (!items.length) return null;
 
   return (
-    <div className={`space-y-3 ${className}`}>
+    <div className={`space-y-2.5 sm:space-y-3 ${className}`}>
       {items.map((item, index) => {
         const isOpen = openIndex === index;
         const buttonId = `${baseId}-faq-btn-${index}`;
@@ -38,8 +38,8 @@ export default function FaqAccordion({
             key={`${item.question}-${index}`}
             className={`overflow-hidden rounded-2xl border transition-colors duration-200 ${
               isOpen
-                ? "border-primary/30 bg-surface-lowest shadow-sm"
-                : "border-outline-variant bg-surface-lowest/90 hover:border-primary/20"
+                ? "border-primary/35 bg-surface-lowest shadow-sm"
+                : "border-outline-variant bg-surface-lowest/95 hover:border-primary/25"
             }`}
           >
             <button
@@ -48,23 +48,23 @@ export default function FaqAccordion({
               aria-expanded={isOpen}
               aria-controls={panelId}
               onClick={() => setOpenIndex(isOpen ? null : index)}
-              className="flex w-full items-start justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5"
+              className="flex w-full items-start justify-between gap-3 px-4 py-3.5 text-left sm:gap-4 sm:px-6 sm:py-5"
             >
-              <div className="space-y-1.5">
+              <div className="space-y-1">
                 {item.category ? (
-                  <span className="inline-block rounded-full bg-primary-fixed px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-primary">
+                  <span className="inline-block rounded-full bg-primary-fixed px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary sm:text-[11px]">
                     {item.category}
                   </span>
                 ) : null}
-                <span className="block font-headline text-base font-bold leading-snug text-primary sm:text-lg">
+                <span className="block font-headline text-[15px] font-bold leading-snug text-primary sm:text-lg">
                   {item.question}
                 </span>
               </div>
               <span
-                className={`mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${
+                className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors sm:mt-1 sm:h-8 sm:w-8 ${
                   isOpen
                     ? "bg-primary text-white"
-                    : "bg-surface-low text-primary"
+                    : "bg-primary-fixed text-primary"
                 }`}
                 aria-hidden="true"
               >
@@ -88,7 +88,7 @@ export default function FaqAccordion({
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="border-t border-outline-variant/60 px-5 pb-5 pt-4 text-sm leading-relaxed text-on-surface-variant sm:px-6 sm:text-[15px]">
+                  <div className="border-t border-outline-variant/60 px-4 pb-4 pt-3.5 text-sm leading-relaxed text-on-surface-variant sm:px-6 sm:pb-5 sm:pt-4 sm:text-[15px]">
                     {item.answer}
                   </div>
                 </motion.div>

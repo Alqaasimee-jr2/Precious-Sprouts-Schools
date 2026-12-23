@@ -81,8 +81,8 @@ export default function AboutPage() {
         arabicWatermark={SITE_CONFIG.arabicMotto}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
         image={{
-          src: SITE_CONFIG.photos.campus,
-          alt: "Precious Sprouts Schools main campus building and learning courtyard in Ikotun, Lagos",
+          src: "/images/campus/upper-primary.webp",
+          alt: "Precious Sprouts Schools students smiling in their classroom at Governor Road, Ikotun, Lagos",
           badge: "15+ Years in Ikotun",
           badgeSubtext: SITE_CONFIG.address.short,
           curve: 1,
@@ -110,23 +110,23 @@ export default function AboutPage() {
       {/* Our Story & Authentic Campus Proof */}
       <section className="section-pad overflow-x-clip bg-surface-lowest">
         <div className="mx-auto max-w-7xl">
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <AnimatedSection direction="left" className="lg:col-span-6">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
                 Who We Are
               </p>
-              <h2 className="mt-3 font-headline text-3xl font-bold leading-tight text-primary sm:text-4xl">
+              <h2 className="mt-2.5 font-headline text-2xl font-bold leading-tight text-primary sm:mt-3 sm:text-4xl">
                 From a Humble Nursery to a{" "}
                 <span className="italic text-sky-deep">Thriving Learning Sanctuary</span>
               </h2>
 
-              <div className="mt-6 space-y-4 text-base leading-relaxed text-on-surface-variant">
+              <div className="mt-5 space-y-4 text-[15px] leading-relaxed text-on-surface-variant sm:mt-6 sm:text-base">
                 {STORY_PARAGRAPHS.map((paragraph, idx) => (
                   <p key={idx}>{paragraph}</p>
                 ))}
               </div>
 
-              <div className="mt-7 rounded-2xl border-l-4 border-gold bg-surface-low px-5 py-4">
+              <div className="mt-6 rounded-2xl border-l-4 border-gold bg-surface-low px-5 py-4 sm:mt-7">
                 <p className="font-headline text-base italic text-primary">
                   &ldquo;{SITE_CONFIG.philosophyQuote}&rdquo;
                 </p>
@@ -137,29 +137,29 @@ export default function AboutPage() {
             </AnimatedSection>
 
             <AnimatedSection direction="right" className="lg:col-span-6">
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div className="curve-organic-2 relative aspect-[4/5] overflow-hidden border-4 border-surface-low bg-surface-high shadow-lg">
+              <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+                <div className="curve-organic-2 relative aspect-[4/3] overflow-hidden border-4 border-surface-low bg-surface-high shadow-lg sm:aspect-[4/5]">
                   <Image
-                    src="/images/campus/classroom.webp"
-                    alt="Precious Sprouts Schools students actively learning inside a bright classroom"
+                    src="/images/campus/lower-primary.webp"
+                    alt="Precious Sprouts Schools students actively learning inside a bright sky-blue classroom"
                     fill
                     sizes="(max-width: 640px) 92vw, 24vw"
-                    className="object-cover"
+                    className="object-cover object-top"
                   />
                 </div>
-                <div className="flex flex-col gap-5 sm:pt-8">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border-4 border-surface-low bg-surface-high shadow-lg">
+                <div className="flex flex-col gap-4 sm:gap-5 sm:pt-8">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border-4 border-surface-low bg-surface-high shadow-lg sm:rounded-3xl">
                     <Image
                       src="/images/campus/sanitation-day.webp"
                       alt="Students working together on campus stewardship and sanitation day"
                       fill
                       sizes="(max-width: 640px) 92vw, 24vw"
-                      className="object-cover"
+                      className="object-cover object-top"
                     />
                   </div>
-                  <div className="rounded-3xl bg-primary p-6 text-white shadow-md">
+                  <div className="rounded-2xl bg-primary p-5 text-white shadow-md sm:rounded-3xl sm:p-6">
                     <Award className="h-6 w-6 text-gold-light" aria-hidden="true" />
-                    <p className="mt-3 font-headline text-xl font-bold">
+                    <p className="mt-3 font-headline text-lg font-bold sm:text-xl">
                       {SITE_CONFIG.establishedNote}
                     </p>
                     <p className="mt-1.5 text-xs leading-relaxed text-sky-100/85">
@@ -181,28 +181,28 @@ export default function AboutPage() {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
               Guiding Purpose
             </p>
-            <h2 className="mt-3 font-headline text-3xl font-bold text-primary sm:text-4xl">
+            <h2 className="mt-2.5 font-headline text-2xl font-bold text-primary sm:mt-3 sm:text-4xl">
               Our Vision &amp; <span className="italic text-sky-deep">Sacred Mission</span>
             </h2>
           </div>
 
-          <div className="mt-12 grid gap-8 lg:grid-cols-2">
+          <div className="mt-9 grid gap-6 sm:mt-12 lg:grid-cols-2 lg:gap-8">
             <AnimatedSection direction="left">
-              <div className="curve-organic-2 h-full border border-sky/40 bg-surface-lowest p-8 shadow-sm sm:p-10">
-                <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-fixed text-primary">
-                  <Eye className="h-6 w-6" aria-hidden="true" />
+              <div className="curve-organic-2 h-full border border-primary-fixed-dim bg-surface-lowest p-6 shadow-sm sm:p-10">
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-fixed text-primary sm:h-12 sm:w-12">
+                  <Eye className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
                 </div>
-                <h3 className="mt-5 font-headline text-2xl font-bold text-primary sm:text-3xl">
+                <h3 className="mt-4 font-headline text-2xl font-bold text-primary sm:mt-5 sm:text-3xl">
                   {VISION_MISSION.vision.title}
                 </h3>
-                <p className="mt-4 text-base leading-relaxed text-on-surface-variant">
+                <p className="mt-3 text-[15px] leading-relaxed text-on-surface-variant sm:mt-4 sm:text-base">
                   {VISION_MISSION.vision.body}
                 </p>
               </div>
             </AnimatedSection>
 
             <AnimatedSection direction="right">
-              <div className="curve-organic-3 relative h-full overflow-hidden bg-primary-deep p-8 text-white shadow-xl sm:p-10">
+              <div className="curve-organic-3 relative h-full overflow-hidden bg-primary-deep p-6 text-white shadow-xl sm:p-10">
                 <Image
                   src={SITE_CONFIG.art.arabesque}
                   alt=""
@@ -211,13 +211,13 @@ export default function AboutPage() {
                   className="pointer-events-none object-cover opacity-10"
                 />
                 <div className="relative z-10">
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gold/20 text-gold-light">
-                    <Target className="h-6 w-6" aria-hidden="true" />
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-gold/20 text-gold-light sm:h-12 sm:w-12">
+                    <Target className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-5 font-headline text-2xl font-bold text-white sm:text-3xl">
+                  <h3 className="mt-4 font-headline text-2xl font-bold text-white sm:mt-5 sm:text-3xl">
                     {VISION_MISSION.mission.title}
                   </h3>
-                  <p className="mt-4 text-base leading-relaxed text-sky-100/90">
+                  <p className="mt-3 text-[15px] leading-relaxed text-sky-100/90 sm:mt-4 sm:text-base">
                     {VISION_MISSION.mission.body}
                   </p>
                 </div>
@@ -234,18 +234,18 @@ export default function AboutPage() {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
               Islamic Moral Compass
             </p>
-            <h2 className="mt-3 font-headline text-3xl font-bold text-primary sm:text-4xl">
+            <h2 className="mt-2.5 font-headline text-2xl font-bold text-primary sm:mt-3 sm:text-4xl">
               Four Core Values That{" "}
               <span className="italic text-sky-deep">Shape Every Sprout</span>
             </h2>
           </div>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-9 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
             {CORE_VALUES.map((val, idx) => (
               <AnimatedSection key={val.id} delay={idx * 0.07}>
-                <div className="group h-full rounded-3xl border border-outline-variant bg-surface p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary hover:bg-primary hover:text-white hover:shadow-xl">
+                <div className="group h-full rounded-2xl border border-outline-variant bg-surface p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary hover:bg-primary hover:text-white hover:shadow-xl sm:rounded-3xl sm:p-7">
                   <div className="flex items-center justify-between gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-fixed text-primary transition-colors group-hover:bg-gold group-hover:text-primary-deep">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-fixed text-primary transition-colors group-hover:bg-gold group-hover:text-primary-deep sm:h-11 sm:w-11 sm:rounded-2xl">
                       {renderValueIcon(val.icon)}
                     </div>
                     <span
@@ -256,13 +256,13 @@ export default function AboutPage() {
                       {val.arabicScript}
                     </span>
                   </div>
-                  <h3 className="mt-5 font-headline text-xl font-bold text-primary transition-colors group-hover:text-white">
+                  <h3 className="mt-4 font-headline text-xl font-bold text-primary transition-colors group-hover:text-white sm:mt-5">
                     {val.title}
                   </h3>
                   <p className="text-xs font-bold uppercase tracking-widest text-sky-deep transition-colors group-hover:text-gold-light">
                     {val.arabicTerm}
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-on-surface-variant transition-colors group-hover:text-sky-100/90">
+                  <p className="mt-2.5 text-sm leading-relaxed text-on-surface-variant transition-colors group-hover:text-sky-100/90 sm:mt-3">
                     {val.description}
                   </p>
                 </div>
@@ -271,11 +271,11 @@ export default function AboutPage() {
           </div>
 
           {/* 4 Heritage Pillars Strip */}
-          <div className="mt-12 rounded-3xl border border-outline-variant bg-surface-low p-6 sm:p-8">
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-9 rounded-2xl border border-outline-variant bg-surface-low p-5 sm:mt-12 sm:rounded-3xl sm:p-8">
+            <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
               {HERITAGE_PILLARS.map((pillar) => (
-                <div key={pillar.id} className="flex items-start gap-3.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary font-arabic text-base font-bold text-gold-light">
+                <div key={pillar.id} className="flex items-start gap-3">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-gold-light">
                     <Compass className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <div>
@@ -306,25 +306,25 @@ export default function AboutPage() {
           className="pointer-events-none object-cover opacity-[0.06]"
         />
         <div className="relative z-10 mx-auto max-w-7xl">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
             <AnimatedSection direction="left" className="lg:col-span-7">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-light">
                 From the Desk of the Proprietress
               </p>
-              <h2 className="mt-3 font-headline text-3xl font-bold text-white sm:text-4xl">
+              <h2 className="mt-2.5 font-headline text-2xl font-bold text-white sm:mt-3 sm:text-4xl">
                 A Personal Welcome to Every Parent
               </h2>
 
-              <blockquote className="glass-navy mt-6 rounded-3xl p-7 sm:p-8">
-                <Quote className="h-8 w-8 text-gold-light" aria-hidden="true" />
-                <p className="mt-4 text-base leading-relaxed text-white/95 sm:text-lg">
+              <blockquote className="glass-navy mt-5 rounded-2xl p-5 sm:mt-6 sm:rounded-3xl sm:p-8">
+                <Quote className="h-7 w-7 text-gold-light sm:h-8 sm:w-8" aria-hidden="true" />
+                <p className="mt-3 text-[15px] leading-relaxed text-white/95 sm:mt-4 sm:text-lg">
                   &ldquo;{HEAD_OF_SCHOOL_MESSAGE.quoteFull}&rdquo;
                 </p>
-                <footer className="mt-6 border-t border-white/15 pt-4">
-                  <p className="font-headline text-lg font-bold text-gold-light">
+                <footer className="mt-5 border-t border-white/15 pt-4 sm:mt-6">
+                  <p className="font-headline text-base font-bold text-gold-light sm:text-lg">
                     {HEAD_OF_SCHOOL_MESSAGE.author}
                   </p>
-                  <p className="text-sm text-sky-100/80">
+                  <p className="text-xs text-sky-100/80 sm:text-sm">
                     {HEAD_OF_SCHOOL_MESSAGE.title} · {SITE_CONFIG.name}
                   </p>
                 </footer>
@@ -332,14 +332,14 @@ export default function AboutPage() {
             </AnimatedSection>
 
             <AnimatedSection direction="right" className="lg:col-span-5">
-              <div className="overflow-hidden rounded-[2rem] border-4 border-gold/35 bg-primary shadow-2xl">
+              <div className="overflow-hidden rounded-3xl border-4 border-gold/35 bg-primary shadow-2xl sm:rounded-[2rem]">
                 <div className="relative aspect-[16/10] w-full">
                   <Image
                     src={STAFF_GROUP_BANNER.image}
                     alt={STAFF_GROUP_BANNER.alt}
                     fill
                     sizes="(max-width: 1024px) 92vw, 40vw"
-                    className="object-cover"
+                    className="object-cover object-top"
                   />
                 </div>
                 <div className="p-5">
@@ -364,7 +364,7 @@ export default function AboutPage() {
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
                 School Leadership
               </p>
-              <h2 className="mt-2 font-headline text-3xl font-bold text-primary sm:text-4xl">
+              <h2 className="mt-2 font-headline text-2xl font-bold text-primary sm:text-4xl">
                 Stewards of Academic &amp;{" "}
                 <span className="italic text-sky-deep">Spiritual Excellence</span>
               </h2>
@@ -386,12 +386,12 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {LEADERSHIP_TEAM.map((leader, idx) => (
               <AnimatedSection key={leader.id} delay={idx * 0.06}>
-                <article className="flex h-full flex-col rounded-3xl border border-outline-variant bg-surface-lowest p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <article className="flex h-full flex-col rounded-2xl border border-outline-variant bg-surface-lowest p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md sm:rounded-3xl sm:p-6">
                   <div className="flex items-center gap-4">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary font-headline text-lg font-bold text-gold-light shadow-xs">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary font-headline text-base font-bold text-gold-light shadow-xs sm:h-14 sm:w-14 sm:text-lg">
                       {leader.initials}
                     </div>
                     <div>

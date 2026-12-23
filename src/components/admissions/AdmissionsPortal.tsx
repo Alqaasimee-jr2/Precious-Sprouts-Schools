@@ -61,8 +61,9 @@ const INITIAL_STATE: FormState = {
 };
 
 function generateReferenceCode(): string {
+  const year = new Date().getFullYear();
   const randomDigits = Math.floor(1000 + Math.random() * 9000);
-  return `PSS-2026-${randomDigits}`;
+  return `PSS-${year}-${randomDigits}`;
 }
 
 export default function AdmissionsPortal() {
@@ -122,7 +123,7 @@ function AdmissionsPortalInner({
     const levelLabel = selectedLevelOption?.label || form.level || "Not selected";
     const lines = [
       "Assalamu Alaikum Precious Sprouts Schools Admissions,",
-      refCode ? `Reference: ${refCode}` : "New Online Admission Inquiry:",
+      refCode ? `Reference: ${refCode}` : "New Online Admission Enquiry:",
       `Parent / Guardian: ${form.parentName.trim()}`,
       `Phone / WhatsApp: ${form.phone.trim()}`,
       `Email: ${form.email.trim()}`,
@@ -166,16 +167,16 @@ function AdmissionsPortalInner({
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          _subject: `[Admissions Inquiry ${refCode}] ${form.childName.trim()} — ${selectedLevelOption?.label ?? form.level}`,
+          _subject: `[Admissions Enquiry ${refCode}] ${form.childName.trim()} — ${selectedLevelOption?.label ?? form.level}`,
           reference: refCode,
-          formType: "Admissions Inquiry",
+          formType: "Admissions Enquiry",
           parentName: form.parentName.trim(),
           email: form.email.trim(),
           phone: form.phone.trim(),
           childName: form.childName.trim(),
           childAge: form.childAge.trim() || "Not specified",
           level: selectedLevelOption?.label ?? form.level,
-          enrollmentMode: form.enrollmentMode,
+          enrolmentMode: form.enrollmentMode,
           session: form.session,
           message: form.message.trim() || "No additional notes",
         }),
@@ -195,7 +196,7 @@ function AdmissionsPortalInner({
       setReferenceCode(refCode);
       setStatus("error");
       setErrorMessage(
-        "A network hiccup prevented email delivery. You can retry below or send your inquiry directly to Mr. Daud on WhatsApp."
+        "A network hiccup prevented email delivery. You can retry below or send your enquiry directly to Mr. Daud on WhatsApp."
       );
     }
   }
@@ -210,14 +211,14 @@ function AdmissionsPortalInner({
   if (status === "success") {
     const waHref = buildWhatsAppUrl(buildSummaryMessage(referenceCode));
     return (
-      <div className="rounded-[2rem] border border-secondary/30 bg-surface-lowest p-7 shadow-xl shadow-primary/5 sm:p-10">
+      <div className="rounded-[1.75rem] border border-sky-deep/30 bg-surface-lowest p-5 shadow-xl shadow-primary/5 sm:rounded-[2rem] sm:p-10">
         <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-secondary-soft text-secondary">
-            <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-fixed text-sky-deep sm:h-14 sm:w-14">
+            <CheckCircle2 className="h-7 w-7 sm:h-8 sm:w-8" aria-hidden="true" />
           </div>
           <div>
-            <span className="inline-block rounded-full bg-secondary-soft px-3 py-1 text-xs font-bold uppercase tracking-wider text-secondary">
-              Inquiry Received · Ref {referenceCode}
+            <span className="inline-block rounded-full bg-primary-fixed px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary">
+              Enquiry Received · Ref {referenceCode}
             </span>
             <h3 className="mt-2 font-headline text-2xl font-bold text-primary">
               JazakAllahu Khayran, {form.parentName}!
@@ -226,13 +227,13 @@ function AdmissionsPortalInner({
         </div>
 
         <p className="mt-4 text-sm leading-relaxed text-on-surface-variant sm:text-base">
-          Your admission inquiry for{" "}
+          Your admission enquiry for{" "}
           <strong className="text-primary">{form.childName}</strong> (
           {selectedLevelOption?.label ?? form.level}) has been sent to our Admissions Desk.
           Mr. Daud will contact you within 24 hours on school days, in shaa Allah.
         </p>
 
-        <div className="mt-6 rounded-2xl border border-outline-variant bg-surface p-4 text-xs text-on-surface-variant sm:text-sm">
+        <div className="mt-5 rounded-2xl border border-outline-variant bg-surface p-4 text-xs text-on-surface-variant sm:text-sm">
           <p className="font-bold text-primary">Summary Recorded:</p>
           <ul className="mt-2 space-y-1">
             <li>
@@ -241,29 +242,29 @@ function AdmissionsPortalInner({
             <li>
               <strong>Session:</strong> {form.session} ({form.enrollmentMode})
             </li>
-            <li>
+            <li className="break-all">
               <strong>Parent Contact:</strong> {form.phone} · {form.email}
             </li>
           </ul>
         </div>
 
-        <div className="mt-7 flex flex-wrap items-center gap-3">
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <a
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-asymmetric btn-press inline-flex items-center gap-2 bg-[#16A34A] px-6 py-3.5 text-sm font-bold text-white shadow-md hover:bg-[#15803D]"
+            className="btn-asymmetric btn-press inline-flex items-center justify-center gap-2 bg-primary px-6 py-3.5 text-sm font-bold text-white shadow-md hover:bg-primary-container"
           >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
-            <span>Send Application Summary via WhatsApp</span>
+            <MessageCircle className="h-4 w-4 text-gold-light" aria-hidden="true" />
+            <span>Send Summary via WhatsApp</span>
           </a>
           <button
             type="button"
             onClick={handleReset}
-            className="btn-press inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface px-5 py-3.5 text-sm font-semibold text-primary hover:bg-surface-low"
+            className="btn-press inline-flex items-center justify-center gap-2 rounded-full border border-outline-variant bg-surface px-5 py-3.5 text-sm font-semibold text-primary hover:bg-surface-low"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
-            <span>Submit Another Inquiry</span>
+            <span>Submit Another Enquiry</span>
           </button>
         </div>
       </div>
@@ -271,21 +272,21 @@ function AdmissionsPortalInner({
   }
 
   return (
-    <div className="rounded-[2rem] border border-outline-variant bg-surface-lowest p-6 shadow-xl shadow-primary/5 sm:p-10">
-      <div className="border-b border-outline-variant/80 pb-6">
-        <span className="inline-flex items-center gap-2 rounded-full bg-primary-fixed px-3.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-primary">
+    <div className="rounded-[1.75rem] border border-outline-variant bg-surface-lowest p-5 shadow-xl shadow-primary/5 sm:rounded-[2rem] sm:p-9">
+      <div className="border-b border-outline-variant/80 pb-5">
+        <span className="inline-flex items-center gap-2 rounded-full bg-primary-fixed px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
           Step 1 · On-Site Admissions Portal
         </span>
-        <h2 className="mt-3 font-headline text-2xl font-bold text-primary sm:text-3xl">
-          Online Admission Inquiry
+        <h2 className="mt-2.5 font-headline text-2xl font-bold text-primary sm:text-3xl">
+          Online Admission Enquiry
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">
+        <p className="mt-1.5 text-sm leading-relaxed text-on-surface-variant">
           Complete the three brief sections below. Our Head of Admissions responds within 24 hours
           on school days, in shaa Allah.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-7 space-y-8" noValidate={false}>
+      <form onSubmit={handleSubmit} className="mt-6 space-y-7" noValidate={false}>
         {/* Honeypot anti-spam field */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor="adm-gotcha">Leave this field empty</label>
@@ -302,7 +303,7 @@ function AdmissionsPortalInner({
 
         {/* Section 1: Student Information */}
         <fieldset className="space-y-4">
-          <legend className="flex items-center gap-2.5 text-sm font-bold uppercase tracking-wider text-primary">
+          <legend className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-primary sm:text-sm">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
               1
             </span>
@@ -310,12 +311,12 @@ function AdmissionsPortalInner({
           </legend>
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="sm:col-span-2">
+            <div className="min-w-0 sm:col-span-2">
               <label
                 htmlFor="adm-childName"
                 className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-primary"
               >
-                Child&apos;s Full Name <span className="text-red-600">*</span>
+                Child&apos;s Full Name <span className="text-gold-text">*</span>
               </label>
               <input
                 id="adm-childName"
@@ -329,7 +330,7 @@ function AdmissionsPortalInner({
               />
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label
                 htmlFor="adm-childAge"
                 className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-primary"
@@ -351,12 +352,12 @@ function AdmissionsPortalInner({
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <div>
+            <div className="min-w-0">
               <label
                 htmlFor="adm-level"
                 className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-primary"
               >
-                Applying For <span className="text-red-600">*</span>
+                Applying For <span className="text-gold-text">*</span>
               </label>
               <select
                 id="adm-level"
@@ -377,7 +378,7 @@ function AdmissionsPortalInner({
               </select>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label
                 htmlFor="adm-session"
                 className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-primary"
@@ -404,7 +405,7 @@ function AdmissionsPortalInner({
             <span className="mb-2 block text-xs font-bold uppercase tracking-wide text-primary">
               Programme Preference
             </span>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {(["Day", "Boarding"] as const).map((mode) => {
                 const disabled = mode === "Boarding" && !canBoard;
                 const active = form.enrollmentMode === mode;
@@ -416,7 +417,7 @@ function AdmissionsPortalInner({
                     onClick={() => setForm({ ...form, enrollmentMode: mode })}
                     className={`rounded-2xl border px-4 py-3 text-left text-sm font-semibold transition-all ${
                       active
-                        ? "border-primary bg-primary-fixed/60 text-primary shadow-xs"
+                        ? "border-primary bg-primary-fixed/70 text-primary shadow-xs"
                         : "border-outline-variant bg-surface text-on-surface-variant hover:border-primary/40"
                     } ${disabled ? "cursor-not-allowed opacity-50" : ""}`}
                   >
@@ -439,19 +440,19 @@ function AdmissionsPortalInner({
 
         {/* Section 2: Parent / Guardian Contact */}
         <fieldset className="space-y-4 border-t border-outline-variant/70 pt-6">
-          <legend className="flex items-center gap-2.5 text-sm font-bold uppercase tracking-wider text-primary">
+          <legend className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-primary sm:text-sm">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gold text-xs font-bold text-primary-deep">
               2
             </span>
             Parent / Guardian Contact
           </legend>
 
-          <div>
+          <div className="min-w-0">
             <label
               htmlFor="adm-parentName"
               className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-primary"
             >
-              Parent / Guardian Full Name <span className="text-red-600">*</span>
+              Parent / Guardian Full Name <span className="text-gold-text">*</span>
             </label>
             <input
               id="adm-parentName"
@@ -467,12 +468,12 @@ function AdmissionsPortalInner({
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <div>
+            <div className="min-w-0">
               <label
                 htmlFor="adm-phone"
                 className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-primary"
               >
-                Phone / WhatsApp Number <span className="text-red-600">*</span>
+                Phone / WhatsApp Number <span className="text-gold-text">*</span>
               </label>
               <input
                 id="adm-phone"
@@ -487,12 +488,12 @@ function AdmissionsPortalInner({
               />
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label
                 htmlFor="adm-email"
                 className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-primary"
               >
-                Email Address <span className="text-red-600">*</span>
+                Email Address <span className="text-gold-text">*</span>
               </label>
               <input
                 id="adm-email"
@@ -511,14 +512,14 @@ function AdmissionsPortalInner({
 
         {/* Section 3: Notes */}
         <fieldset className="space-y-4 border-t border-outline-variant/70 pt-6">
-          <legend className="flex items-center gap-2.5 text-sm font-bold uppercase tracking-wider text-primary">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-secondary text-xs font-bold text-white">
+          <legend className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-primary sm:text-sm">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-sky-deep text-xs font-bold text-white">
               3
             </span>
             Questions &amp; Campus Tour Preference
           </legend>
 
-          <div>
+          <div className="min-w-0">
             <label
               htmlFor="adm-message"
               className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-primary"
@@ -540,10 +541,10 @@ function AdmissionsPortalInner({
         {errorMessage ? (
           <div
             role="alert"
-            className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"
+            className="rounded-2xl border border-gold/50 bg-[#FDF6E3] p-4 text-sm text-primary-deep"
           >
             <div className="flex items-start gap-2.5">
-              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" aria-hidden="true" />
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-gold-text" aria-hidden="true" />
               <div className="space-y-3">
                 <p className="font-medium">{errorMessage}</p>
                 {status === "error" ? (
@@ -551,10 +552,10 @@ function AdmissionsPortalInner({
                     href={buildWhatsAppUrl(buildSummaryMessage(referenceCode))}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#16A34A] px-4 py-2 text-xs font-bold text-white hover:bg-[#15803D]"
+                    className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-bold text-white hover:bg-primary-container"
                   >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                    <span>Send Inquiry Directly via WhatsApp</span>
+                    <MessageCircle className="h-4 w-4 text-gold-light" aria-hidden="true" />
+                    <span>Send Enquiry Directly via WhatsApp</span>
                   </a>
                 ) : null}
               </div>
@@ -562,28 +563,28 @@ function AdmissionsPortalInner({
           </div>
         ) : null}
 
-        <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="btn-asymmetric btn-press inline-flex items-center justify-center gap-2 bg-primary px-8 py-4 text-sm font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary-container disabled:cursor-not-allowed disabled:opacity-70"
+            className="btn-asymmetric btn-press inline-flex w-full items-center justify-center gap-2 bg-primary px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary-container disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:py-4"
           >
             {status === "submitting" ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                <span>Submitting Inquiry…</span>
+                <span>Submitting Enquiry…</span>
               </>
             ) : (
               <>
                 <Send className="h-4 w-4" aria-hidden="true" />
-                <span>Submit Admission Inquiry</span>
+                <span>Submit Admission Enquiry</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </>
             )}
           </button>
 
-          <p className="text-xs text-on-surface-variant">
-            No online payment required to submit an inquiry.
+          <p className="text-center text-xs text-on-surface-variant sm:text-left">
+            No online payment required to submit an enquiry.
           </p>
         </div>
       </form>

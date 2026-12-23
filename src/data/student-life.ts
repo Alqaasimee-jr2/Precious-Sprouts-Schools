@@ -120,7 +120,7 @@ export const STUDENT_CLUBS: ClubItem[] = [
   },
   {
     id: "eco-club",
-    name: "Eco / Green Earth Club",
+    name: "Eco & Environmental Club",
     category: "Faith & Arts",
     description:
       "Campus gardening, sanitation stewardship, recycling drives, and environmental care.",
@@ -149,8 +149,8 @@ export const SCHOOL_HOUSES: SchoolHouse[] = [
     id: "blue",
     name: "Blue House",
     motto: "Wisdom, Calm & Determination",
-    colorHex: "#003366",
-    bgClass: "bg-[#003366]",
+    colorHex: "#0B4EA2",
+    bgClass: "bg-[#0B4EA2]",
     description:
       "Known for disciplined teamwork, tactical relay finishes, and proud sportsmanship across track and field events.",
     image: "/images/campus/blue-house.webp",
@@ -160,8 +160,8 @@ export const SCHOOL_HOUSES: SchoolHouse[] = [
     id: "red",
     name: "Red House",
     motto: "Courage, Energy & Resilience",
-    colorHex: "#B91C1C",
-    bgClass: "bg-[#B91C1C]",
+    colorHex: "#0284C7",
+    bgClass: "bg-[#0284C7]",
     description:
       "Fierce competitors with unstoppable spirit, vibrant house marches, and standout athletic performances.",
     image: "/images/campus/red-house.webp",
@@ -171,11 +171,11 @@ export const SCHOOL_HOUSES: SchoolHouse[] = [
     id: "yellow",
     name: "Yellow House",
     motto: "Radiance, Excellence & Unity",
-    colorHex: "#D4AF37",
-    bgClass: "bg-[#D4AF37]",
+    colorHex: "#D4A12A",
+    bgClass: "bg-[#D4A12A]",
     description:
       "Radiating warmth and golden determination in track sprints, long jump, and spirited inter-house cheers.",
-    image: "/images/campus/yellow-house.webp",
+    image: "/images/campus/yellow-house-2.webp",
     alt: "Yellow House students cheering and competing at Precious Sprouts Sports Fest",
   },
 ];
@@ -255,26 +255,26 @@ export const BOARDING_DAILY_SCHEDULE: BoardingScheduleSlot[] = [
 
 export const CAMPUS_MOSAIC_ITEMS: CampusMosaicItem[] = [
   {
-    id: "sanitation",
-    label: "Community",
-    title: "Service & Sanitation Day",
-    image: "/images/campus/sanitation-day.webp",
-    alt: "Students participating in campus environment and sanitation day",
+    id: "taekwondo-action",
+    label: "Sports",
+    title: "Taekwondo & Martial Arts Action",
+    image: "/images/campus/taekwondo-action.webp",
+    alt: "Students performing a dynamic Taekwondo martial arts showcase at Sports Fest",
     span: "tall",
   },
   {
-    id: "athletics",
-    label: "Sports",
-    title: "Athletics & Field Events",
-    image: "/images/campus/long-jump-girl.webp",
-    alt: "Student competing in the long jump event during Sports Fest",
+    id: "lower-primary",
+    label: "Academics",
+    title: "Bright Classroom Learning",
+    image: "/images/campus/lower-primary.webp",
+    alt: "Precious Sprouts lower primary learners engaged in a bright sky-blue classroom",
   },
   {
-    id: "vocational",
-    label: "Vocational",
-    title: "Catering & Life Skills",
-    image: "/images/campus/cooking-practice.webp",
-    alt: "Students learning practical culinary and catering skills",
+    id: "rail-excursion",
+    label: "Excursion",
+    title: "Rail Discovery Excursion",
+    image: "/images/campus/train-trip-20240524.webp",
+    alt: "Primary boys in blue checkered uniforms enjoying views inside a modern Lagos train",
   },
   {
     id: "independence",
@@ -295,39 +295,39 @@ export const CAMPUS_MOSAIC_ITEMS: CampusMosaicItem[] = [
 
 export const SCHOOL_TRADITIONS: SchoolTradition[] = [
   {
-    id: "rer-symposium",
-    title: "Reading & Excellence Revelation (RER)",
-    tag: "Biennial Symposium",
+    id: "rer-celebration",
+    title: "Recognize, Encourage, Reward (RER)",
+    tag: "Flagship Celebration",
     description:
-      "Our flagship academic and spiritual showcase celebrating eloquence, stage presentations, Quran mastery, and graduation milestones.",
+      "Our flagship RER celebration honours student effort and excellence through stage presentations, Quran mastery, awards, and graduation milestones.",
     image: "/images/campus/rer-performance.webp",
-    alt: "Students presenting on stage during the Reading and Excellence Revelation symposium",
+    alt: "Students presenting on stage during the Recognize, Encourage, Reward (RER) celebration",
   },
   {
     id: "excursions",
     title: "Heritage & Discovery Excursions",
     tag: "Field Learning",
     description:
-      "Memorable educational journeys including Olumo Rock in Abeokuta and scenic rail adventures on the Lagos–Ibadan train corridor.",
-    image: "/images/campus/olumo-rock-trip-4294.webp",
-    alt: "Precious Sprouts female students in school uniform during the Olumo Rock excursion",
+      "Memorable educational journeys including Olumo Rock in Abeokuta and scenic rail adventures exploring modern Nigerian transit and geography.",
+    image: "/images/campus/olumo-rock-trip-4285.webp",
+    alt: "Precious Sprouts Primary and Secondary students in school uniform during the Olumo Rock excursion",
   },
   {
     id: "mosque-tarbiyah",
     title: "Congregational Prayers & Ramadan Tarbiyah",
     tag: "Spiritual Life",
     description:
-      "Daily prayers in the campus mosque, Quran reading groups, Ramadan charity drives, Itikaf reflections, and Dawah Day.",
+      "Daily prayers in the campus mosque, Quran reading groups, Ramadan charity drives, I'tikaf reflections, and Da'wah Day.",
     image: "/images/campus/mosque-and-kids-praying.webp",
     alt: "Students gathered inside the Precious Sprouts campus mosque for prayers",
   },
   {
-    id: "vocational-craft",
-    title: "Entrepreneurship & Practical Skills",
-    tag: "Real-World Ready",
+    id: "sports-taekwondo",
+    title: "Inter-House Sports & Taekwondo Excellence",
+    tag: "Athletic Spirit",
     description:
-      "Dedicated tailoring, fashion design, catering craft, and Talent & Entrepreneurship Week cultivating self-reliant young leaders.",
-    image: "/images/campus/tailoring-day.webp",
-    alt: "Students developing practical tailoring and garment design skills",
+      "Spirited house competitions, relay races, march-past parades, and disciplined Taekwondo training building strong minds and healthy bodies.",
+    image: "/images/campus/taekwondo-group.webp",
+    alt: "Precious Sprouts Taekwondo Club members lined up in crisp white uniforms on the school courtyard",
   },
 ];

@@ -67,7 +67,7 @@ export const SITE_CONFIG = {
   motto: "Sprouting Graciously",
   mottoExpanded: "Sprouting Graciously into Leaders of Tomorrow",
   arabicMotto: "إنبات بكل رقي",
-  arabicTagline: "إكتساب العلم",
+  arabicTagline: "اكتساب العلم",
   arabicTaglineMeaning: "Seeking Knowledge",
   philosophyQuote:
     "A school that knows where it comes from is a school that knows where it's going.",
@@ -104,13 +104,13 @@ export const SITE_CONFIG = {
     responseSla: "We respond to all enquiries within 24 hours on school days, in shaa Allah.",
   },
   palette: {
-    navy: "#003366",
-    navyDark: "#001F40",
-    gold: "#D4AF37",
-    sky: "#87CEEB",
-    green: "#228B22",
-    ivory: "#FFFFF0",
-    surface: "#FAF9F8",
+    navy: "#0B4EA2",
+    navyDark: "#072A5E",
+    gold: "#D4A12A",
+    sky: "#6EC1F6",
+    green: "#0284C7",
+    ivory: "#FAFBFD",
+    surface: "#FAFBFD",
   },
   art: {
     heroStudent: "/images/art/hero-student-chibi.webp",
@@ -155,7 +155,7 @@ export const STORY_PARAGRAPHS: string[] = [
 export const VISION_MISSION = {
   vision: {
     title: "Our Vision",
-    body: "To be the premier Islamic educational institution in Lagos, recognized nationally for producing well-rounded, innovative, morally grounded, and globally competitive leaders who excel in every sphere of life.",
+    body: "To be the premier Islamic educational institution in Lagos, recognised nationally for producing well-rounded, innovative, morally grounded, and globally competitive leaders who excel in every sphere of life.",
   },
   mission: {
     title: "Our Mission",
@@ -217,10 +217,10 @@ export const FEATURE_PILLARS: FeaturePillar[] = [
   },
   {
     id: "green-campus",
-    title: "Green Campus",
+    title: "Clean & Caring Campus",
     description:
-      "A clean, safe, eco-conscious learning sanctuary nurturing the earth-stewards of tomorrow.",
-    accent: "green",
+      "A clean, safe, eco-conscious learning sanctuary nurturing responsible stewards of tomorrow.",
+    accent: "sky",
     icon: "leaf",
   },
 ];
@@ -271,7 +271,7 @@ export const HERITAGE_PILLARS: HeritagePillar[] = [
     arabicTerm: "Imaan",
     arabicScript: "إيمان",
     description:
-      "Tarbiyah-centered education firmly anchored in the Quran and authentic Sunnah.",
+      "Tarbiyah-centred education firmly anchored in the Quran and authentic Sunnah.",
     icon: "mosque",
   },
   {
@@ -289,7 +289,7 @@ export const HERITAGE_PILLARS: HeritagePillar[] = [
     arabicTerm: "Akhlaq",
     arabicScript: "أخلاق",
     description:
-      "Integrity, discipline, respect for elders, and compassion modeled daily by staff and students.",
+      "Integrity, discipline, respect for elders, and compassion modelled daily by staff and students.",
     icon: "heart-handshake",
   },
   {
@@ -308,9 +308,9 @@ export const MARQUEE_ITEMS: MarqueeItem[] = [
   { english: "Sprouting Graciously", arabic: "إنبات بكل رقي" },
   { english: "African Heritage Pride", arabic: "التراث الأفريقي" },
   { english: "21st-Century STEM & ICT", arabic: "العلوم والتقنية" },
-  { english: "Seeking Knowledge", arabic: "إكتساب العلم" },
+  { english: "Seeking Knowledge", arabic: "اكتساب العلم" },
   { english: "Safe JSS & SSS Boarding", arabic: "السكن الداخلي الآمن" },
-  { english: "Green Earth Stewardship", arabic: "حماية البيئة" },
+  { english: "Recognize, Encourage, Reward", arabic: "التقدير والتشجيع" },
   { english: "Multilingual Excellence", arabic: "التميز اللغوي" },
 ];
 
@@ -337,7 +337,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: "hajiya-amina",
     quote:
-      "Precious Sprouts has a rare quality — they actually know every child by name. The teachers are exceptional and the extracurricular programs are outstanding.",
+      "Precious Sprouts has a rare quality — they actually know every child by name. The teachers are exceptional and the extracurricular programmes are outstanding.",
     author: "Hajiya Amina",
     initials: "HA",
     role: "Parent of 3 Students",

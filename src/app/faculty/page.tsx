@@ -10,6 +10,7 @@ import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import FacultyDirectory from "@/components/faculty/FacultyDirectory";
 import { SITE_CONFIG, SITE_URL } from "@/data/site";
 import {
+  ALL_STAFF,
   HEAD_OF_SCHOOL_MESSAGE,
   LEADERSHIP_TEAM,
   STAFF_GROUP_BANNER,
@@ -55,7 +56,7 @@ export default function FacultyPage() {
         image={{
           src: STAFF_GROUP_BANNER.image,
           alt: STAFF_GROUP_BANNER.alt,
-          badge: "14+ Core Educators",
+          badge: `${ALL_STAFF.length}+ Core Educators`,
           badgeSubtext: "Crèche to Senior Secondary",
           curve: 4,
           priority: true,
@@ -64,7 +65,7 @@ export default function FacultyPage() {
           <>
             <Link
               href="/careers"
-              className="btn-asymmetric btn-press inline-flex items-center gap-2 bg-primary px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary-container"
+              className="btn-asymmetric btn-press inline-flex w-full items-center justify-center gap-2 bg-primary px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary-container sm:w-auto"
             >
               <Users className="h-4 w-4 text-gold-light" aria-hidden="true" />
               <span>Join Our Teaching Family</span>
@@ -72,7 +73,7 @@ export default function FacultyPage() {
             </Link>
             <Link
               href="/contact?topic=tour"
-              className="btn-press inline-flex items-center gap-2 rounded-full border border-primary/20 bg-surface-lowest px-6 py-3.5 text-sm font-semibold text-primary hover:bg-primary-fixed/40"
+              className="btn-press inline-flex w-full items-center justify-center gap-2 rounded-full border border-primary/20 bg-surface-lowest px-6 py-3.5 text-sm font-semibold text-primary hover:bg-primary-fixed/40 sm:w-auto"
             >
               <span>Meet Us in Person</span>
             </Link>
@@ -83,17 +84,17 @@ export default function FacultyPage() {
       {/* Featured Head of School Welcome Card */}
       <section className="section-pad bg-surface-lowest">
         <div className="mx-auto max-w-7xl">
-          <AnimatedSection className="overflow-hidden rounded-[2.5rem] border border-outline-variant bg-surface shadow-xl shadow-primary/5">
-            <div className="grid items-center gap-8 lg:grid-cols-12">
+          <AnimatedSection className="overflow-hidden rounded-[1.75rem] border border-outline-variant bg-surface shadow-xl shadow-primary/5 sm:rounded-[2.5rem]">
+            <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-8">
               <div className="relative aspect-[4/3] w-full overflow-hidden lg:col-span-5 lg:h-full lg:aspect-auto lg:min-h-[380px]">
                 <Image
                   src="/images/campus/teacher-and-student.webp"
                   alt="Precious Sprouts educator guiding a young student through phonics on the classroom whiteboard"
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
-                <div className="glass absolute bottom-4 left-4 right-4 rounded-2xl px-4 py-3 sm:right-auto">
+                <div className="glass absolute bottom-3 left-3 right-3 rounded-2xl px-4 py-2.5 sm:bottom-4 sm:left-4 sm:right-auto sm:py-3">
                   <p className="font-headline text-sm font-bold text-primary">
                     Personal Mentorship
                   </p>
@@ -103,25 +104,25 @@ export default function FacultyPage() {
                 </div>
               </div>
 
-              <div className="p-7 sm:p-10 lg:col-span-7 lg:p-12">
-                <div className="inline-flex items-center gap-2 rounded-full bg-gold/20 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-gold-text">
+              <div className="p-5 sm:p-10 lg:col-span-7 lg:p-12">
+                <div className="inline-flex items-center gap-2 rounded-full bg-[#FDF6E3] px-3.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-gold-text">
                   <Quote className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Message from the Head of School</span>
                 </div>
 
-                <blockquote className="mt-5 font-headline text-xl leading-relaxed text-primary sm:text-2xl">
+                <blockquote className="mt-4 font-headline text-lg leading-relaxed text-primary sm:mt-5 sm:text-2xl">
                   &ldquo;{HEAD_OF_SCHOOL_MESSAGE.quoteFull}&rdquo;
                 </blockquote>
 
-                <div className="mt-6 flex items-center gap-4 border-t border-outline-variant pt-5">
+                <div className="mt-6 flex items-center gap-3.5 border-t border-outline-variant pt-5">
                   <div
                     aria-hidden="true"
-                    className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary font-headline text-base font-bold text-gold-light"
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary font-headline text-base font-bold text-gold-light"
                   >
                     GF
                   </div>
                   <div>
-                    <p className="font-headline text-lg font-bold text-primary">
+                    <p className="font-headline text-base font-bold text-primary sm:text-lg">
                       {HEAD_OF_SCHOOL_MESSAGE.author}
                     </p>
                     <p className="text-xs font-bold uppercase tracking-wider text-gold-text">
@@ -145,17 +146,17 @@ export default function FacultyPage() {
       {/* Full-Width Authentic Faculty Team Portrait */}
       <section className="section-pad bg-surface-lowest">
         <div className="mx-auto max-w-7xl">
-          <AnimatedSection className="overflow-hidden rounded-[2.5rem] border border-outline-variant bg-primary-deep shadow-2xl shadow-primary/15">
-            <div className="relative aspect-[16/9] w-full sm:aspect-[21/10]">
+          <AnimatedSection className="overflow-hidden rounded-[1.75rem] border border-outline-variant bg-primary-deep shadow-2xl shadow-primary/15 sm:rounded-[2.5rem]">
+            <div className="relative aspect-[16/10] w-full sm:aspect-[21/10]">
               <Image
                 src={STAFF_GROUP_BANNER.image}
                 alt={STAFF_GROUP_BANNER.alt}
                 fill
                 sizes="(max-width: 1280px) 100vw, 1240px"
-                className="object-cover"
+                className="object-cover object-top"
               />
             </div>
-            <div className="border-t-4 border-gold px-6 py-8 text-center sm:px-10">
+            <div className="border-t-4 border-gold px-5 py-6 text-center sm:px-10 sm:py-8">
               <h2 className="font-headline text-2xl font-bold text-gold-light sm:text-3xl">
                 {STAFF_GROUP_BANNER.title}
               </h2>
@@ -173,7 +174,7 @@ export default function FacultyPage() {
         titleAccent="Family."
         description="We welcome passionate, qualified, and faith-grounded educators across Early Years, Primary, Secondary STEM, Arabic/Quran, and Boarding pastoral care."
         primaryAction={{ label: "Explore Open Positions", href: "/careers" }}
-        secondaryAction={{ label: "Admissions Inquiries", href: "/admissions" }}
+        secondaryAction={{ label: "Admissions Enquiries", href: "/admissions" }}
       />
     </>
   );

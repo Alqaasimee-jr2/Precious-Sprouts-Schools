@@ -31,24 +31,24 @@ const ACCENT_STYLES: Record<
   },
   gold: {
     shieldBg: "bg-gold",
-    shieldRing: "ring-primary/30",
+    shieldRing: "ring-primary/25",
     shieldText: "text-primary-deep",
-    pillBg: "bg-gold/20",
+    pillBg: "bg-[#FDF6E3]",
     pillText: "text-gold-text",
   },
   sky: {
     shieldBg: "bg-sky-deep",
     shieldRing: "ring-sky/60",
     shieldText: "text-white",
-    pillBg: "bg-primary-fixed/80",
+    pillBg: "bg-primary-fixed/85",
     pillText: "text-sky-deep",
   },
   green: {
-    shieldBg: "bg-secondary",
-    shieldRing: "ring-gold/45",
-    shieldText: "text-white",
-    pillBg: "bg-secondary-soft",
-    pillText: "text-secondary",
+    shieldBg: "bg-primary-deep",
+    shieldRing: "ring-sky/50",
+    shieldText: "text-sky",
+    pillBg: "bg-primary-fixed",
+    pillText: "text-primary",
   },
 };
 
@@ -63,10 +63,10 @@ function MonogramShield({
   return (
     <div
       aria-hidden="true"
-      className={`relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl rounded-b-[1.75rem] ${styles.shieldBg} ring-2 ${styles.shieldRing} shadow-md`}
+      className={`relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl rounded-b-[1.5rem] sm:h-16 sm:w-16 sm:rounded-b-[1.75rem] ${styles.shieldBg} ring-2 ${styles.shieldRing} shadow-md`}
     >
-      <div className="pointer-events-none absolute inset-1 rounded-xl rounded-b-[1.45rem] border border-white/25" />
-      <span className={`font-headline text-xl font-bold tracking-wide ${styles.shieldText}`}>
+      <div className="pointer-events-none absolute inset-1 rounded-xl rounded-b-[1.25rem] border border-white/25 sm:rounded-b-[1.45rem]" />
+      <span className={`font-headline text-lg font-bold tracking-wide sm:text-xl ${styles.shieldText}`}>
         {initials}
       </span>
     </div>
@@ -76,8 +76,8 @@ function MonogramShield({
 function StaffCard({ member }: { member: StaffMember }) {
   const styles = ACCENT_STYLES[member.accent];
   return (
-    <article className="group flex h-full flex-col rounded-3xl border border-outline-variant bg-surface-lowest p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-xl hover:shadow-primary/5">
-      <div className="flex items-start justify-between gap-4">
+    <article className="group flex h-full flex-col rounded-3xl border border-outline-variant bg-surface-lowest p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-xl hover:shadow-primary/5 sm:p-6">
+      <div className="flex items-start justify-between gap-3">
         <MonogramShield initials={member.initials} accent={member.accent} />
         <span
           className={`inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${styles.pillBg} ${styles.pillText}`}
@@ -86,20 +86,20 @@ function StaffCard({ member }: { member: StaffMember }) {
         </span>
       </div>
 
-      <div className="mt-5 flex-1">
+      <div className="mt-4 flex-1 sm:mt-5">
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-gold-text">
           {member.role}
         </p>
         <h3 className="mt-1 font-headline text-xl font-bold text-primary">
           {member.name}
         </h3>
-        <p className="mt-2.5 text-sm leading-relaxed text-on-surface-variant">
+        <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">
           {member.bio}
         </p>
       </div>
 
-      <div className="mt-5 flex items-center gap-2 border-t border-outline-variant/60 pt-3.5 text-xs font-semibold text-primary/80">
-        <GraduationCap className="h-3.5 w-3.5 text-secondary" aria-hidden="true" />
+      <div className="mt-4 flex items-center gap-2 border-t border-outline-variant/60 pt-3.5 text-xs font-semibold text-primary/80 sm:mt-5">
+        <GraduationCap className="h-3.5 w-3.5 text-sky-deep" aria-hidden="true" />
         <span>{member.levelScope}</span>
       </div>
     </article>
@@ -128,7 +128,7 @@ export default function FacultyDirectory({
   }, [teachingStaff, selectedDept, query]);
 
   return (
-    <div className="space-y-16">
+    <div className="space-y-12 sm:space-y-16">
       {/* Section 1: School Leadership */}
       <div>
         <div className="flex flex-col justify-between gap-3 border-b border-gold/40 pb-5 sm:flex-row sm:items-end">
@@ -137,7 +137,7 @@ export default function FacultyDirectory({
               <Award className="h-3.5 w-3.5" aria-hidden="true" />
               Executive &amp; Academic Guidance
             </span>
-            <h2 className="mt-1.5 font-headline text-3xl font-bold text-primary">
+            <h2 className="mt-1.5 font-headline text-2xl font-bold text-primary sm:text-3xl">
               School Leadership ({leadership.length})
             </h2>
           </div>
@@ -147,7 +147,7 @@ export default function FacultyDirectory({
           </p>
         </div>
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-5 sm:mt-8 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {leadership.map((leader) => (
             <StaffCard key={leader.id} member={leader} />
           ))}
@@ -158,16 +158,16 @@ export default function FacultyDirectory({
       <div>
         <div className="flex flex-col justify-between gap-4 border-b border-primary/15 pb-5 lg:flex-row lg:items-end">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.18em] text-secondary">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.18em] text-sky-deep">
               <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
               Classroom &amp; Pastoral Mentors
             </span>
-            <h2 className="mt-1.5 font-headline text-3xl font-bold text-primary">
+            <h2 className="mt-1.5 font-headline text-2xl font-bold text-primary sm:text-3xl">
               Our Teaching Staff ({teachingStaff.length})
             </h2>
           </div>
 
-          <div className="relative w-full max-w-xs">
+          <div className="relative w-full lg:max-w-xs">
             <label htmlFor="faculty-search" className="sr-only">
               Search educators by name or subject
             </label>
@@ -181,16 +181,16 @@ export default function FacultyDirectory({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search name or subject…"
-              className="form-input-base pl-10 py-2.5"
+              className="form-input-base py-2.5 pl-10"
             />
           </div>
         </div>
 
-        {/* Department Filter Pills */}
+        {/* Department Filter Pills — neat horizontal scroll on mobile */}
         <div
           role="group"
           aria-label="Filter teaching staff by department"
-          className="mt-6 flex flex-wrap gap-2"
+          className="mt-5 flex gap-2 overflow-x-auto pb-1 sm:mt-6 sm:flex-wrap sm:overflow-visible sm:pb-0"
         >
           {TEACHING_DEPARTMENTS.map((dept) => {
             const count =
@@ -204,7 +204,7 @@ export default function FacultyDirectory({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelectedDept(dept)}
-                className={`btn-press inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
+                className={`btn-press inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-bold transition-all sm:px-4 sm:text-sm ${
                   active
                     ? "bg-primary text-white shadow-sm"
                     : "border border-outline-variant bg-surface-lowest text-on-surface-variant hover:border-primary/40 hover:text-primary"
@@ -224,13 +224,13 @@ export default function FacultyDirectory({
         </div>
 
         {filteredFaculty.length > 0 ? (
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-5 sm:mt-8 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {filteredFaculty.map((member) => (
               <StaffCard key={member.id} member={member} />
             ))}
           </div>
         ) : (
-          <div className="mt-8 rounded-3xl border border-outline-variant bg-surface-lowest p-10 text-center">
+          <div className="mt-8 rounded-3xl border border-outline-variant bg-surface-lowest p-8 text-center sm:p-10">
             <Sparkles className="mx-auto h-8 w-8 text-gold" aria-hidden="true" />
             <h3 className="mt-3 font-headline text-xl font-bold text-primary">
               No educators matched &ldquo;{query}&rdquo;

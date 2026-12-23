@@ -44,7 +44,7 @@ const TERMS_SECTIONS = [
     number: "01",
     title: "Acceptance of These Terms",
     paragraphs: [
-      `Welcome to the official website of ${SITE_CONFIG.name} (${SITE_CONFIG.domain}). By accessing, browsing, printing resources from, or submitting an inquiry through this website, you agree to comply with these Terms of Use and all applicable laws of the Federal Republic of Nigeria.`,
+      `Welcome to the official website of ${SITE_CONFIG.name} (${SITE_CONFIG.domain}). By accessing, browsing, printing resources from, or submitting an enquiry through this website, you agree to comply with these Terms of Use and all applicable laws of the Federal Republic of Nigeria.`,
       "If you do not agree with any provision of these Terms, please discontinue using the website and reach our school administration office directly in person or by telephone.",
     ],
   },
@@ -54,7 +54,7 @@ const TERMS_SECTIONS = [
     title: "Website Accuracy & Academic Calendar Updates",
     paragraphs: [
       "We take diligent care to keep our prospectus, academic wing descriptions, uniform policy, news stories, and 2026/2027 academic calendar accurate and up to date. However, school operations occasionally evolve in response to Lagos State Ministry of Education directives, national holidays, or Islamic lunar calendar sightings.",
-      "Dates for Ramadan, Itikaf, Eid al-Fitr, and Eid al-Adha published on our Calendar page and downloadable .ics files are estimates based on astronomical projections and remain subject to official crescent moon sighting announcements. Official written circulars from the Head of School or Principal always take precedence over website summaries.",
+      "Dates for Ramadan, I'tikaf, Eid al-Fitr, and Eid al-Adha published on our Calendar page and downloadable .ics files are estimates based on astronomical projections and remain subject to official crescent moon sighting announcements. Official written circulars from the Head of School or Principal always take precedence over website summaries.",
     ],
   },
   {
@@ -62,8 +62,8 @@ const TERMS_SECTIONS = [
     number: "03",
     title: "Admissions, Placement & Tuition Policies",
     paragraphs: [
-      "Submitting an online Admission Inquiry, downloading our printable Application Form, or scheduling a campus tour does not automatically constitute an offer of admission or guarantee boarding placement.",
-      "Formal enrollment into Crèche, Nursery, Primary, Junior Secondary (JSS), or Senior Secondary (SSS) requires completion of our placement assessment, verification of required documents (birth certificate, passport photographs, previous school reports, medical records, and parent ID), and issuance of an official Admission Letter from Precious Sprouts Schools.",
+      "Submitting an online Admission Enquiry, downloading our printable Application Form, or scheduling a campus tour does not automatically constitute an offer of admission or guarantee boarding placement.",
+      "Formal enrolment into Crèche, Nursery, Primary, Junior Secondary (JSS), or Senior Secondary (SSS) requires completion of our placement assessment, verification of required documents (birth certificate, passport photographs, previous school reports, medical records, and parent ID), and issuance of an official Admission Letter from Precious Sprouts Schools.",
       "Tuition schedules, boarding fees, and sibling discount eligibility (up to 10% starting from the third child) are confirmed directly by the School Bursary.",
     ],
   },
@@ -129,13 +129,13 @@ export default function TermsOfUsePage() {
 
       <section className="section-pad mx-auto max-w-5xl">
         {/* Effective Notice */}
-        <div className="mb-10 flex flex-col gap-4 rounded-[2rem] border border-gold/40 bg-surface-lowest p-6 shadow-xs sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-8 flex flex-col gap-4 rounded-3xl border border-gold/45 bg-surface-lowest p-5 shadow-xs sm:mb-10 sm:flex-row sm:items-center sm:justify-between sm:rounded-[2rem] sm:p-6">
           <div className="flex items-start gap-3.5">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary-fixed text-primary">
               <Scale className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <p className="font-headline text-lg font-bold text-primary">
+              <p className="font-headline text-base font-bold text-primary sm:text-lg">
                 Last Updated: September 2026 (2026/2027 Session)
               </p>
               <p className="mt-0.5 text-xs text-on-surface-variant">
@@ -150,12 +150,12 @@ export default function TermsOfUsePage() {
         </div>
 
         {/* Terms Articles */}
-        <div className="space-y-6">
+        <div className="space-y-5 sm:space-y-6">
           {TERMS_SECTIONS.map((section) => (
             <article
               key={section.id}
               id={section.id}
-              className="rounded-[2rem] border border-outline-variant bg-surface-lowest p-6 shadow-xs sm:p-8"
+              className="rounded-3xl border border-outline-variant bg-surface-lowest p-5 shadow-xs sm:rounded-[2rem] sm:p-8"
             >
               <div className="flex items-baseline gap-3">
                 <span className="font-headline text-sm font-bold text-gold-text">
@@ -166,7 +166,7 @@ export default function TermsOfUsePage() {
                 </h2>
               </div>
 
-              <div className="mt-4 space-y-3 text-sm leading-relaxed text-on-surface">
+              <div className="mt-3.5 space-y-3 text-sm leading-relaxed text-on-surface sm:mt-4">
                 {section.paragraphs.map((para, index) => (
                   <p key={index}>{para}</p>
                 ))}
@@ -176,8 +176,8 @@ export default function TermsOfUsePage() {
         </div>
 
         {/* Contact & Related Legal Links */}
-        <aside className="mt-10 rounded-[2rem] border border-primary/15 bg-primary-fixed/35 p-6 sm:p-8">
-          <h2 className="font-headline text-2xl font-bold text-primary">
+        <aside className="mt-8 rounded-3xl border border-primary/15 bg-primary-fixed/40 p-5 sm:mt-10 sm:rounded-[2rem] sm:p-8">
+          <h2 className="font-headline text-xl font-bold text-primary sm:text-2xl">
             Questions About These Terms?
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-on-surface-variant">
@@ -185,13 +185,13 @@ export default function TermsOfUsePage() {
             admissions procedures, please contact our Ikotun campus administration desk.
           </p>
 
-          <div className="mt-5 flex flex-wrap items-center gap-4 text-xs font-bold">
+          <div className="mt-5 flex flex-wrap items-center gap-3 text-xs font-bold sm:gap-4">
             <a
               href={`mailto:${SITE_CONFIG.contact.email}`}
               className="btn-asymmetric btn-press inline-flex items-center gap-2 bg-primary px-5 py-2.5 text-white shadow-sm hover:bg-primary-container"
             >
               <Mail className="h-3.5 w-3.5 text-gold-light" aria-hidden="true" />
-              <span>{SITE_CONFIG.contact.email}</span>
+              <span className="break-all">{SITE_CONFIG.contact.email}</span>
             </a>
             <Link
               href="/privacy-policy"

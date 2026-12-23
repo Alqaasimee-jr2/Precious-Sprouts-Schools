@@ -66,7 +66,7 @@ async function main() {
   const schoolName = site.name || "Precious Sprouts Schools";
   const motto = site.motto || "Sprouting Graciously";
   const arabicMotto = site.arabicMotto || "إنبات بكل رقي";
-  const arabicTagline = site.arabicTagline || "إكتساب العلم";
+  const arabicTagline = site.arabicTagline || "اكتساب العلم";
   const address =
     typeof site.address === "string"
       ? site.address
@@ -133,13 +133,13 @@ async function main() {
     `- [Home](${siteUrl}/): Overview, Islamic & African heritage, academic journey, stats, testimonials`,
     `- [About Us](${siteUrl}/about): Our 15+ year story, Vision, Mission, Core Values (Inzibat, Itqan, Akhlaq, Aman), Leadership`,
     `- [Academics](${siteUrl}/academics): Crèche & Nursery, Primary, JSS & SSS curriculum, Pathway Finder, Boarding, STEM & Islamic Studies`,
-    `- [Admissions](${siteUrl}/admissions): 5-step process, on-site inquiry form, document checklist, sibling discounts & fee info`,
+    `- [Admissions](${siteUrl}/admissions): 5-step process, on-site enquiry form, document checklist, sibling discounts & fee info`,
     `- [Student Life](${siteUrl}/student-life): 11 clubs, Sports Houses (Blue, Red, Yellow), chronological daily boarding schedule & traditions`,
     `- [Faculty & Leadership](${siteUrl}/faculty): Head of School welcome message & full 14-member leadership and teaching directory`,
-    `- [Photo Gallery](${siteUrl}/gallery): 36 authentic campus, classroom, mosque, sports, vocational & excursion photos`,
-    `- [News & Notices](${siteUrl}/news): School achievements, excursions, RER symposium, events & live ${sessionLabel} notices`,
+    `- [Photo Gallery](${siteUrl}/gallery): Authentic campus, classroom, mosque, sports, vocational & excursion photos`,
+    `- [News & Notices](${siteUrl}/news): School achievements, excursions, Recognize, Encourage, Reward (RER), Sports Fest & live ${sessionLabel} notices`,
     `- [Academic Calendar](${siteUrl}/calendar): ${sessionLabel} 3-term schedule, Islamic observances & .ics calendar downloads`,
-    `- [Contact Us](${siteUrl}/contact): Campus visit booking, fee inquiry, WhatsApp & directions in Ikotun, Lagos`,
+    `- [Contact Us](${siteUrl}/contact): Campus visit booking, fee enquiry, WhatsApp & directions in Ikotun, Lagos`,
     `- [Careers](${siteUrl}/careers): Open teaching & pastoral roles at Precious Sprouts Schools`,
     "",
     "## Printable Resources & Policies",

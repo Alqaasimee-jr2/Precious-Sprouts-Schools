@@ -25,9 +25,9 @@ export interface ResourcePackItem {
 export const ADMISSION_STEPS: AdmissionStep[] = [
   {
     step: 1,
-    title: "Submit Inquiry",
+    title: "Submit Enquiry",
     description:
-      "Complete the online inquiry form below so Mr. Daud (Head of Admissions) can follow up within 24 hours.",
+      "Complete the online enquiry form below so Mr. Daud (Head of Admissions) can follow up within 24 hours.",
   },
   {
     step: 2,
@@ -212,7 +212,7 @@ export const PRINTABLE_APPLICATION_SECTIONS = [
       "Date of Birth & Gender",
       "Nationality & State of Origin",
       "Level Applying For (Crèche / Nursery / Primary / JSS / SSS)",
-      "Enrollment Type (Day Student / JSS Boarding / SSS Boarding)",
+      "Enrolment Type (Day Student / JSS Boarding / SSS Boarding)",
       "Preferred Entry Term & Session (2026/2027 or 2027/2028)",
       "Previous School Attended & Last Class Completed",
       "Known Medical Conditions / Allergies (if any)",

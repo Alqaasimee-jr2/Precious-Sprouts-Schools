@@ -16,7 +16,7 @@ import SchoolCrest from "@/components/brand/SchoolCrest";
 import PrintButton from "@/components/resources/PrintButton";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import { UNIFORM_POLICY } from "@/data/resources";
-import { ACADEMIC_SESSION } from "@/data/session";
+import { ACADEMIC_SESSION, getAcademicStatus } from "@/data/session";
 import { SITE_CONFIG, SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -55,19 +55,21 @@ export const metadata: Metadata = {
 const UNIFORM_SWATCHES: Record<string, { label: string; swatches: string[] }> = {
   "early-years-primary": {
     label: "Sky-Blue & Blue/White Plaid · White Hijab",
-    swatches: ["#87CEEB", "#1D4ED8", "#FFFFFF"],
+    swatches: ["#6EC1F6", "#0B4EA2", "#FFFFFF"],
   },
   "junior-secondary": {
     label: "Royal Blue & Ash Grey · Royal-Blue Hijab",
-    swatches: ["#1D4ED8", "#6B7280", "#003366"],
+    swatches: ["#0B4EA2", "#6B7280", "#072A5E"],
   },
   "senior-secondary": {
     label: "Sky Blue & Ash Grey · Sky-Blue Hijab",
-    swatches: ["#87CEEB", "#6B7280", "#003366"],
+    swatches: ["#6EC1F6", "#6B7280", "#072A5E"],
   },
 };
 
 export default function UniformPolicyPage() {
+  const status = getAcademicStatus();
+
   const breadcrumbSchema = buildBreadcrumbSchema(SITE_URL, [
     { name: "Home", path: "/" },
     { name: "Admissions", path: "/admissions" },
@@ -78,11 +80,11 @@ export default function UniformPolicyPage() {
     <>
       <JsonLd data={breadcrumbSchema} />
 
-      <div className="bg-surface pb-20 pt-28 sm:pt-32 print:bg-white print:p-0">
-        <div className="mx-auto max-w-5xl px-5 sm:px-8 print:max-w-none print:px-0">
+      <div className="bg-surface pb-16 pt-24 sm:pb-20 sm:pt-32 print:bg-white print:p-0">
+        <div className="mx-auto max-w-5xl px-4 sm:px-8 print:max-w-none print:px-0">
           {/* Screen-Only Utility Bar */}
-          <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-4 rounded-[1.75rem] border border-outline-variant bg-surface-lowest px-5 py-4 shadow-xs">
-            <div className="flex flex-wrap items-center gap-3">
+          <div className="no-print mb-5 flex flex-col gap-3 rounded-3xl border border-outline-variant bg-surface-lowest p-4 shadow-xs sm:mb-6 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <Link
                 href="/admissions"
                 className="inline-flex items-center gap-1.5 rounded-full border border-outline-variant bg-surface px-3.5 py-1.5 text-xs font-bold text-primary transition-colors hover:border-primary hover:bg-primary-fixed/40"
@@ -101,23 +103,23 @@ export default function UniformPolicyPage() {
                 href="/resources/application-form"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant transition-colors hover:text-primary"
               >
-                <ClipboardList className="h-3.5 w-3.5 text-secondary" aria-hidden="true" />
+                <ClipboardList className="h-3.5 w-3.5 text-gold-text" aria-hidden="true" />
                 <span>Application Form</span>
               </Link>
             </div>
 
-            <PrintButton label="Print / Save Uniform Policy" />
+            <PrintButton label="Print / Save Uniform Policy" className="w-full sm:w-auto" />
           </div>
 
           {/* Printable Policy Sheet */}
-          <article className="overflow-hidden rounded-[2rem] border border-outline-variant bg-surface-lowest shadow-lg shadow-primary/5 print:rounded-none print:border-0 print:shadow-none">
+          <article className="overflow-hidden rounded-3xl border border-outline-variant bg-surface-lowest shadow-lg shadow-primary/5 sm:rounded-[2rem] print:rounded-none print:border-0 print:shadow-none">
             {/* Official School Crest Letterhead */}
-            <header className="border-b-4 border-gold bg-primary-deep px-6 py-8 text-white sm:px-10 sm:py-10 print:bg-white print:px-0 print:py-4 print:text-black">
+            <header className="border-b-4 border-gold bg-primary-deep px-5 py-6 text-white sm:px-10 sm:py-10 print:bg-white print:px-0 print:py-4 print:text-black">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-center gap-4">
-                  <SchoolCrest className="h-16 w-16 shrink-0 sm:h-20 sm:w-20 print:h-14 print:w-14" />
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-light print:text-gold-text">
+                <div className="flex items-center gap-3.5 sm:gap-4">
+                  <SchoolCrest className="h-14 w-14 shrink-0 sm:h-20 sm:w-20 print:h-14 print:w-14" />
+                  <div className="min-w-0">
+                    <p className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-gold-light sm:text-[11px] print:text-gold-text">
                       Parent &amp; Student Handbook · {ACADEMIC_SESSION.label}
                     </p>
                     <h1 className="mt-1 font-headline text-2xl font-bold leading-tight text-white sm:text-4xl print:text-2xl print:text-primary">
@@ -138,9 +140,9 @@ export default function UniformPolicyPage() {
               </div>
             </header>
 
-            <div className="space-y-9 p-6 sm:p-10 lg:p-12 print:space-y-6 print:px-0 print:py-6">
+            <div className="space-y-8 p-5 sm:space-y-9 sm:p-10 lg:p-12 print:space-y-6 print:px-0 print:py-6">
               {/* Policy Philosophy Intro */}
-              <section className="rounded-3xl border border-primary/15 bg-primary-fixed/35 p-5 sm:p-6 print:bg-white">
+              <section className="rounded-3xl border border-primary/15 bg-primary-fixed/40 p-5 sm:p-6 print:bg-white">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-primary">
                   <Shirt className="h-4 w-4 text-sky-deep" aria-hidden="true" />
                   <span>Our Modesty &amp; Presentation Ethos</span>
@@ -151,7 +153,10 @@ export default function UniformPolicyPage() {
               </section>
 
               {/* Visual Reference Strip (Real PSS Uniform Photos) */}
-              <section aria-label="Campus uniform visual references" className="grid gap-4 sm:grid-cols-3">
+              <section
+                aria-label="Campus uniform visual references"
+                className="grid gap-4 sm:grid-cols-3"
+              >
                 <figure className="overflow-hidden rounded-2xl border border-outline-variant bg-surface">
                   <div className="relative aspect-[4/3] w-full overflow-hidden">
                     <Image
@@ -159,7 +164,7 @@ export default function UniformPolicyPage() {
                       alt="Primary school boys and girls in sky-blue and plaid uniform with white hijabs"
                       fill
                       sizes="(max-width: 640px) 92vw, 290px"
-                      className="object-cover"
+                      className="object-cover object-top"
                     />
                   </div>
                   <figcaption className="p-3 text-xs font-semibold text-primary">
@@ -174,7 +179,7 @@ export default function UniformPolicyPage() {
                       alt="Primary and Secondary boys wearing sky-blue, plaid, and royal-blue with grey trousers"
                       fill
                       sizes="(max-width: 640px) 92vw, 290px"
-                      className="object-cover"
+                      className="object-cover object-top"
                     />
                   </div>
                   <figcaption className="p-3 text-xs font-semibold text-primary">
@@ -189,7 +194,7 @@ export default function UniformPolicyPage() {
                       alt="Primary, JSS, and SSS girls wearing white, royal-blue, and sky-blue hijabs"
                       fill
                       sizes="(max-width: 640px) 92vw, 290px"
-                      className="object-cover"
+                      className="object-cover object-top"
                     />
                   </div>
                   <figcaption className="p-3 text-xs font-semibold text-primary">
@@ -199,7 +204,7 @@ export default function UniformPolicyPage() {
               </section>
 
               {/* Level-by-Level Specifications */}
-              <section className="space-y-6">
+              <section className="space-y-5 sm:space-y-6">
                 <h2 className="font-headline text-2xl font-bold text-primary">
                   Daily Uniform Specifications by Wing
                 </h2>
@@ -211,9 +216,9 @@ export default function UniformPolicyPage() {
                       key={group.id}
                       className="overflow-hidden rounded-3xl border border-outline-variant bg-surface-lowest print:break-inside-avoid"
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant bg-surface px-5 py-4 print:bg-white">
+                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant bg-surface px-4 py-4 sm:px-5 print:bg-white">
                         <div>
-                          <h3 className="font-headline text-xl font-bold text-primary">
+                          <h3 className="font-headline text-lg font-bold text-primary sm:text-xl">
                             {group.level}
                           </h3>
                           <p className="text-xs font-semibold text-sky-deep">
@@ -235,7 +240,7 @@ export default function UniformPolicyPage() {
                         ) : null}
                       </div>
 
-                      <div className="grid gap-6 p-5 md:grid-cols-2">
+                      <div className="grid gap-5 p-4 sm:p-5 md:grid-cols-2 md:gap-6">
                         <div>
                           <p className="text-xs font-bold uppercase tracking-wider text-primary">
                             Boys&apos; Standard Uniform
@@ -261,7 +266,7 @@ export default function UniformPolicyPage() {
                             {group.girls.map((item) => (
                               <li key={item} className="flex items-start gap-2">
                                 <CheckCircle2
-                                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-secondary"
+                                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-text"
                                   aria-hidden="true"
                                 />
                                 <span>{item}</span>
@@ -272,7 +277,7 @@ export default function UniformPolicyPage() {
                       </div>
 
                       {group.footwearAndNotes.length > 0 ? (
-                        <div className="border-t border-outline-variant/70 bg-surface-low/60 px-5 py-3.5 print:bg-white">
+                        <div className="border-t border-outline-variant/70 bg-surface-low/60 px-4 py-3.5 sm:px-5 print:bg-white">
                           <p className="text-[11px] font-bold uppercase tracking-wider text-gold-text">
                             Important Wing Notes
                           </p>
@@ -289,8 +294,8 @@ export default function UniformPolicyPage() {
               </section>
 
               {/* Sports, Friday & Club Attire */}
-              <section className="grid gap-6 md:grid-cols-2">
-                <div className="rounded-3xl border border-gold/40 bg-surface p-6 print:bg-white">
+              <section className="grid gap-5 md:grid-cols-2 md:gap-6">
+                <div className="rounded-3xl border border-gold/45 bg-[#FDF6E3]/55 p-5 sm:p-6 print:bg-white">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-gold-text">
                     <Sparkles className="h-4 w-4" aria-hidden="true" />
                     <span>Special Days &amp; Co-Curricular Attire</span>
@@ -307,8 +312,8 @@ export default function UniformPolicyPage() {
                   </div>
                 </div>
 
-                <div className="rounded-3xl border border-secondary/25 bg-secondary-soft/40 p-6 print:bg-white">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-secondary">
+                <div className="rounded-3xl border border-sky-deep/25 bg-primary-fixed/40 p-5 sm:p-6 print:bg-white">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-sky-deep">
                     <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                     <span>Grooming &amp; Labelling Standards</span>
                   </div>
@@ -316,7 +321,7 @@ export default function UniformPolicyPage() {
                     {UNIFORM_POLICY.groomingStandards.map((rule) => (
                       <li key={rule} className="flex items-start gap-2">
                         <CheckCircle2
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-secondary"
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-deep"
                           aria-hidden="true"
                         />
                         <span>{rule}</span>
@@ -332,24 +337,25 @@ export default function UniformPolicyPage() {
                       {SITE_CONFIG.address.short}.
                     </p>
                     <p className="mt-2 flex items-center gap-1.5 font-semibold text-primary">
-                      <Phone className="h-3.5 w-3.5 text-secondary" aria-hidden="true" />
+                      <Phone className="h-3.5 w-3.5 text-sky-deep" aria-hidden="true" />
                       <span>{SITE_CONFIG.contact.phoneDisplay}</span>
                     </p>
                   </div>
                 </div>
               </section>
 
-              {/* Screen-Only Quick Next Steps */}
-              <div className="no-print flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-primary/15 bg-primary-fixed/35 p-5">
+              {/* Screen-Only Quick Next Steps (Dynamic Academic Status) */}
+              <div className="no-print flex flex-col gap-4 rounded-3xl border border-primary/15 bg-primary-fixed/40 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="font-headline text-lg font-bold text-primary">
-                    Preparing for Second Term Resumption?
+                    Preparing for the Next School Milestone?
                   </p>
                   <p className="text-xs text-on-surface-variant">
-                    Resource &amp; Account offices open one week ahead of resumption (Jan 4–8, 2027).
+                    {status.statusLabel} · {status.nextMilestone}. Resource &amp; Account offices
+                    open one week ahead of resumption.
                   </p>
                 </div>
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap gap-2.5 sm:gap-3">
                   <Link
                     href="/calendar"
                     className="btn-press inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-surface-lowest px-4 py-2 text-xs font-bold text-primary hover:border-primary"

@@ -73,14 +73,14 @@ export default function CareersPage() {
           <>
             <a
               href="#open-positions"
-              className="btn-asymmetric btn-press inline-flex items-center gap-2 bg-primary px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary-container"
+              className="btn-asymmetric btn-press inline-flex w-full items-center justify-center gap-2 bg-primary px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary-container sm:w-auto"
             >
               <span>View Open Roles</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 text-gold-light" aria-hidden="true" />
             </a>
             <Link
               href="/faculty"
-              className="btn-press inline-flex items-center gap-2 rounded-full border border-primary/20 bg-surface-lowest px-6 py-3.5 text-sm font-semibold text-primary hover:bg-primary-fixed/40"
+              className="btn-press inline-flex w-full items-center justify-center gap-2 rounded-full border border-primary/20 bg-surface-lowest px-6 py-3.5 text-sm font-semibold text-primary hover:bg-primary-fixed/40 sm:w-auto"
             >
               <span>Meet Current Faculty</span>
             </Link>
@@ -95,19 +95,19 @@ export default function CareersPage() {
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
               Why Precious Sprouts
             </span>
-            <h2 className="mt-2 font-headline text-3xl font-bold text-primary sm:text-4xl">
+            <h2 className="mt-2 font-headline text-2xl font-bold text-primary sm:text-4xl">
               A Meaningful Place to Grow as an Educator
             </h2>
           </AnimatedSection>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
             {CAREER_PERKS.map((perk, idx) => (
               <AnimatedSection
                 key={perk.id}
                 delay={idx * 0.06}
-                className="rounded-3xl border border-outline-variant bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:bg-surface-lowest hover:shadow-lg hover:shadow-primary/5"
+                className="rounded-3xl border border-outline-variant bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:bg-surface-lowest hover:shadow-lg hover:shadow-primary/5 sm:p-6"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-fixed text-primary">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-fixed text-primary sm:h-12 sm:w-12">
                   <PerkIcon icon={perk.icon} />
                 </div>
                 <h3 className="mt-4 font-headline text-lg font-bold text-primary">
@@ -130,7 +130,7 @@ export default function CareersPage() {
       </section>
 
       <CtaBand
-        eyebrow="Looking to Enroll a Child?"
+        eyebrow="Looking to Enrol a Child?"
         title="Explore Our"
         titleAccent="Admissions Portal."
         description="Parents seeking Crèche, Nursery, Primary, JSS, or SSS places for the 2026/2027 academic session can apply online in minutes."

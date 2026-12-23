@@ -72,32 +72,34 @@ export default function AnnouncementBar() {
     <div
       role="region"
       aria-label="School announcement"
-      className="no-print relative border-b border-gold/25 bg-primary-deep text-white"
+      className="no-print relative border-b border-gold/30 bg-primary-deep text-white"
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-1.5 text-xs sm:px-8 lg:px-16">
-        {/* Live Announcement */}
-        <div className="flex min-w-0 flex-1 items-center gap-2.5 overflow-hidden">
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gold/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold-light ring-1 ring-gold/35">
-            <Sparkles className="h-3 w-3" aria-hidden="true" />
-            {current.badge}
+      <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-2 px-4 text-xs sm:h-10 sm:gap-3 sm:px-8 lg:px-16">
+        {/* Live Announcement — Clean, Zero Mid-Word Mobile Truncation */}
+        <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-2.5">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gold/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold-light ring-1 ring-gold/40">
+            <Sparkles className="h-3 w-3 shrink-0" aria-hidden="true" />
+            <span>{current.badge}</span>
           </span>
-          <p className="truncate text-xs text-slate-100/95">
+
+          <p className="hidden truncate text-xs text-slate-100/95 sm:block">
             {current.message}
           </p>
+
           <Link
             href={current.href}
             className="inline-flex shrink-0 items-center gap-1 font-bold text-gold-light underline-offset-4 transition-colors hover:text-white hover:underline"
           >
             <span>{current.ctaLabel}</span>
-            <ArrowRight className="h-3 w-3" aria-hidden="true" />
+            <ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true" />
           </Link>
         </div>
 
-        {/* Right: Hijri Date + Dismiss */}
-        <div className="flex shrink-0 items-center gap-3">
+        {/* Right: Hijri Date (md+) + Dismiss */}
+        <div className="flex shrink-0 items-center gap-2.5">
           {hijriDate ? (
             <span
-              className="hidden items-center gap-1.5 rounded-full border border-sky/25 bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-sky md:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full border border-sky/30 bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-sky md:inline-flex"
               title="Islamic Hijri Calendar Date"
             >
               <Calendar className="h-3 w-3 text-gold-light" aria-hidden="true" />
@@ -109,7 +111,7 @@ export default function AnnouncementBar() {
             type="button"
             onClick={handleDismiss}
             aria-label="Dismiss announcement bar"
-            className="flex h-6 w-6 items-center justify-center rounded-full text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+            className="flex h-7 w-7 items-center justify-center rounded-full text-sky/80 transition-colors hover:bg-white/10 hover:text-white"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
           </button>

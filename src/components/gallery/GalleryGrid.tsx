@@ -22,9 +22,9 @@ export interface GalleryGridProps {
 const CATEGORY_BADGE_MAP: Record<GalleryCategory, string> = {
   "Academics & Classrooms": "bg-primary-fixed text-primary border-primary/20",
   "Islamic & Spiritual Life": "bg-primary-deep text-gold-light border-gold/35",
-  "Sports & Houses": "bg-gold/20 text-gold-text border-gold/45",
-  "Vocational & Clubs": "bg-secondary-soft text-secondary border-secondary/25",
-  "Excursions & Heritage": "bg-sky/25 text-sky-deep border-sky-deep/25",
+  "Sports & Houses": "bg-[#FDF6E3] text-gold-text border-gold/45",
+  "Vocational & Clubs": "bg-primary-fixed/80 text-sky-deep border-sky-deep/30",
+  "Excursions & Heritage": "bg-sky-deep text-white border-sky-deep",
   "Events & Community": "bg-primary text-white border-primary",
 };
 
@@ -131,12 +131,18 @@ export default function GalleryGrid({ photos }: GalleryGridProps) {
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
         if (event.shiftKey) {
-          if (document.activeElement === first || !focusable.includes(document.activeElement as HTMLButtonElement)) {
+          if (
+            document.activeElement === first ||
+            !focusable.includes(document.activeElement as HTMLButtonElement)
+          ) {
             event.preventDefault();
             last.focus();
           }
         } else {
-          if (document.activeElement === last || !focusable.includes(document.activeElement as HTMLButtonElement)) {
+          if (
+            document.activeElement === last ||
+            !focusable.includes(document.activeElement as HTMLButtonElement)
+          ) {
             event.preventDefault();
             first.focus();
           }
@@ -156,12 +162,13 @@ export default function GalleryGrid({ photos }: GalleryGridProps) {
   return (
     <section className="section-pad mx-auto max-w-7xl">
       {/* Category Filter Toolbar */}
-      <div className="glass rounded-[2rem] p-5 shadow-xs sm:p-6">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className="glass rounded-3xl p-4 shadow-xs sm:rounded-[2rem] sm:p-6">
+        <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between">
+          {/* Swipeable horizontal pill row on mobile, wrap on tablet+ */}
           <div
             role="group"
             aria-label="Filter campus photographs by category"
-            className="flex flex-wrap items-center gap-2"
+            className="flex items-center gap-2 overflow-x-auto pb-1.5 [-ms-overflow-style:none] [scrollbar-width:none] sm:flex-wrap sm:overflow-visible sm:pb-0 [&::-webkit-scrollbar]:hidden"
           >
             {GALLERY_CATEGORIES.map((category) => {
               const isActive = selectedCategory === category;
@@ -172,7 +179,7 @@ export default function GalleryGrid({ photos }: GalleryGridProps) {
                   type="button"
                   onClick={() => handleCategorySelect(category)}
                   aria-pressed={isActive}
-                  className={`btn-press inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
+                  className={`btn-press inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-bold transition-all sm:gap-2 sm:px-4 sm:py-2 sm:text-sm ${
                     isActive
                       ? "border-primary bg-primary text-on-primary shadow-md shadow-primary/20"
                       : "border-outline-variant bg-surface-lowest text-on-surface-variant hover:border-primary/40 hover:text-primary"
@@ -180,7 +187,7 @@ export default function GalleryGrid({ photos }: GalleryGridProps) {
                 >
                   <span>{category}</span>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold sm:px-2 sm:text-[11px] ${
                       isActive
                         ? "bg-white/20 text-white"
                         : "bg-surface-low text-on-surface-variant"
@@ -195,7 +202,7 @@ export default function GalleryGrid({ photos }: GalleryGridProps) {
 
           <div
             aria-live="polite"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-surface-low px-4 py-2 text-xs font-semibold text-on-surface-variant"
+            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-surface-low px-3.5 py-1.5 text-xs font-semibold text-on-surface-variant sm:px-4 sm:py-2 lg:self-center"
           >
             <Camera className="h-4 w-4 text-sky-deep" aria-hidden="true" />
             <span>
@@ -206,8 +213,8 @@ export default function GalleryGrid({ photos }: GalleryGridProps) {
         </div>
       </div>
 
-      {/* Responsive Masonry Showcase of All 36 Campus Photos */}
-      <div className="mt-10 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3">
+      {/* Responsive Masonry Showcase of Campus Photos */}
+      <div className="mt-8 columns-1 gap-4 space-y-4 sm:mt-10 sm:columns-2 sm:gap-5 sm:space-y-5 lg:columns-3">
         {filteredPhotos.map((photo, index) => {
           const badgeClass =
             CATEGORY_BADGE_MAP[photo.category] ??
@@ -216,7 +223,7 @@ export default function GalleryGrid({ photos }: GalleryGridProps) {
           return (
             <figure
               key={photo.id}
-              className="break-inside-avoid overflow-hidden rounded-[1.75rem] border border-outline-variant/80 bg-surface-lowest shadow-xs transition-all duration-300 hover:border-primary/35 hover:shadow-xl hover:shadow-primary/10"
+              className="break-inside-avoid overflow-hidden rounded-2xl border border-outline-variant/80 bg-surface-lowest shadow-xs transition-all duration-300 hover:border-primary/35 hover:shadow-xl hover:shadow-primary/10 sm:rounded-[1.75rem]"
             >
               <button
                 type="button"
@@ -232,24 +239,24 @@ export default function GalleryGrid({ photos }: GalleryGridProps) {
                     height={photo.height}
                     loading="lazy"
                     sizes="(max-width: 640px) 94vw, (max-width: 1024px) 46vw, 31vw"
-                    className="h-auto w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="h-auto w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
 
                   {/* Subtle Hover Overlay */}
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary-deep/65 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
 
                   <span
-                    className={`absolute left-3.5 top-3.5 inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm ${badgeClass}`}
+                    className={`absolute left-3 top-3 inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm sm:left-3.5 sm:top-3.5 ${badgeClass}`}
                   >
                     {photo.category}
                   </span>
 
-                  <span className="absolute bottom-3.5 right-3.5 flex h-9 w-9 items-center justify-center rounded-full bg-surface-lowest/90 text-primary opacity-0 shadow-md transition-all duration-300 group-hover:scale-105 group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-surface-lowest/90 text-primary opacity-0 shadow-md transition-all duration-300 group-hover:scale-105 group-hover:opacity-100 group-focus-visible:opacity-100 sm:bottom-3.5 sm:right-3.5">
                     <Maximize2 className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </div>
 
-                <figcaption className="p-4">
+                <figcaption className="p-3.5 sm:p-4">
                   <h2 className="font-headline text-base font-bold text-primary transition-colors group-hover:text-sky-deep">
                     {photo.title}
                   </h2>
@@ -270,19 +277,19 @@ export default function GalleryGrid({ photos }: GalleryGridProps) {
           aria-modal="true"
           aria-label={`${activePhoto.title} — Photo ${activeIndex + 1} of ${filteredPhotos.length}`}
           onClick={closeLightbox}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-primary-deep/92 p-4 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-primary-deep/92 p-3 backdrop-blur-md sm:p-6"
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-[2rem] border border-gold/30 bg-primary-deep text-white shadow-2xl"
+            className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-gold/35 bg-primary-deep text-white shadow-2xl sm:rounded-[2rem]"
           >
             {/* Lightbox Top Bar */}
-            <div className="flex items-center justify-between gap-4 border-b border-white/15 px-5 py-3.5 sm:px-6">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center rounded-full border border-gold/40 bg-gold/20 px-3 py-1 text-xs font-bold text-gold-light">
+            <div className="flex items-center justify-between gap-3 border-b border-white/15 px-4 py-3 sm:px-6 sm:py-3.5">
+              <div className="flex min-w-0 flex-wrap items-center gap-2">
+                <span className="inline-flex shrink-0 items-center rounded-full border border-gold/40 bg-gold/20 px-2.5 py-1 text-xs font-bold text-gold-light sm:px-3">
                   {activeIndex + 1} / {filteredPhotos.length}
                 </span>
-                <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-sky">
+                <span className="truncate rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-sky sm:px-3 sm:text-xs">
                   {activePhoto.category}
                 </span>
               </div>
@@ -292,27 +299,27 @@ export default function GalleryGrid({ photos }: GalleryGridProps) {
                 type="button"
                 onClick={closeLightbox}
                 aria-label="Close photo lightbox"
-                className="btn-press inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:bg-gold hover:text-primary-deep"
+                className="btn-press inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:bg-gold hover:text-primary-deep sm:h-10 sm:w-10"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
             {/* Lightbox Image Stage */}
-            <div className="relative flex min-h-[45vh] flex-1 items-center justify-center bg-[#001329] p-3 sm:min-h-[58vh] sm:p-6">
-              <div className="relative h-[52vh] w-full sm:h-[62vh]">
+            <div className="relative flex min-h-[42vh] flex-1 items-center justify-center bg-[#041838] p-2.5 sm:min-h-[58vh] sm:p-6">
+              <div className="relative h-[48vh] w-full sm:h-[62vh]">
                 <Image
                   key={activePhoto.id}
                   src={activePhoto.src}
                   alt={activePhoto.alt}
                   fill
                   priority
-                  sizes="(max-width: 1024px) 92vw, 960px"
+                  sizes="(max-width: 1024px) 94vw, 960px"
                   className="object-contain"
                 />
               </div>
 
-              {/* Previous & Next Controls */}
+              {/* Previous & Next Controls — spacious & thumb-friendly */}
               {filteredPhotos.length > 1 ? (
                 <>
                   <button
@@ -320,7 +327,7 @@ export default function GalleryGrid({ photos }: GalleryGridProps) {
                     type="button"
                     onClick={showPrev}
                     aria-label="Previous photo"
-                    className="btn-press absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-primary-deep/80 text-white shadow-lg backdrop-blur-xs transition-colors hover:border-gold hover:bg-gold hover:text-primary-deep sm:left-5 sm:h-12 sm:w-12"
+                    className="btn-press absolute left-2.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-primary-deep/85 text-white shadow-lg backdrop-blur-xs transition-colors hover:border-gold hover:bg-gold hover:text-primary-deep sm:left-5 sm:h-12 sm:w-12"
                   >
                     <ChevronLeft className="h-6 w-6" aria-hidden="true" />
                   </button>
@@ -330,7 +337,7 @@ export default function GalleryGrid({ photos }: GalleryGridProps) {
                     type="button"
                     onClick={showNext}
                     aria-label="Next photo"
-                    className="btn-press absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-primary-deep/80 text-white shadow-lg backdrop-blur-xs transition-colors hover:border-gold hover:bg-gold hover:text-primary-deep sm:right-5 sm:h-12 sm:w-12"
+                    className="btn-press absolute right-2.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-primary-deep/85 text-white shadow-lg backdrop-blur-xs transition-colors hover:border-gold hover:bg-gold hover:text-primary-deep sm:right-5 sm:h-12 sm:w-12"
                   >
                     <ChevronRight className="h-6 w-6" aria-hidden="true" />
                   </button>
@@ -339,16 +346,16 @@ export default function GalleryGrid({ photos }: GalleryGridProps) {
             </div>
 
             {/* Caption Footer */}
-            <div className="flex flex-col gap-1 border-t border-white/15 bg-primary-deep px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-              <div>
-                <h3 className="font-headline text-lg font-bold text-white sm:text-xl">
+            <div className="flex flex-col gap-1 border-t border-white/15 bg-primary-deep px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-4">
+              <div className="min-w-0">
+                <h3 className="font-headline text-base font-bold text-white sm:text-xl">
                   {activePhoto.title}
                 </h3>
                 <p className="mt-0.5 text-xs text-sky-100/85 sm:text-sm">
                   {activePhoto.caption}
                 </p>
               </div>
-              <p className="shrink-0 text-[11px] font-medium text-sky-100/65">
+              <p className="hidden shrink-0 text-[11px] font-medium text-sky-100/65 sm:block">
                 Use ← / → keys to browse · Esc to close
               </p>
             </div>

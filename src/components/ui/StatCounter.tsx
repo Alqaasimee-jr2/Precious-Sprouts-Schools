@@ -58,9 +58,9 @@ export default function StatCounter({
   return (
     <div
       ref={ref}
-      className={`rounded-3xl border border-outline-variant/80 bg-surface-lowest p-6 text-center shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-md ${className}`}
+      className={`rounded-2xl border border-outline-variant/80 bg-surface-lowest p-4 text-center shadow-xs transition-transform duration-300 hover:-translate-y-1 hover:shadow-md sm:rounded-3xl sm:p-6 ${className}`}
     >
-      <p className="shimmer-text font-headline text-4xl font-bold tracking-tight sm:text-5xl">
+      <p className="shimmer-text font-headline text-3xl font-bold tracking-tight sm:text-5xl">
         <span aria-hidden="true">
           {prefix}
           {displayValue}
@@ -72,11 +72,11 @@ export default function StatCounter({
           {suffix}
         </span>
       </p>
-      <p className="mt-2 text-sm font-bold uppercase tracking-wider text-primary">
+      <p className="mt-1.5 text-xs font-bold uppercase tracking-wider text-primary sm:mt-2 sm:text-sm">
         {label}
       </p>
       {sublabel ? (
-        <p className="mt-1 text-xs leading-relaxed text-on-surface-variant">
+        <p className="mt-1 text-[11px] leading-snug text-on-surface-variant sm:text-xs sm:leading-relaxed">
           {sublabel}
         </p>
       ) : null}

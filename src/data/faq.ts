@@ -18,7 +18,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: "Admissions",
     question: "How does the admission process work?",
     answer:
-      "Our enrollment follows five clear steps: (1) Submit an online inquiry on our Admissions page, (2) Visit our Ikotun campus for a guided tour, (3) Complete the official application form online or at the school office, (4) Attend a brief, friendly placement assessment, and (5) Receive your admission letter and onboarding pack.",
+      "Our enrolment follows five clear steps: (1) Submit an online enquiry on our Admissions page, (2) Visit our Ikotun campus for a guided tour, (3) Complete the official application form online or at the school office, (4) Attend a brief, friendly placement assessment, and (5) Receive your admission letter and onboarding pack.",
   },
   {
     id: "required-documents",
@@ -74,6 +74,6 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: "Admissions",
     question: "What is the online registration evaluation link for?",
     answer:
-      "New families should begin with our on-site Admissions Inquiry form so Mr. Daud (Head of Admissions) can schedule your tour and respond within 24 hours. Families who have already spoken with admissions can also complete our online pre-evaluation form directly from the Admissions page.",
+      "New families should begin with our on-site Admissions Enquiry form so Mr. Daud (Head of Admissions) can schedule your tour and respond within 24 hours. Families who have already spoken with admissions can also complete our online pre-evaluation form directly from the Admissions page.",
   },
 ];

@@ -15,7 +15,7 @@ import { SITE_CONFIG, SITE_URL } from "@/data/site";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Read the Nigeria Data Protection Act (NDPA)-aligned Privacy Policy of Precious Sprouts Schools, Ikotun, Lagos — covering parent inquiry forms, Formspree & WhatsApp communication, student record confidentiality, and your data rights.",
+    "Read the Nigeria Data Protection Act (NDPA)-aligned Privacy Policy of Precious Sprouts Schools, Ikotun, Lagos — covering parent enquiry forms, Formspree & WhatsApp communication, student record confidentiality, and your data rights.",
   alternates: {
     canonical: `${SITE_URL}/privacy-policy`,
   },
@@ -52,7 +52,7 @@ const POLICY_SECTIONS = [
     title: "Who We Are & Scope of This Policy",
     paragraphs: [
       `${SITE_CONFIG.name} ("we", "our", or "the School"), located at ${SITE_CONFIG.address.full}, respects the privacy and dignity of every parent, guardian, student, prospective employee, and visitor who interacts with our website (${SITE_CONFIG.domain}).`,
-      "This Privacy Policy explains how we collect, use, store, and safeguard personal data in alignment with the Nigeria Data Protection Act (NDPA 2023) and applicable Lagos State educational safeguarding standards. By submitting an inquiry or using this website, you acknowledge the practices described here.",
+      "This Privacy Policy explains how we collect, use, store, and safeguard personal data in alignment with the Nigeria Data Protection Act (NDPA 2023) and applicable Lagos State educational safeguarding standards. By submitting an enquiry or using this website, you acknowledge the practices described here.",
     ],
   },
   {
@@ -63,10 +63,10 @@ const POLICY_SECTIONS = [
       "We only collect personal information that you voluntarily provide to us when communicating with the school, plus minimal technical information required to keep our website secure and fast:",
     ],
     bullets: [
-      "Admissions & Parent Inquiries: parent/guardian name, phone/WhatsApp number, email address, prospective student's age, desired wing (Crèche, Nursery, Primary, JSS, or SSS), Day/Boarding preference, and any optional notes you submit.",
-      "General Contact & Campus Tour Requests: your name, contact details, subject of inquiry, and message content.",
-      "Careers & Educator Applications: applicant name, contact information, teaching qualifications, experience summary, and subject specialty.",
-      "Technical & Security Metadata: standard server request logs (such as anonymized IP routing and browser headers) processed automatically by our hosting infrastructure to prevent abuse and ensure reliable page delivery.",
+      "Admissions & Parent Enquiries: parent/guardian name, phone/WhatsApp number, email address, prospective student's age, desired wing (Crèche, Nursery, Primary, JSS, or SSS), Day/Boarding preference, and any optional notes you submit.",
+      "General Contact & Campus Tour Requests: your name, contact details, subject of enquiry, and message content.",
+      "Careers & Educator Applications: applicant name, contact information, teaching qualifications, experience summary, and subject speciality.",
+      "Technical & Security Metadata: standard server request logs (such as anonymised IP routing and browser headers) processed automatically by our hosting infrastructure to prevent abuse and ensure reliable page delivery.",
     ],
   },
   {
@@ -77,8 +77,8 @@ const POLICY_SECTIONS = [
       "Personal data collected through our website is used strictly for legitimate educational, pastoral, and administrative purposes:",
     ],
     bullets: [
-      "Responding to admissions inquiries, scheduling campus tours, and coordinating friendly placement assessments.",
-      "Answering parent, bursary, uniform, calendar, and general school inquiries within our 24-hour school-day response window.",
+      "Responding to admissions enquiries, scheduling campus tours, and coordinating friendly placement assessments.",
+      "Answering parent, bursary, uniform, calendar, and general school enquiries within our 24-hour school-day response window.",
       "Evaluating teaching and support-staff career applications.",
       "Improving the clarity, accessibility, and reliability of our school website for Ikotun and Lagos families.",
     ],
@@ -91,8 +91,8 @@ const POLICY_SECTIONS = [
       "To provide prompt, dependable communication without storing unnecessary databases on public web servers, our website uses carefully selected third-party tools:",
     ],
     bullets: [
-      "Formspree (formspree.io): Online admissions, contact, and career inquiry forms are transmitted securely over HTTPS via Formspree and delivered directly to the official school administration inbox. Formspree processes form payloads solely to route your message to Precious Sprouts Schools.",
-      "WhatsApp (wa.me): Clicking a WhatsApp button opens a voluntary, parent-initiated conversation with our official school phone line (0809 939 7370). Messages exchanged on WhatsApp are governed by WhatsApp's end-to-end encryption and privacy terms alongside our internal confidentiality standards.",
+      "Formspree (formspree.io): Online admissions, contact, and career enquiry forms are transmitted securely over HTTPS via Formspree and delivered directly to the official school administration inbox. Formspree processes form payloads solely to route your message to Precious Sprouts Schools.",
+      `WhatsApp (wa.me): Clicking a WhatsApp button opens a voluntary, parent-initiated conversation with our official school phone line (${SITE_CONFIG.contact.phoneDisplay}). Messages exchanged on WhatsApp are governed by WhatsApp's end-to-end encryption and privacy terms alongside our internal confidentiality standards.`,
       "Embedded Campus Maps: Our Contact page may display an interactive map powered by Google Maps so parents can locate our Ikotun campus easily.",
       "We never sell, rent, or trade parent, student, or applicant personal data to third-party marketers or data brokers.",
     ],
@@ -102,7 +102,7 @@ const POLICY_SECTIONS = [
     number: "05",
     title: "Student Records Confidentiality & Child Safeguarding",
     paragraphs: [
-      "Children's privacy is a sacred trust (Amanah) at Precious Sprouts Schools. We do not knowingly collect personal information directly from children under 18 through our public website; all admissions and inquiry forms are intended exclusively for completion by parents or legal guardians.",
+      "Children's privacy is a sacred trust (Amanah) at Precious Sprouts Schools. We do not knowingly collect personal information directly from children under 18 through our public website; all admissions and enquiry forms are intended exclusively for completion by parents or legal guardians.",
       "Enrolled student academic records, medical/immunisation disclosures, pastoral reports, and boarding welfare records are maintained strictly offline and in secured administrative systems accessible only to authorised school personnel and the child's verified parents or guardians.",
       "Photographs published in our Campus Gallery and News stories depict school life with parental awareness and are curated respectfully. Parents who wish to request the removal or update of any campus image featuring their child may email us at any time and we will act promptly.",
     ],
@@ -112,7 +112,7 @@ const POLICY_SECTIONS = [
     number: "06",
     title: "Cookies, Local Preferences & Analytics",
     paragraphs: [
-      "Precious Sprouts Schools keeps this website lightweight and free of intrusive advertising trackers. We do not serve third-party behavioral advertisements or cross-site ad cookies.",
+      "Precious Sprouts Schools keeps this website lightweight and free of intrusive advertising trackers. We do not serve third-party behavioural advertisements or cross-site ad cookies.",
       "Privacy-respecting performance telemetry or basic analytics (where enabled by our hosting platform) is used strictly in aggregate form to understand page load speed and which parent resources—such as the Academic Calendar or Uniform Guide—are most helpful.",
     ],
   },
@@ -121,7 +121,7 @@ const POLICY_SECTIONS = [
     number: "07",
     title: "Data Security & Retention",
     paragraphs: [
-      "All connections to this website are encrypted via HTTPS with strict transport security (HSTS) and Content Security Policy (CSP) protections. Inquiry records are retained only for as long as necessary to support your admissions journey, academic enrollment, legal compliance, or employment review, after which inactive inquiry correspondence is securely purged.",
+      "All connections to this website are encrypted via HTTPS with strict transport security (HSTS) and Content Security Policy (CSP) protections. Enquiry records are retained only for as long as necessary to support your admissions journey, academic enrolment, legal compliance, or employment review, after which inactive enquiry correspondence is securely purged.",
     ],
   },
   {
@@ -133,8 +133,8 @@ const POLICY_SECTIONS = [
     ],
     bullets: [
       "Request confirmation and access to personal data we hold about you.",
-      "Request correction of inaccurate or incomplete contact or inquiry details.",
-      "Request deletion of inquiry data where there is no overriding legal or educational record-keeping obligation.",
+      "Request correction of inaccurate or incomplete contact or enquiry details.",
+      "Request deletion of enquiry data where there is no overriding legal or educational record-keeping obligation.",
       "Withdraw consent for optional communications or campus photography at any time.",
       "Lodge a concern with our Data Protection Contact first, or with the Nigeria Data Protection Commission (NDPC).",
     ],
@@ -165,13 +165,13 @@ export default function PrivacyPolicyPage() {
 
       <section className="section-pad mx-auto max-w-5xl">
         {/* Summary Trust Banner */}
-        <div className="mb-10 flex flex-col gap-4 rounded-[2rem] border border-primary/15 bg-primary-fixed/40 p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-8 flex flex-col gap-4 rounded-3xl border border-primary/15 bg-primary-fixed/45 p-5 sm:mb-10 sm:flex-row sm:items-center sm:justify-between sm:rounded-[2rem] sm:p-6">
           <div className="flex items-start gap-3.5">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary text-gold-light">
               <ShieldCheck className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <p className="font-headline text-lg font-bold text-primary">
+              <p className="font-headline text-base font-bold text-primary sm:text-lg">
                 Effective Date: September 2026 (2026/2027 Session)
               </p>
               <p className="mt-0.5 text-xs text-on-surface-variant">
@@ -180,19 +180,19 @@ export default function PrivacyPolicyPage() {
               </p>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1.5 self-start rounded-full bg-surface-lowest px-3.5 py-1.5 text-xs font-bold text-secondary shadow-2xs sm:self-center">
+          <span className="inline-flex items-center gap-1.5 self-start rounded-full border border-sky-deep/20 bg-surface-lowest px-3.5 py-1.5 text-xs font-bold text-sky-deep shadow-2xs sm:self-center">
             <Lock className="h-3.5 w-3.5" aria-hidden="true" />
             HTTPS &amp; Safeguarding Protected
           </span>
         </div>
 
         {/* Policy Sections */}
-        <div className="space-y-6">
+        <div className="space-y-5 sm:space-y-6">
           {POLICY_SECTIONS.map((section) => (
             <article
               key={section.id}
               id={section.id}
-              className="rounded-[2rem] border border-outline-variant bg-surface-lowest p-6 shadow-xs sm:p-8"
+              className="rounded-3xl border border-outline-variant bg-surface-lowest p-5 shadow-xs sm:rounded-[2rem] sm:p-8"
             >
               <div className="flex items-baseline gap-3">
                 <span className="font-headline text-sm font-bold text-gold-text">
@@ -203,7 +203,7 @@ export default function PrivacyPolicyPage() {
                 </h2>
               </div>
 
-              <div className="mt-4 space-y-3 text-sm leading-relaxed text-on-surface">
+              <div className="mt-3.5 space-y-3 text-sm leading-relaxed text-on-surface sm:mt-4">
                 {section.paragraphs.map((para, index) => (
                   <p key={index}>{para}</p>
                 ))}
@@ -215,7 +215,7 @@ export default function PrivacyPolicyPage() {
                     <li key={bullet} className="flex items-start gap-2.5">
                       <span
                         aria-hidden="true"
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-secondary"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-deep"
                       />
                       <span>{bullet}</span>
                     </li>
@@ -227,11 +227,11 @@ export default function PrivacyPolicyPage() {
         </div>
 
         {/* Data Protection Contact Card */}
-        <aside className="mt-10 rounded-[2rem] bg-primary-deep p-6 text-white shadow-xl shadow-primary/15 sm:p-8">
+        <aside className="mt-8 rounded-3xl bg-primary-deep p-5 text-white shadow-xl shadow-primary/15 sm:mt-10 sm:rounded-[2rem] sm:p-8">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-light">
             09 · Data Protection Contact
           </p>
-          <h2 className="mt-2 font-headline text-2xl font-bold text-white">
+          <h2 className="mt-2 font-headline text-xl font-bold text-white sm:text-2xl">
             Questions, Access Requests, or Photo Removal
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-sky-100/90">
@@ -239,7 +239,7 @@ export default function PrivacyPolicyPage() {
             campus photograph, please contact the School Administration Office directly:
           </p>
 
-          <div className="mt-5 grid gap-4 sm:grid-cols-3">
+          <div className="mt-5 grid gap-3 sm:grid-cols-3 sm:gap-4">
             <a
               href={`mailto:${SITE_CONFIG.contact.email}`}
               className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 p-4 text-xs font-semibold text-white transition-colors hover:bg-white/15"

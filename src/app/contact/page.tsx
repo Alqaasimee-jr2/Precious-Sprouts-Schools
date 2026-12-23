@@ -29,7 +29,7 @@ import { FAQ_ITEMS } from "@/data/faq";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact Precious Sprouts Schools in Ikotun, Lagos for admissions inquiries, campus tours, boarding questions, or fee schedules. Call 0809 939 7370 or visit 53, Oduduwa Street, Governor Road.",
+    "Contact Precious Sprouts Schools in Ikotun, Lagos for admissions enquiries, campus tours, boarding questions, or fee schedules. Call 0809 939 7370 or visit 53, Oduduwa Street, Governor Road.",
   alternates: {
     canonical: `${SITE_URL}/contact`,
   },
@@ -61,7 +61,7 @@ function QuickLinkIcon({ icon }: { icon: ParentQuickLink["icon"] }) {
 
 function ContactFormFallback() {
   return (
-    <div className="rounded-[2rem] border border-outline-variant bg-surface-lowest p-8 shadow-sm">
+    <div className="rounded-[1.75rem] border border-outline-variant bg-surface-lowest p-6 shadow-sm sm:rounded-[2rem] sm:p-8">
       <div className="h-6 w-40 animate-pulse rounded-full bg-surface-high" />
       <div className="mt-4 h-8 w-64 animate-pulse rounded-xl bg-surface-high" />
       <div className="mt-6 space-y-4">
@@ -107,7 +107,7 @@ export default function ContactPage() {
           <>
             <a
               href={`tel:${SITE_CONFIG.contact.phoneE164}`}
-              className="btn-asymmetric btn-press inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary-container"
+              className="btn-asymmetric btn-press inline-flex w-full items-center justify-center gap-2 bg-primary px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary-container sm:w-auto"
             >
               <Phone className="h-4 w-4 text-gold-light" aria-hidden="true" />
               <span>Call {SITE_CONFIG.contact.phoneDisplay}</span>
@@ -118,9 +118,9 @@ export default function ContactPage() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-press inline-flex items-center gap-2 rounded-full bg-[#16A34A] px-6 py-3.5 text-sm font-bold text-white shadow-md hover:bg-[#15803D]"
+              className="btn-press inline-flex w-full items-center justify-center gap-2 rounded-full border border-sky-deep/30 bg-primary-fixed px-6 py-3.5 text-sm font-bold text-primary shadow-xs hover:bg-primary-fixed-dim sm:w-auto"
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <MessageCircle className="h-4 w-4 text-sky-deep" aria-hidden="true" />
               <span>Chat on WhatsApp</span>
             </a>
           </>
@@ -129,7 +129,7 @@ export default function ContactPage() {
 
       {/* Tap-Friendly Direct Contact Cards + Form */}
       <section className="section-pad bg-surface-low">
-        <div className="mx-auto grid max-w-7xl items-start gap-8 lg:grid-cols-12">
+        <div className="mx-auto grid max-w-7xl items-start gap-7 lg:grid-cols-12 lg:gap-8">
           {/* Left: Direct Contact Details (Always visible mobile + desktop action pills) */}
           <div className="min-w-0 space-y-5 lg:col-span-5">
             <AnimatedSection className="rounded-3xl border border-outline-variant bg-surface-lowest p-5 shadow-sm sm:p-6">
@@ -144,7 +144,7 @@ export default function ContactPage() {
                 {/* Phone */}
                 <a
                   href={`tel:${SITE_CONFIG.contact.phoneE164}`}
-                  className="flex min-w-0 items-center justify-between gap-2.5 rounded-2xl border border-outline-variant bg-surface p-3.5 transition-colors hover:border-primary/40 hover:bg-primary-fixed/30 sm:gap-3 sm:p-4"
+                  className="flex min-w-0 items-center justify-between gap-2.5 rounded-2xl border border-outline-variant bg-surface p-3.5 transition-colors hover:border-primary/40 hover:bg-primary-fixed/40 sm:gap-3 sm:p-4"
                 >
                   <div className="flex min-w-0 flex-1 items-center gap-3">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-fixed text-primary">
@@ -171,14 +171,14 @@ export default function ContactPage() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-w-0 items-center justify-between gap-2.5 rounded-2xl border border-[#16A34A]/25 bg-[#F0FDF4] p-3.5 transition-colors hover:border-[#16A34A]/60 sm:gap-3 sm:p-4"
+                  className="flex min-w-0 items-center justify-between gap-2.5 rounded-2xl border border-sky-deep/25 bg-primary-fixed/50 p-3.5 transition-colors hover:border-sky-deep/60 sm:gap-3 sm:p-4"
                 >
                   <div className="flex min-w-0 flex-1 items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#16A34A] text-white">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-deep text-white">
                       <MessageCircle className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <span className="block text-[11px] font-bold uppercase tracking-wider text-[#15803D]">
+                      <span className="block text-[11px] font-bold uppercase tracking-wider text-sky-deep">
                         Instant WhatsApp Desk
                       </span>
                       <span className="block break-words text-sm font-bold text-primary">
@@ -186,7 +186,7 @@ export default function ContactPage() {
                       </span>
                     </div>
                   </div>
-                  <span className="shrink-0 rounded-full bg-[#16A34A] px-3 py-1.5 text-xs font-bold text-white">
+                  <span className="shrink-0 rounded-full bg-sky-deep px-3 py-1.5 text-xs font-bold text-white">
                     Chat Now
                   </span>
                 </a>
@@ -194,14 +194,14 @@ export default function ContactPage() {
                 {/* Email */}
                 <a
                   href={`mailto:${SITE_CONFIG.contact.email}`}
-                  className="flex min-w-0 items-center justify-between gap-2.5 rounded-2xl border border-outline-variant bg-surface p-3.5 transition-colors hover:border-primary/40 hover:bg-primary-fixed/30 sm:gap-3 sm:p-4"
+                  className="flex min-w-0 items-center justify-between gap-2.5 rounded-2xl border border-gold/35 bg-[#FDF6E3]/55 p-3.5 transition-colors hover:border-gold sm:gap-3 sm:p-4"
                 >
                   <div className="flex min-w-0 flex-1 items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold/20 text-gold-text">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FDF6E3] text-gold-text ring-1 ring-gold/35">
                       <Mail className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <span className="block text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
+                      <span className="block text-[11px] font-bold uppercase tracking-wider text-gold-text">
                         Official Email
                       </span>
                       <span className="block break-all text-xs font-bold text-primary sm:text-sm">
@@ -209,7 +209,7 @@ export default function ContactPage() {
                       </span>
                     </div>
                   </div>
-                  <span className="shrink-0 rounded-full border border-primary/20 bg-surface-lowest px-3 py-1.5 text-xs font-bold text-primary">
+                  <span className="shrink-0 rounded-full border border-gold/50 bg-surface-lowest px-3 py-1.5 text-xs font-bold text-primary">
                     Email
                   </span>
                 </a>
@@ -219,7 +219,7 @@ export default function ContactPage() {
             {/* Campus Location & Hours */}
             <AnimatedSection
               delay={0.08}
-              className="rounded-3xl border border-primary/20 bg-primary-deep p-6 text-white shadow-lg"
+              className="rounded-3xl border border-primary/20 bg-primary-deep p-5 text-white shadow-lg sm:p-6"
             >
               <span className="text-xs font-bold uppercase tracking-[0.18em] text-gold-light">
                 Campus Visit Details
@@ -276,12 +276,12 @@ export default function ContactPage() {
       {/* Interactive Google Maps Embed */}
       <section className="section-pad bg-surface-lowest">
         <div className="mx-auto max-w-7xl">
-          <AnimatedSection className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <AnimatedSection className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
                 Campus Map
               </span>
-              <h2 className="mt-2 font-headline text-3xl font-bold text-primary">
+              <h2 className="mt-1.5 font-headline text-2xl font-bold text-primary sm:text-3xl">
                 53, Oduduwa Street, Governor Road
               </h2>
             </div>
@@ -298,14 +298,14 @@ export default function ContactPage() {
 
           <AnimatedSection
             delay={0.08}
-            className="mt-6 overflow-hidden rounded-[2rem] border border-outline-variant bg-surface-low shadow-lg shadow-primary/5"
+            className="mt-5 overflow-hidden rounded-[1.75rem] border border-outline-variant bg-surface-low shadow-lg shadow-primary/5 sm:mt-6 sm:rounded-[2rem]"
           >
             <iframe
               title="Precious Sprouts Schools Ikotun Lagos location"
               src={mapEmbedUrl}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="h-[360px] w-full border-0 sm:h-[420px]"
+              className="h-[320px] w-full border-0 sm:h-[420px]"
             />
           </AnimatedSection>
         </div>
@@ -318,7 +318,7 @@ export default function ContactPage() {
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
               Parent Portal Shortcuts
             </span>
-            <h2 className="mt-2 font-headline text-3xl font-bold text-primary sm:text-4xl">
+            <h2 className="mt-2 font-headline text-2xl font-bold text-primary sm:text-4xl">
               Quick Links for Parents
             </h2>
             <p className="mt-3 text-sm text-on-surface-variant sm:text-base">
@@ -327,19 +327,19 @@ export default function ContactPage() {
             </p>
           </AnimatedSection>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-3.5 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {PARENT_QUICK_LINKS.map((item, idx) => {
               const cardInner = (
-                <div className="group flex h-full items-center justify-between gap-4 rounded-3xl border border-outline-variant bg-surface-lowest p-5 transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-lg hover:shadow-primary/5">
-                  <div className="flex items-center gap-4">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-fixed text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+                <div className="group flex h-full items-center justify-between gap-3 rounded-3xl border border-outline-variant bg-surface-lowest p-4 transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-lg hover:shadow-primary/5 sm:gap-4 sm:p-5">
+                  <div className="flex min-w-0 items-center gap-3.5">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary-fixed text-primary transition-colors group-hover:bg-primary group-hover:text-white sm:h-12 sm:w-12">
                       <QuickLinkIcon icon={item.icon} />
                     </span>
-                    <div>
-                      <h3 className="font-headline text-base font-bold text-primary">
+                    <div className="min-w-0">
+                      <h3 className="truncate font-headline text-base font-bold text-primary">
                         {item.title}
                       </h3>
-                      <p className="mt-0.5 text-xs font-medium text-on-surface-variant">
+                      <p className="mt-0.5 truncate text-xs font-medium text-on-surface-variant">
                         {item.subtitle}
                       </p>
                     </div>
@@ -384,12 +384,12 @@ export default function ContactPage() {
       {/* FAQ Preview */}
       <section className="section-pad bg-surface-lowest">
         <div className="mx-auto max-w-4xl">
-          <AnimatedSection className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <AnimatedSection className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
                 Quick Answers
               </span>
-              <h2 className="mt-2 font-headline text-3xl font-bold text-primary">
+              <h2 className="mt-1.5 font-headline text-2xl font-bold text-primary sm:text-3xl">
                 Common Parent Questions
               </h2>
             </div>
@@ -402,17 +402,17 @@ export default function ContactPage() {
             </Link>
           </AnimatedSection>
 
-          <AnimatedSection delay={0.08} className="mt-8">
+          <AnimatedSection delay={0.08} className="mt-7 sm:mt-8">
             <FaqAccordion items={FAQ_ITEMS.slice(0, 5)} defaultOpenIndex={0} />
           </AnimatedSection>
         </div>
       </section>
 
       <CtaBand
-        eyebrow="Ready to Enroll?"
+        eyebrow="Ready to Enrol?"
         title="Give Your Child a Faith-Rooted"
         titleAccent="Future."
-        description="Submit your child's admission inquiry online in under two minutes or download our printable 2026/2027 prospectus."
+        description="Submit your child's admission enquiry online in under two minutes or download our printable 2026/2027 prospectus."
         primaryAction={{ label: "Apply for Admission", href: "/admissions" }}
         secondaryAction={{ label: "Read School Prospectus", href: "/resources/prospectus" }}
       />

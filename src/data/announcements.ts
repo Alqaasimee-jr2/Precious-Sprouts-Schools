@@ -23,7 +23,7 @@ export const ANNOUNCEMENTS: SchoolAnnouncement[] = [
     id: "admissions-open-2026-2027",
     badge: "Admissions Open",
     message:
-      "Enrollment is open for Crèche, Nursery, Primary, JSS & SSS (Day and limited Boarding spaces).",
+      "Enrolment is open for Crèche, Nursery, Primary, JSS & SSS (Day and limited Boarding spaces).",
     href: "/admissions",
     ctaLabel: "Apply Now",
     expiresAt: "2027-09-30",

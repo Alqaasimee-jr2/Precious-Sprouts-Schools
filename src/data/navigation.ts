@@ -29,7 +29,7 @@ export const SECONDARY_NAV_LINKS: NavItem[] = [
   {
     label: "Admissions",
     href: "/admissions",
-    description: "Steps to enroll, boarding overview, and online inquiry form",
+    description: "Steps to enrol, boarding overview, and online enquiry form",
   },
   {
     label: "Careers",
@@ -72,7 +72,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "Contact & Campus Map", href: "/contact" },
       { label: "Privacy Policy", href: "/privacy-policy" },
       { label: "Terms of Use", href: "/terms-of-use" },
-      { label: "Site Map", href: "/sitemap" },
+      { label: "Sitemap", href: "/sitemap" },
     ],
   },
 ];
@@ -158,11 +158,11 @@ export const SITEMAP_GROUPS: SitemapGroup[] = [
   {
     category: "Admissions & Updates",
     links: [
-      { label: "Admissions Portal", href: "/admissions", description: "5-step enrollment guide, requirements, and online application" },
+      { label: "Admissions Portal", href: "/admissions", description: "5-step enrolment guide, requirements, and online application" },
       { label: "News & Stories", href: "/news", description: "School achievements, excursions, and current announcements" },
       { label: "Academic Calendar", href: "/calendar", description: "2026/2027 term dates, Islamic observances, and .ics export" },
       { label: "Careers", href: "/careers", description: "Open educator roles and application form" },
-      { label: "Contact Us", href: "/contact", description: "Ikotun campus address, hours, inquiry form, and map" },
+      { label: "Contact Us", href: "/contact", description: "Ikotun campus address, hours, enquiry form, and map" },
     ],
   },
   {
@@ -171,7 +171,7 @@ export const SITEMAP_GROUPS: SitemapGroup[] = [
       { label: "School Prospectus", href: "/resources/prospectus", description: "Printable school overview for prospective families" },
       { label: "Uniform Policy Guide", href: "/resources/uniform-policy", description: "Official primary, secondary, sports, and Friday dress code" },
       { label: "Printable Application Form", href: "/resources/application-form", description: "Offline paper form ready to print and submit" },
-      { label: "Privacy Policy", href: "/privacy-policy", description: "How we protect parent and student inquiry data" },
+      { label: "Privacy Policy", href: "/privacy-policy", description: "How we protect parent and student enquiry data" },
       { label: "Terms of Use", href: "/terms-of-use", description: "Website usage terms and school communication policy" },
     ],
   },

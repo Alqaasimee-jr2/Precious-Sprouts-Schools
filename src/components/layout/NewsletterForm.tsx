@@ -76,7 +76,7 @@ export default function NewsletterForm() {
           }}
           placeholder="Enter parent or guardian email"
           aria-invalid={status === "error" ? true : undefined}
-          className="w-full flex-1 rounded-full border border-white/15 bg-white/8 px-5 py-3 text-sm text-white placeholder:text-slate-400 transition-colors focus:border-gold focus:bg-white/12 focus:outline-none"
+          className="w-full flex-1 rounded-full border border-sky/25 bg-white/8 px-4 py-3 text-sm text-white placeholder:text-slate-300/70 transition-colors focus:border-gold focus:bg-white/12 focus:outline-none sm:px-5"
         />
 
         {/* Spam honeypot */}
@@ -112,14 +112,14 @@ export default function NewsletterForm() {
 
       <div aria-live="polite" className="mt-2.5 min-h-[1.25rem] text-xs">
         {status === "success" ? (
-          <p className="inline-flex items-center gap-1.5 text-emerald-300">
-            <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <p className="inline-flex items-center gap-1.5 text-sky">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-gold-light" aria-hidden="true" />
             <span>{feedback}</span>
           </p>
         ) : status === "error" ? (
-          <p className="text-amber-300">{feedback}</p>
+          <p className="text-gold-light">{feedback}</p>
         ) : (
-          <p className="text-slate-400">
+          <p className="text-slate-300/75">
             Term dates, admission windows, and school highlights — never spam.
           </p>
         )}

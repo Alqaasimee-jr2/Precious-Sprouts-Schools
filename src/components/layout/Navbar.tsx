@@ -1,17 +1,20 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Phone, X } from "lucide-react";
+import { Calendar, Menu, MessageCircle, Phone, X } from "lucide-react";
 import SchoolCrest from "@/components/brand/SchoolCrest";
 import {
   NAV_CTA,
   PRIMARY_NAV_LINKS,
   SECONDARY_NAV_LINKS,
 } from "@/data/navigation";
+import { getHijriDate } from "@/data/session";
 import { SITE_CONFIG, buildWhatsAppUrl } from "@/data/site";
+
+const emptySubscribe = () => () => {};
 
 export default function Navbar() {
   const pathname = usePathname() || "/";
@@ -19,6 +22,12 @@ export default function Navbar() {
   const [openAtPath, setOpenAtPath] = useState<string | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const hijriDate = isClient ? getHijriDate(new Date()) : "";
   const menuOpen = openAtPath === pathname;
 
   useEffect(() => {
@@ -57,25 +66,25 @@ export default function Navbar() {
     <header
       className={`no-print relative w-full transition-all duration-500 ${
         scrolled
-          ? "rounded-b-[2rem] border-b border-outline-variant/70 bg-white/92 shadow-[0_10px_40px_rgba(0,51,102,0.09)] backdrop-blur-xl"
-          : "bg-surface/80 backdrop-blur-md lg:bg-transparent lg:backdrop-blur-none"
+          ? "rounded-b-[1.5rem] border-b border-outline-variant/80 bg-white/95 shadow-[0_10px_36px_rgba(11,78,162,0.09)] backdrop-blur-xl sm:rounded-b-[2rem]"
+          : "bg-surface/90 backdrop-blur-md lg:bg-transparent lg:backdrop-blur-none"
       }`}
     >
       <nav
         aria-label="Primary"
-        className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:px-16 lg:py-3.5"
+        className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-[72px] sm:gap-4 sm:px-8 lg:px-16"
       >
         {/* Brand Lockup */}
         <Link
           href="/"
-          className="group flex shrink-0 items-center gap-3 focus-visible:rounded-xl"
+          className="group flex min-w-0 shrink-0 items-center gap-2.5 focus-visible:rounded-xl sm:gap-3"
         >
-          <SchoolCrest className="h-10 w-10 shrink-0 transition-transform duration-300 group-hover:scale-105 lg:h-11 lg:w-11" />
-          <div className="flex flex-col">
-            <span className="font-headline text-lg font-bold leading-none text-primary transition-colors duration-200 group-hover:text-primary-container lg:text-xl">
+          <SchoolCrest className="h-9 w-9 shrink-0 transition-transform duration-300 group-hover:scale-105 sm:h-10 sm:w-10 lg:h-11 lg:w-11" />
+          <div className="flex min-w-0 flex-col">
+            <span className="whitespace-nowrap font-headline text-[1.05rem] font-bold leading-none text-primary transition-colors duration-200 group-hover:text-primary-container sm:text-lg lg:text-xl">
               {SITE_CONFIG.shortName}
             </span>
-            <span className="mt-1 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant">
+            <span className="mt-1 flex items-center gap-1.5 whitespace-nowrap text-[9.5px] font-bold uppercase tracking-[0.18em] text-on-surface-variant sm:text-[10px]">
               <span>Schools</span>
               <span aria-hidden="true" className="text-gold">
                 ·
@@ -124,7 +133,7 @@ export default function Navbar() {
         <div className="hidden shrink-0 items-center gap-3 lg:flex">
           <Link
             href={NAV_CTA.href}
-            className="btn-asymmetric btn-press inline-flex items-center justify-center border border-gold/45 bg-primary px-6 py-2.5 text-sm font-bold text-white shadow-md shadow-primary/20 transition-all duration-300 hover:bg-primary-deep hover:shadow-lg hover:shadow-primary/25"
+            className="btn-asymmetric btn-press inline-flex items-center justify-center border border-gold/50 bg-primary px-6 py-2.5 text-sm font-bold text-white shadow-md shadow-primary/20 transition-all duration-300 hover:bg-primary-deep hover:shadow-lg hover:shadow-primary/25"
           >
             {NAV_CTA.label}
           </Link>
@@ -138,7 +147,7 @@ export default function Navbar() {
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-outline-variant bg-surface-lowest text-primary transition-colors hover:bg-primary-fixed/50 lg:hidden"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-outline-variant bg-surface-lowest text-primary shadow-xs transition-colors hover:border-sky-deep/40 hover:bg-primary-fixed/60 lg:hidden"
         >
           {menuOpen ? (
             <X className="h-5 w-5" aria-hidden="true" />
@@ -156,10 +165,28 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-outline-variant/60 bg-white/98 shadow-2xl backdrop-blur-2xl lg:hidden"
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-t border-outline-variant/80 bg-white/98 shadow-2xl backdrop-blur-2xl lg:hidden"
           >
-            <div className="mx-auto max-h-[calc(100vh-6rem)] max-w-7xl overflow-y-auto px-5 py-5 sm:px-8">
+            <div className="mx-auto max-h-[calc(100vh-6rem)] max-w-7xl overflow-y-auto px-4 py-4 sm:px-8 sm:py-5">
+              {/* Mobile Hijri Date & Motto Bar */}
+              {hijriDate ? (
+                <div className="mb-3.5 flex items-center justify-between gap-2 rounded-2xl border border-outline-variant/80 bg-primary-fixed/60 px-3.5 py-2 text-xs">
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-primary">
+                    <Calendar className="h-3.5 w-3.5 text-gold-text" aria-hidden="true" />
+                    <span>{hijriDate}</span>
+                  </span>
+                  <span
+                    dir="rtl"
+                    lang="ar"
+                    className="font-arabic text-sm font-bold text-gold-text"
+                  >
+                    {SITE_CONFIG.arabicMotto}
+                  </span>
+                </div>
+              ) : null}
+
+              {/* Primary Links Grid */}
               <ul className="grid grid-cols-2 gap-1.5">
                 {PRIMARY_NAV_LINKS.map((link) => {
                   const active = isLinkActive(link.href);
@@ -169,10 +196,10 @@ export default function Navbar() {
                         href={link.href}
                         onClick={() => setOpenAtPath(null)}
                         aria-current={active ? "page" : undefined}
-                        className={`block rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
+                        className={`block rounded-xl border px-3.5 py-2.5 text-sm font-semibold transition-colors ${
                           active
-                            ? "bg-primary-fixed text-primary"
-                            : "text-on-surface-variant hover:bg-surface-low hover:text-primary"
+                            ? "border-sky-deep/30 bg-primary-fixed text-primary"
+                            : "border-transparent text-on-surface-variant hover:bg-surface-low hover:text-primary"
                         }`}
                       >
                         {link.label}
@@ -183,11 +210,11 @@ export default function Navbar() {
               </ul>
 
               {/* Secondary Links (Faculty, Admissions, Careers) */}
-              <div className="mt-4 border-t border-outline-variant/60 pt-4">
+              <div className="mt-4 border-t border-outline-variant/70 pt-3.5">
                 <p className="mb-2 px-1 text-[11px] font-bold uppercase tracking-[0.18em] text-gold-text">
-                  Community &amp; Enrollment
+                  Community &amp; Enrolment
                 </p>
-                <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3">
+                <div className="grid grid-cols-3 gap-1.5">
                   {SECONDARY_NAV_LINKS.map((item) => {
                     const active = isLinkActive(item.href);
                     return (
@@ -196,10 +223,10 @@ export default function Navbar() {
                         href={item.href}
                         onClick={() => setOpenAtPath(null)}
                         aria-current={active ? "page" : undefined}
-                        className={`rounded-xl border px-3.5 py-2.5 text-sm font-semibold transition-colors ${
+                        className={`rounded-xl border px-2.5 py-2 text-center text-xs font-semibold transition-colors sm:px-3.5 sm:py-2.5 sm:text-sm ${
                           active
-                            ? "border-primary/25 bg-primary-fixed/70 text-primary"
-                            : "border-outline-variant/60 bg-surface-low/60 text-on-surface hover:border-primary/30 hover:text-primary"
+                            ? "border-primary/30 bg-primary-fixed text-primary"
+                            : "border-outline-variant/80 bg-surface-low/70 text-on-surface hover:border-sky-deep/40 hover:text-primary"
                         }`}
                       >
                         {item.label}
@@ -209,30 +236,33 @@ export default function Navbar() {
                 </div>
               </div>
 
-              {/* Action Row */}
-              <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
+              {/* Action Grid: Full-Width Apply CTA + Compact Call & WhatsApp */}
+              <div className="mt-4 space-y-2.5">
                 <Link
                   href={NAV_CTA.href}
                   onClick={() => setOpenAtPath(null)}
-                  className="btn-asymmetric btn-press flex-1 border border-gold/45 bg-primary px-6 py-3.5 text-center text-sm font-bold text-white shadow-md hover:bg-primary-deep"
+                  className="btn-asymmetric btn-press block w-full border border-gold/50 bg-primary px-6 py-3 text-center text-sm font-bold text-white shadow-md shadow-primary/20 hover:bg-primary-deep"
                 >
                   Apply for Admission
                 </Link>
-                <a
-                  href={`tel:${SITE_CONFIG.contact.phoneE164}`}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-outline-variant bg-surface-lowest px-5 py-3 text-sm font-bold text-primary hover:bg-primary-fixed/40"
-                >
-                  <Phone className="h-4 w-4 text-secondary" aria-hidden="true" />
-                  <span>{SITE_CONFIG.contact.phoneDisplay}</span>
-                </a>
-                <a
-                  href={quickWaUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center rounded-full bg-secondary px-5 py-3 text-sm font-bold text-white hover:bg-secondary-light"
-                >
-                  WhatsApp
-                </a>
+                <div className="grid grid-cols-2 gap-2">
+                  <a
+                    href={`tel:${SITE_CONFIG.contact.phoneE164}`}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-outline-variant bg-surface-lowest px-4 py-2.5 text-xs font-bold text-primary transition-colors hover:border-primary/40 hover:bg-primary-fixed/50 sm:text-sm"
+                  >
+                    <Phone className="h-3.5 w-3.5 text-sky-deep" aria-hidden="true" />
+                    <span>Call Desk</span>
+                  </a>
+                  <a
+                    href={quickWaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full bg-sky-deep px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-primary sm:text-sm"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5 text-gold-light" aria-hidden="true" />
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
               </div>
             </div>
           </motion.div>

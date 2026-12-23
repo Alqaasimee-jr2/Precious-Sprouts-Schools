@@ -32,7 +32,7 @@ import { FAQ_ITEMS } from "@/data/faq";
 export const metadata: Metadata = {
   title: "Admissions",
   description:
-    "Enroll your child at Precious Sprouts Schools in Ikotun, Lagos. Explore our 5-step admission process, Crèche to SSS day and boarding options, tuition overview, and online inquiry form.",
+    "Enrol your child at Precious Sprouts Schools in Ikotun, Lagos. Explore our 5-step admission process, Crèche to SSS day and boarding options, tuition overview, and online enquiry form.",
   alternates: {
     canonical: `${SITE_URL}/admissions`,
   },
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
 
 function AdmissionsFormFallback() {
   return (
-    <div className="rounded-[2rem] border border-outline-variant bg-surface-lowest p-8 shadow-sm">
+    <div className="rounded-[1.75rem] border border-outline-variant bg-surface-lowest p-6 shadow-sm sm:rounded-[2rem] sm:p-8">
       <div className="h-6 w-48 animate-pulse rounded-full bg-surface-high" />
       <div className="mt-4 h-8 w-72 animate-pulse rounded-xl bg-surface-high" />
       <div className="mt-6 space-y-4">
@@ -95,16 +95,16 @@ export default function AdmissionsPage() {
           <>
             <a
               href="#inquiry-form"
-              className="btn-asymmetric btn-press inline-flex items-center gap-2 bg-primary px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary-container"
+              className="btn-asymmetric btn-press inline-flex w-full items-center justify-center gap-2 bg-primary px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary-container sm:w-auto"
             >
-              <span>Start Online Inquiry</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <span>Start Online Enquiry</span>
+              <ArrowRight className="h-4 w-4 text-gold-light" aria-hidden="true" />
             </a>
             <Link
               href="/contact?topic=tour"
-              className="btn-press inline-flex items-center gap-2 rounded-full border border-primary/20 bg-surface-lowest px-6 py-3.5 text-sm font-semibold text-primary hover:border-primary/40 hover:bg-primary-fixed/40"
+              className="btn-press inline-flex w-full items-center justify-center gap-2 rounded-full border border-primary/20 bg-surface-lowest px-6 py-3.5 text-sm font-semibold text-primary hover:border-primary/40 hover:bg-primary-fixed/40 sm:w-auto"
             >
-              <CalendarCheck className="h-4 w-4 text-secondary" aria-hidden="true" />
+              <CalendarCheck className="h-4 w-4 text-sky-deep" aria-hidden="true" />
               <span>Book a Campus Tour</span>
             </Link>
           </>
@@ -118,7 +118,7 @@ export default function AdmissionsPage() {
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
               Simple · Clear · Welcoming
             </span>
-            <h2 className="mt-2 font-headline text-3xl font-bold text-primary sm:text-4xl">
+            <h2 className="mt-2 font-headline text-2xl font-bold text-primary sm:text-4xl">
               Our 5-Step Admission Process
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-on-surface-variant sm:text-base">
@@ -127,20 +127,20 @@ export default function AdmissionsPage() {
             </p>
           </AnimatedSection>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-5">
             {ADMISSION_STEPS.map((item, idx) => (
               <AnimatedSection
                 key={item.step}
                 delay={idx * 0.06}
-                className="group relative rounded-3xl border border-outline-variant bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:bg-surface-lowest hover:shadow-lg hover:shadow-primary/5"
+                className="group relative rounded-3xl border border-outline-variant bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:bg-surface-lowest hover:shadow-lg hover:shadow-primary/5 sm:p-6"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary font-headline text-lg font-bold text-gold-light shadow-sm transition-colors group-hover:bg-gold group-hover:text-primary-deep">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary font-headline text-base font-bold text-gold-light shadow-sm transition-colors group-hover:bg-gold group-hover:text-primary-deep sm:h-12 sm:w-12 sm:text-lg">
                   0{item.step}
                 </div>
                 <h3 className="mt-4 font-headline text-lg font-bold text-primary">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-on-surface-variant sm:text-sm">
+                <p className="mt-1.5 text-xs leading-relaxed text-on-surface-variant sm:text-sm">
                   {item.description}
                 </p>
               </AnimatedSection>
@@ -151,18 +151,18 @@ export default function AdmissionsPage() {
 
       {/* Main Split: Online Admissions Portal + Informative Sidebar */}
       <section id="inquiry-form" className="section-pad scroll-mt-24 bg-surface-low">
-        <div className="mx-auto grid max-w-7xl items-start gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className="mx-auto grid max-w-7xl items-start gap-7 lg:grid-cols-12 lg:gap-8">
+          <div className="min-w-0 lg:col-span-7">
             <Suspense fallback={<AdmissionsFormFallback />}>
               <AdmissionsPortal />
             </Suspense>
           </div>
 
-          <aside className="space-y-6 lg:col-span-5">
+          <aside className="min-w-0 space-y-5 lg:col-span-5">
             {/* Required Documents */}
-            <AnimatedSection className="rounded-3xl border border-outline-variant bg-surface-lowest p-6 shadow-sm">
+            <AnimatedSection className="rounded-3xl border border-outline-variant bg-surface-lowest p-5 shadow-sm sm:p-6">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-fixed text-primary">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-fixed text-primary">
                   <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
@@ -180,7 +180,7 @@ export default function AdmissionsPage() {
                     key={req}
                     className="inline-flex items-center gap-1.5 rounded-full border border-outline-variant bg-surface px-3 py-1.5 text-xs font-semibold text-primary"
                   >
-                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-secondary" aria-hidden="true" />
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-sky-deep" aria-hidden="true" />
                     <span>{req}</span>
                   </span>
                 ))}
@@ -191,10 +191,10 @@ export default function AdmissionsPage() {
             <AnimatedSection
               id="tuition-overview"
               delay={0.05}
-              className="scroll-mt-28 rounded-3xl border border-gold/40 bg-surface-lowest p-6 shadow-sm"
+              className="scroll-mt-28 rounded-3xl border border-gold/40 bg-surface-lowest p-5 shadow-sm sm:p-6"
             >
               <div id="tuition" className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold/20 text-gold-text">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FDF6E3] text-gold-text">
                   <Wallet className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
@@ -219,7 +219,7 @@ export default function AdmissionsPage() {
               </ul>
               <Link
                 href="/contact?topic=fees"
-                className="btn-press mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-primary/20 bg-primary-fixed/40 px-5 py-3 text-sm font-bold text-primary hover:bg-primary hover:text-white"
+                className="btn-press mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-primary/20 bg-primary-fixed/50 px-5 py-3 text-sm font-bold text-primary hover:bg-primary hover:text-white"
               >
                 <span>Request Current Fee Structure</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -229,10 +229,10 @@ export default function AdmissionsPage() {
             {/* Secondary Online Placement Evaluation */}
             <AnimatedSection
               delay={0.1}
-              className="rounded-3xl border border-primary/20 bg-primary-deep p-6 text-white shadow-md"
+              className="rounded-3xl border border-primary/20 bg-primary-deep p-5 text-white shadow-md sm:p-6"
             >
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-gold-light">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-gold-light">
                   <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
@@ -248,12 +248,12 @@ export default function AdmissionsPage() {
                 Candidates ready to submit their official pre-assessment evaluation record can
                 complete our dedicated online evaluation form directly below.
               </p>
-              <div className="mt-4 flex flex-wrap gap-2.5">
+              <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                 <a
                   href={SITE_CONFIG.contact.externalEvaluationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-asymmetric btn-press inline-flex items-center gap-2 bg-gold px-5 py-2.5 text-xs font-bold text-primary-deep hover:bg-gold-light sm:text-sm"
+                  className="btn-asymmetric btn-press inline-flex items-center justify-center gap-2 bg-gold px-5 py-2.5 text-xs font-bold text-primary-deep hover:bg-gold-light sm:text-sm"
                 >
                   <span>Open Evaluation Form</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -264,9 +264,9 @@ export default function AdmissionsPage() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-press inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/20 sm:text-sm"
+                  className="btn-press inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/20 sm:text-sm"
                 >
-                  <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  <MessageCircle className="h-3.5 w-3.5 text-gold-light" aria-hidden="true" />
                   <span>WhatsApp Admissions</span>
                 </a>
               </div>
@@ -275,10 +275,10 @@ export default function AdmissionsPage() {
             {/* Working Printable Resources & Downloads */}
             <AnimatedSection
               delay={0.15}
-              className="rounded-3xl border border-outline-variant bg-surface-lowest p-6 shadow-sm"
+              className="rounded-3xl border border-outline-variant bg-surface-lowest p-5 shadow-sm sm:p-6"
             >
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary-soft text-secondary">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-fixed text-sky-deep">
                   <Printer className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
@@ -295,18 +295,18 @@ export default function AdmissionsPage() {
                   <Link
                     key={item.slug}
                     href={item.href}
-                    className="group flex items-center justify-between gap-3 rounded-2xl border border-outline-variant bg-surface px-4 py-3 transition-all hover:border-primary/40 hover:bg-primary-fixed/30"
+                    className="group flex items-center justify-between gap-3 rounded-2xl border border-outline-variant bg-surface px-4 py-3 transition-all hover:border-primary/40 hover:bg-primary-fixed/40"
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex min-w-0 items-center gap-3">
                       <FileText
                         className="h-4 w-4 shrink-0 text-primary"
                         aria-hidden="true"
                       />
-                      <div>
-                        <span className="block text-sm font-bold text-primary">
+                      <div className="min-w-0">
+                        <span className="block truncate text-sm font-bold text-primary">
                           {item.title}
                         </span>
-                        <span className="block text-xs text-on-surface-variant">
+                        <span className="block truncate text-xs text-on-surface-variant">
                           {item.subtitle}
                         </span>
                       </div>
@@ -330,7 +330,7 @@ export default function AdmissionsPage() {
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
               Parent Answers
             </span>
-            <h2 className="mt-2 font-headline text-3xl font-bold text-primary sm:text-4xl">
+            <h2 className="mt-2 font-headline text-2xl font-bold text-primary sm:text-4xl">
               Frequently Asked Admissions Questions
             </h2>
             <p className="mt-3 text-sm text-on-surface-variant sm:text-base">
@@ -339,7 +339,7 @@ export default function AdmissionsPage() {
             </p>
           </AnimatedSection>
 
-          <AnimatedSection delay={0.08} className="mt-10">
+          <AnimatedSection delay={0.08} className="mt-8 sm:mt-10">
             <FaqAccordion items={FAQ_ITEMS} defaultOpenIndex={0} />
           </AnimatedSection>
         </div>

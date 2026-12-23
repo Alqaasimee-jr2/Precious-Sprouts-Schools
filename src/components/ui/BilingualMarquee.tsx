@@ -31,26 +31,26 @@ export default function BilingualMarquee({
 
   const renderTrack = (duplicate: boolean) => (
     <div
-      className="flex shrink-0 items-center gap-8 pr-8"
+      className="flex shrink-0 items-center gap-6 pr-6 sm:gap-8 sm:pr-8"
       aria-hidden={duplicate ? true : undefined}
     >
       {items.map((item, idx) => (
         <div
           key={`${duplicate ? "dup" : "main"}-${idx}-${item.english}`}
-          className="flex items-center gap-4 whitespace-nowrap"
+          className="flex items-center gap-3 whitespace-nowrap sm:gap-4"
         >
           <span
             dir="rtl"
             lang="ar"
-            className="font-arabic text-lg font-bold text-gold-light"
+            className="font-arabic text-base font-bold text-gold-light sm:text-lg"
           >
             {item.arabic}
           </span>
           <span
-            className="h-1.5 w-1.5 rounded-full bg-sky/75"
+            className="h-1.5 w-1.5 rounded-full bg-sky/80"
             aria-hidden="true"
           />
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-white/90">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/90 sm:text-xs sm:tracking-[0.2em]">
             {item.english}
           </span>
           <EightPointStar />
@@ -61,7 +61,7 @@ export default function BilingualMarquee({
 
   return (
     <div
-      className={`relative overflow-hidden border-y border-gold/25 bg-primary-deep py-4 ${className}`}
+      className={`relative overflow-hidden border-y border-gold/25 bg-primary-deep py-3 sm:py-4 ${className}`}
       role="region"
       aria-label="School values and Islamic heritage highlights"
     >

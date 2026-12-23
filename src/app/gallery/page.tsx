@@ -8,17 +8,18 @@ import GalleryGrid from "@/components/gallery/GalleryGrid";
 import { GALLERY_PHOTOS } from "@/data/gallery";
 import { SITE_CONFIG, SITE_URL } from "@/data/site";
 
+const PHOTO_COUNT = GALLERY_PHOTOS.length;
+
 export const metadata: Metadata = {
   title: "Campus Photo Gallery",
-  description:
-    "Explore 36 authentic photographs of life at Precious Sprouts Schools in Ikotun, Lagos — classrooms, campus mosque prayers, Sports Fest, Taekwondo, Olumo Rock & rail excursions, and RER Graduation.",
+  description: `Explore ${PHOTO_COUNT} authentic photographs of life at Precious Sprouts Schools in Ikotun, Lagos — classrooms, campus mosque prayers, Sports Fest, Taekwondo, Olumo Rock & rail excursions, and Recognize, Encourage, Reward (RER) & Graduation.`,
   alternates: {
     canonical: `${SITE_URL}/gallery`,
   },
   openGraph: {
     title: "Campus Photo Gallery | Precious Sprouts Schools",
     description:
-      "A visual tour of Precious Sprouts Schools: classrooms, Islamic spiritual life, Blue/Red/Yellow House Sports Fest, vocational clubs, and Nigerian heritage excursions.",
+      "A visual tour of Precious Sprouts Schools: classrooms, Islamic spiritual life, Inter-House Sports Fest, vocational clubs, and Nigerian heritage excursions.",
     url: `${SITE_URL}/gallery`,
     siteName: SITE_CONFIG.name,
     locale: SITE_CONFIG.locale,
@@ -35,8 +36,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Campus Photo Gallery | Precious Sprouts Schools",
-    description:
-      "36 authentic snapshots of campus learning, mosque prayers, sports, vocational craft, and excursions.",
+    description: `${PHOTO_COUNT} authentic snapshots of campus learning, mosque prayers, sports, vocational craft, and excursions.`,
     images: [`${SITE_URL}/images/campus/olumo-rock-trip-4285.webp`],
   },
 };
@@ -52,7 +52,7 @@ export default function GalleryPage() {
       <JsonLd data={breadcrumbSchema} />
 
       <PageHero
-        eyebrow={`Campus Life · ${GALLERY_PHOTOS.length} Real Photographs`}
+        eyebrow={`Campus Life · ${PHOTO_COUNT} Real Photographs`}
         title="Moments That Shape"
         titleAccent="Future Leaders"
         subtitle="Step inside Precious Sprouts Schools through real moments from our Ikotun classrooms, campus mosque, vocational workshops, Inter-House Sports arena, and heritage excursions."
@@ -65,7 +65,7 @@ export default function GalleryPage() {
           src: "/images/campus/olumo-rock-trip-4285.webp",
           alt: "Precious Sprouts Primary and Secondary boys dressed neatly in uniform during the Olumo Rock excursion",
           badge: "Authentic Campus Memories",
-          badgeSubtext: "Click any photograph to open full-screen view",
+          badgeSubtext: "Tap any photograph to open full-screen view",
           curve: 4,
           priority: true,
         }}
@@ -73,14 +73,14 @@ export default function GalleryPage() {
           <>
             <Link
               href="/admissions"
-              className="btn-asymmetric btn-press inline-flex items-center gap-2 bg-primary px-6 py-3 text-sm font-bold text-on-primary shadow-md shadow-primary/20 hover:bg-primary-container"
+              className="btn-asymmetric btn-press inline-flex w-full items-center justify-center gap-2 bg-primary px-6 py-3 text-sm font-bold text-on-primary shadow-md shadow-primary/20 hover:bg-primary-container sm:w-auto"
             >
               <span>Book a Campus Tour</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/calendar"
-              className="btn-press inline-flex items-center gap-2 rounded-full border border-primary/25 bg-surface-lowest px-6 py-3 text-sm font-bold text-primary hover:border-primary hover:bg-primary-fixed/40"
+              className="btn-press inline-flex w-full items-center justify-center gap-2 rounded-full border border-primary/25 bg-surface-lowest px-6 py-3 text-sm font-bold text-primary hover:border-primary hover:bg-primary-fixed/40 sm:w-auto"
             >
               <CalendarDays className="h-4 w-4" aria-hidden="true" />
               <span>Upcoming Events</span>

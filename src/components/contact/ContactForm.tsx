@@ -140,13 +140,13 @@ function ContactFormInner({ initialSubject }: { initialSubject: string }) {
 
   if (status === "success") {
     return (
-      <div className="rounded-[2rem] border border-secondary/30 bg-surface-lowest p-7 shadow-xl shadow-primary/5 sm:p-10">
+      <div className="rounded-[1.75rem] border border-sky-deep/30 bg-surface-lowest p-5 shadow-xl shadow-primary/5 sm:rounded-[2rem] sm:p-10">
         <div className="flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary-soft text-secondary">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-fixed text-sky-deep">
             <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
           </div>
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-secondary">
+            <span className="text-xs font-bold uppercase tracking-wider text-sky-deep">
               Message Sent
             </span>
             <h3 className="font-headline text-2xl font-bold text-primary">
@@ -158,20 +158,20 @@ function ContactFormInner({ initialSubject }: { initialSubject: string }) {
           Your message regarding <strong className="text-primary">{form.subject}</strong> has been
           received. {SITE_CONFIG.contact.responseSla}
         </p>
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a
             href={buildWhatsAppUrl(buildWhatsAppSummary())}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-asymmetric btn-press inline-flex items-center gap-2 bg-[#16A34A] px-6 py-3 text-sm font-bold text-white hover:bg-[#15803D]"
+            className="btn-asymmetric btn-press inline-flex items-center justify-center gap-2 bg-primary px-6 py-3 text-sm font-bold text-white hover:bg-primary-container"
           >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <MessageCircle className="h-4 w-4 text-gold-light" aria-hidden="true" />
             <span>Continue on WhatsApp</span>
           </a>
           <button
             type="button"
             onClick={handleReset}
-            className="btn-press inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface px-5 py-3 text-sm font-semibold text-primary hover:bg-surface-low"
+            className="btn-press inline-flex items-center justify-center gap-2 rounded-full border border-outline-variant bg-surface px-5 py-3 text-sm font-semibold text-primary hover:bg-surface-low"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
             <span>Send Another Message</span>
@@ -182,18 +182,18 @@ function ContactFormInner({ initialSubject }: { initialSubject: string }) {
   }
 
   return (
-    <div className="rounded-[2rem] border border-outline-variant bg-surface-lowest p-6 shadow-xl shadow-primary/5 sm:p-10">
-      <span className="inline-block rounded-full bg-primary-fixed px-3.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-primary">
+    <div className="rounded-[1.75rem] border border-outline-variant bg-surface-lowest p-5 shadow-xl shadow-primary/5 sm:rounded-[2rem] sm:p-9">
+      <span className="inline-block rounded-full bg-primary-fixed px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
         Send a Message
       </span>
-      <h2 className="mt-3 font-headline text-2xl font-bold text-primary sm:text-3xl">
+      <h2 className="mt-2.5 font-headline text-2xl font-bold text-primary sm:text-3xl">
         Book a Visit or Ask a Question
       </h2>
-      <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">
+      <p className="mt-1.5 text-sm leading-relaxed text-on-surface-variant">
         {SITE_CONFIG.contact.responseSla} For urgent matters, please call or chat on WhatsApp.
       </p>
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+      <form onSubmit={handleSubmit} className="mt-6 space-y-4 sm:space-y-5">
         <div className="hidden" aria-hidden="true">
           <label htmlFor="contact-gotcha">Leave empty</label>
           <input
@@ -213,7 +213,7 @@ function ContactFormInner({ initialSubject }: { initialSubject: string }) {
               htmlFor="contact-name"
               className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-primary"
             >
-              Your Full Name <span className="text-red-600">*</span>
+              Your Full Name <span className="text-gold-text">*</span>
             </label>
             <input
               id="contact-name"
@@ -233,7 +233,7 @@ function ContactFormInner({ initialSubject }: { initialSubject: string }) {
               htmlFor="contact-phone"
               className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-primary"
             >
-              Phone / WhatsApp Number <span className="text-red-600">*</span>
+              Phone / WhatsApp Number <span className="text-gold-text">*</span>
             </label>
             <input
               id="contact-phone"
@@ -255,7 +255,7 @@ function ContactFormInner({ initialSubject }: { initialSubject: string }) {
               htmlFor="contact-email"
               className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-primary"
             >
-              Email Address <span className="text-red-600">*</span>
+              Email Address <span className="text-gold-text">*</span>
             </label>
             <input
               id="contact-email"
@@ -293,12 +293,12 @@ function ContactFormInner({ initialSubject }: { initialSubject: string }) {
           </div>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor="contact-message"
             className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-primary"
           >
-            Your Message <span className="text-red-600">*</span>
+            Your Message <span className="text-gold-text">*</span>
           </label>
           <textarea
             id="contact-message"
@@ -315,10 +315,10 @@ function ContactFormInner({ initialSubject }: { initialSubject: string }) {
         {errorMessage ? (
           <div
             role="alert"
-            className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"
+            className="rounded-2xl border border-gold/50 bg-[#FDF6E3] p-4 text-sm text-primary-deep"
           >
             <div className="flex items-start gap-2.5">
-              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" aria-hidden="true" />
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-gold-text" aria-hidden="true" />
               <div className="space-y-2.5">
                 <p className="font-medium">{errorMessage}</p>
                 {status === "error" ? (
@@ -326,9 +326,9 @@ function ContactFormInner({ initialSubject }: { initialSubject: string }) {
                     href={buildWhatsAppUrl(buildWhatsAppSummary())}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#16A34A] px-4 py-2 text-xs font-bold text-white hover:bg-[#15803D]"
+                    className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-bold text-white hover:bg-primary-container"
                   >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <MessageCircle className="h-4 w-4 text-gold-light" aria-hidden="true" />
                     <span>Send Message via WhatsApp</span>
                   </a>
                 ) : null}
@@ -340,7 +340,7 @@ function ContactFormInner({ initialSubject }: { initialSubject: string }) {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="btn-asymmetric btn-press inline-flex w-full items-center justify-center gap-2 bg-primary px-8 py-4 text-sm font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary-container disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+          className="btn-asymmetric btn-press inline-flex w-full items-center justify-center gap-2 bg-primary px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary-container disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:py-4"
         >
           {status === "submitting" ? (
             <>

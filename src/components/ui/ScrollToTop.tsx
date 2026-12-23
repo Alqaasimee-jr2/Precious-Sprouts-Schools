@@ -42,9 +42,9 @@ export default function ScrollToTop() {
           transition={{ duration: 0.22 }}
           aria-label="Scroll back to top"
           data-floating-cta="true"
-          className="no-print btn-press fixed bottom-24 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-gold/50 bg-primary text-white shadow-lg shadow-primary/25 transition-colors hover:bg-primary-deep sm:right-6"
+          className="no-print btn-press fixed bottom-20 right-4 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-gold/55 bg-primary text-white shadow-lg shadow-primary/25 transition-colors hover:bg-primary-deep sm:bottom-24 sm:right-6 sm:h-11 sm:w-11"
         >
-          <ArrowUp className="h-5 w-5 text-gold-light" aria-hidden="true" />
+          <ArrowUp className="h-4 w-4 text-gold-light sm:h-5 sm:w-5" aria-hidden="true" />
         </motion.button>
       ) : null}
     </AnimatePresence>

@@ -24,6 +24,7 @@ import {
   NEWS_ARTICLES,
   type NewsCategory,
 } from "@/data/news";
+import { getAcademicStatus } from "@/data/session";
 import { SITE_CONFIG, SITE_URL } from "@/data/site";
 
 interface ArticlePageProps {
@@ -31,11 +32,11 @@ interface ArticlePageProps {
 }
 
 const CATEGORY_PILL_STYLES: Record<NewsCategory, string> = {
-  Achievement: "bg-gold/20 text-gold-text border-gold/40",
+  Achievement: "bg-[#FDF6E3] text-gold-text border-gold/45",
   Events: "bg-primary-fixed text-primary border-primary/20",
-  Excursion: "bg-secondary-soft text-secondary border-secondary/25",
-  "Islamic Calendar": "bg-primary-deep text-gold-light border-gold/30",
-  Admissions: "bg-sky/25 text-sky-deep border-sky-deep/25",
+  Excursion: "bg-primary-fixed/80 text-sky-deep border-sky-deep/30",
+  "Islamic Calendar": "bg-primary-deep text-gold-light border-gold/35",
+  Admissions: "bg-primary text-white border-primary",
 };
 
 export function generateStaticParams() {
@@ -101,6 +102,7 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
     notFound();
   }
 
+  const status = getAcademicStatus();
   const relatedArticles = getRelatedArticles(article.slug, 3);
   const articleUrl = `${SITE_URL}/news/${article.slug}`;
   const whatsappShareUrl = `https://wa.me/?text=${encodeURIComponent(
@@ -133,10 +135,10 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
       <JsonLd data={[articleSchema, breadcrumbSchema]} />
 
       {/* Editorial Article Header */}
-      <article className="bg-surface pb-16 pt-28 sm:pt-32 lg:pt-36">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8">
+      <article className="bg-surface pb-14 pt-24 sm:pb-16 sm:pt-32 lg:pt-36">
+        <div className="mx-auto max-w-4xl px-4 sm:px-8">
           {/* Breadcrumbs & Back Link */}
-          <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <nav aria-label="Breadcrumb">
               <ol className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-on-surface-variant">
                 <li>
@@ -169,34 +171,34 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
           </div>
 
           {/* Category Pill & Headline */}
-          <header className="mt-7">
+          <header className="mt-6 sm:mt-7">
             <span
               className={`inline-flex items-center rounded-full border px-3.5 py-1 text-xs font-bold uppercase tracking-wider ${categoryStyle}`}
             >
               {article.category}
             </span>
 
-            <h1 className="mt-4 font-headline text-3xl font-bold leading-[1.15] tracking-tight text-primary sm:text-4xl lg:text-[2.85rem]">
+            <h1 className="mt-3.5 font-headline text-[1.95rem] font-bold leading-[1.15] tracking-tight text-primary sm:mt-4 sm:text-4xl lg:text-[2.85rem]">
               {article.title}
             </h1>
 
-            <p className="mt-4 text-base leading-relaxed text-on-surface-variant sm:text-lg">
+            <p className="mt-3.5 text-base leading-relaxed text-on-surface-variant sm:mt-4 sm:text-lg">
               {article.excerpt}
             </p>
 
             {/* Metadata & Share Bar */}
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-outline-variant/80 py-4">
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-on-surface-variant sm:text-sm">
-                <span className="inline-flex items-center gap-2 text-primary">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-y border-outline-variant/80 py-3.5 sm:mt-6 sm:py-4">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold text-on-surface-variant sm:gap-x-5 sm:text-sm">
+                <span className="inline-flex items-center gap-1.5 text-primary">
                   <User className="h-4 w-4 text-sky-deep" aria-hidden="true" />
                   <span>{article.author}</span>
                 </span>
-                <span className="inline-flex items-center gap-2">
+                <span className="inline-flex items-center gap-1.5">
                   <Calendar className="h-4 w-4 text-gold-text" aria-hidden="true" />
                   <time dateTime={article.date}>{article.dateLabel}</time>
                 </span>
-                <span className="inline-flex items-center gap-2">
-                  <Clock className="h-4 w-4 text-secondary" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="h-4 w-4 text-sky-deep" aria-hidden="true" />
                   <span>{article.readTime}</span>
                 </span>
               </div>
@@ -205,27 +207,27 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
                 href={whatsappShareUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-press inline-flex items-center gap-2 rounded-full bg-secondary px-4 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-secondary-light"
+                className="btn-press inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-primary-container"
               >
-                <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <Share2 className="h-3.5 w-3.5 text-gold-light" aria-hidden="true" />
                 <span>Share on WhatsApp</span>
               </a>
             </div>
           </header>
 
           {/* Hero Cover Photo */}
-          <figure className="mt-8">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2.25rem] border-4 border-surface-lowest bg-surface-low shadow-xl shadow-primary/10">
+          <figure className="mt-7 sm:mt-8">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl border-4 border-surface-lowest bg-surface-low shadow-xl shadow-primary/10 sm:rounded-[2.25rem]">
               <Image
                 src={article.coverImage}
                 alt={article.coverAlt}
                 fill
                 priority
                 sizes="(max-width: 896px) 94vw, 832px"
-                className="object-cover"
+                className="object-cover object-top"
               />
             </div>
-            <figcaption className="mt-3 text-center text-xs text-on-surface-variant">
+            <figcaption className="mt-2.5 text-center text-xs text-on-surface-variant">
               {article.coverAlt}
             </figcaption>
           </figure>
@@ -234,7 +236,7 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
           {article.highlights.length > 0 ? (
             <section
               aria-labelledby="story-highlights-heading"
-              className="mt-10 rounded-[2rem] border border-gold/40 bg-surface-lowest p-6 shadow-xs sm:p-8"
+              className="mt-8 rounded-3xl border border-gold/45 bg-surface-lowest p-5 shadow-xs sm:mt-10 sm:rounded-[2rem] sm:p-8"
             >
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-gold-text">
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
@@ -247,7 +249,7 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
                     className="flex items-start gap-2.5 text-sm leading-relaxed text-on-surface"
                   >
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-secondary"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-sky-deep"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -258,7 +260,7 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
           ) : null}
 
           {/* Multi-Paragraph Editorial Body */}
-          <div className="mt-10 space-y-6 text-base leading-[1.85] text-on-surface sm:text-[1.075rem]">
+          <div className="mt-8 space-y-5 text-[0.98rem] leading-[1.82] text-on-surface sm:mt-10 sm:space-y-6 sm:text-[1.075rem]">
             {article.body.map((paragraph, idx) => (
               <p
                 key={idx}
@@ -277,9 +279,9 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
           {article.galleryImages && article.galleryImages.length > 0 ? (
             <section
               aria-labelledby="story-gallery-heading"
-              className="mt-12 border-t border-outline-variant/80 pt-10"
+              className="mt-10 border-t border-outline-variant/80 pt-8 sm:mt-12 sm:pt-10"
             >
-              <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-text">
                     Photo Moments
@@ -301,14 +303,16 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
               </div>
 
               <div
-                className={`mt-6 grid gap-5 ${
-                  article.galleryImages.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"
+                className={`mt-5 grid gap-4 sm:mt-6 sm:gap-5 ${
+                  article.galleryImages.length === 2
+                    ? "sm:grid-cols-2"
+                    : "sm:grid-cols-2 lg:grid-cols-3"
                 }`}
               >
                 {article.galleryImages.map((photo) => (
                   <figure
                     key={photo.src}
-                    className="overflow-hidden rounded-3xl border border-outline-variant/80 bg-surface-lowest shadow-xs"
+                    className="overflow-hidden rounded-2xl border border-outline-variant/80 bg-surface-lowest shadow-xs sm:rounded-3xl"
                   >
                     <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-low">
                       <Image
@@ -316,7 +320,7 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
                         alt={photo.alt}
                         fill
                         sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 280px"
-                        className="object-cover"
+                        className="object-cover object-top"
                       />
                     </div>
                     <figcaption className="p-3.5 text-xs leading-relaxed text-on-surface-variant">
@@ -329,7 +333,7 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
           ) : null}
 
           {/* Bottom Share & Back Navigation Strip */}
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-[1.75rem] border border-primary/15 bg-primary-fixed/40 p-5 sm:p-6">
+          <div className="mt-10 flex flex-col gap-4 rounded-3xl border border-primary/15 bg-primary-fixed/45 p-5 sm:mt-12 sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <div>
               <p className="font-headline text-lg font-bold text-primary">
                 Share this story with fellow parents
@@ -343,9 +347,9 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
                 href={whatsappShareUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-asymmetric btn-press inline-flex items-center gap-2 bg-secondary px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-secondary-light"
+                className="btn-asymmetric btn-press inline-flex items-center gap-2 bg-primary px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-primary-container"
               >
-                <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <Share2 className="h-3.5 w-3.5 text-gold-light" aria-hidden="true" />
                 <span>Share via WhatsApp</span>
               </a>
               <Link
@@ -364,7 +368,7 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
       {relatedArticles.length > 0 ? (
         <section
           aria-labelledby="related-articles-heading"
-          className="border-t border-outline-variant/70 bg-surface-low/60 px-5 py-16 sm:px-8 lg:px-16"
+          className="border-t border-outline-variant/70 bg-surface-low/60 px-4 py-12 sm:px-8 sm:py-16 lg:px-16"
         >
           <div className="mx-auto max-w-7xl">
             <div className="flex flex-wrap items-end justify-between gap-4">
@@ -374,7 +378,7 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
                 </p>
                 <h2
                   id="related-articles-heading"
-                  className="mt-1 font-headline text-3xl font-bold text-primary"
+                  className="mt-1 font-headline text-2xl font-bold text-primary sm:text-3xl"
                 >
                   Related School Stories
                 </h2>
@@ -388,11 +392,11 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
               </Link>
             </div>
 
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
+            <div className="mt-6 grid gap-5 sm:mt-8 md:grid-cols-3 md:gap-6">
               {relatedArticles.map((related) => (
                 <article
                   key={related.slug}
-                  className="group flex flex-col overflow-hidden rounded-[1.75rem] border border-outline-variant/80 bg-surface-lowest shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/10"
+                  className="group flex flex-col overflow-hidden rounded-3xl border border-outline-variant/80 bg-surface-lowest shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/10"
                 >
                   <Link
                     href={`/news/${related.slug}`}
@@ -403,13 +407,13 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
                       alt={related.coverAlt}
                       fill
                       sizes="(max-width: 768px) 92vw, 30vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
                     <span className="absolute left-3.5 top-3.5 rounded-full bg-surface-lowest/90 px-3 py-1 text-[11px] font-bold text-primary shadow-xs">
                       {related.category}
                     </span>
                   </Link>
-                  <div className="flex flex-1 flex-col p-5">
+                  <div className="flex flex-1 flex-col p-4 sm:p-5">
                     <p className="text-xs font-medium text-on-surface-variant">
                       <time dateTime={related.date}>{related.dateLabel}</time> · {related.readTime}
                     </p>
@@ -435,11 +439,11 @@ export default async function NewsArticlePage({ params }: ArticlePageProps) {
       ) : null}
 
       <CtaBand
-        eyebrow="Admissions Open · 2026/2027"
+        eyebrow={status.admissionsBadge}
         title="Experience Precious Sprouts"
         titleAccent="In Person"
         description="Book a guided tour of our Ikotun campus, meet our leadership team, and discover how we nurture confident, faith-grounded young leaders."
-        primaryAction={{ label: "Start Admission Inquiry", href: "/admissions" }}
+        primaryAction={{ label: "Start Admission Enquiry", href: "/admissions" }}
         secondaryAction={{ label: "View School Calendar", href: "/calendar" }}
       />
     </>

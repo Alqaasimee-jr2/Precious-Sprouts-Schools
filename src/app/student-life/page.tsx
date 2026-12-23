@@ -19,6 +19,7 @@ import {
   Utensils,
 } from "lucide-react";
 
+import { GALLERY_PHOTOS } from "@/data/gallery";
 import { SITE_CONFIG, SITE_URL } from "@/data/site";
 import {
   BOARDING_DAILY_SCHEDULE,
@@ -84,20 +85,9 @@ function getScheduleBadgeClasses(
     case "academic":
       return "bg-sky/20 text-sky border-sky/40";
     case "wellness":
-      return "bg-emerald-500/20 text-emerald-200 border-emerald-400/40";
+      return "bg-primary-fixed/15 text-sky border-sky/35";
     case "recreation":
       return "bg-white/15 text-white border-white/30";
-  }
-}
-
-function getHouseHeaderClasses(id: (typeof SCHOOL_HOUSES)[number]["id"]) {
-  switch (id) {
-    case "blue":
-      return "bg-primary text-white";
-    case "red":
-      return "bg-[#991B1B] text-white";
-    case "yellow":
-      return "bg-gold text-primary-deep";
   }
 }
 
@@ -120,7 +110,7 @@ export default function StudentLifePage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Student Life" }]}
         image={{
           src: SITE_CONFIG.art.chibiSports,
-          alt: "Precious Sprouts student in modest sky-blue and gold sports kit on the emerald campus pitch",
+          alt: "Precious Sprouts student in modest sky-blue and gold sports kit on the campus pitch",
           badge: "20+ Clubs & Activities",
           badgeSubtext: "Sports · STEM · Quran · Vocational Skills",
           curve: 3,
@@ -140,7 +130,7 @@ export default function StudentLifePage() {
               className="btn-press inline-flex items-center gap-2 rounded-full border border-primary/25 bg-surface-lowest px-6 py-3.5 text-sm font-bold text-primary hover:border-primary"
             >
               <Images className="h-4 w-4 text-sky-deep" aria-hidden="true" />
-              <span>View 36 Campus Photos</span>
+              <span>View {GALLERY_PHOTOS.length} Campus Photos</span>
             </Link>
           </>
         }
@@ -154,7 +144,7 @@ export default function StudentLifePage() {
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
                 Real Moments on Campus
               </p>
-              <h2 className="mt-2 font-headline text-3xl font-bold text-primary sm:text-4xl">
+              <h2 className="mt-2 font-headline text-2xl font-bold text-primary sm:text-4xl">
                 A Vibrant Community in{" "}
                 <span className="italic text-sky-deep">Action Every Day</span>
               </h2>
@@ -168,8 +158,8 @@ export default function StudentLifePage() {
             </Link>
           </div>
 
-          <AnimatedSection className="mt-10">
-            <div className="grid auto-rows-[220px] gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <AnimatedSection className="mt-8 sm:mt-10">
+            <div className="grid auto-rows-[200px] gap-3.5 sm:auto-rows-[220px] sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
               {CAMPUS_MOSAIC_ITEMS.map((item) => {
                 const spanClasses =
                   item.span === "tall"
@@ -182,21 +172,21 @@ export default function StudentLifePage() {
                   <Link
                     key={item.id}
                     href="/gallery"
-                    className={`group relative overflow-hidden rounded-3xl bg-surface-low shadow-sm ${spanClasses}`}
+                    className={`group relative overflow-hidden rounded-2xl bg-surface-low shadow-sm sm:rounded-3xl ${spanClasses}`}
                   >
                     <Image
                       src={item.image}
                       alt={item.alt}
                       fill
                       sizes="(max-width: 640px) 94vw, (max-width: 1024px) 48vw, 33vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-primary-deep/85 via-primary-deep/20 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
-                      <span className="inline-block rounded-full bg-gold/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary-deep">
+                    <div className="absolute bottom-0 left-0 right-0 p-4 text-white sm:p-5">
+                      <span className="inline-block rounded-full bg-gold px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary-deep">
                         {item.label}
                       </span>
-                      <p className="mt-1.5 font-headline text-lg font-bold">
+                      <p className="mt-1.5 font-headline text-base font-bold sm:text-lg">
                         {item.title}
                       </p>
                     </div>
@@ -209,40 +199,49 @@ export default function StudentLifePage() {
       </section>
 
       {/* 3 Inter-House Sports Houses */}
-      <section className="section-pad bg-surface-low">
+      <section id="houses" className="section-pad scroll-mt-24 bg-surface-low">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
               Brotherhood &amp; Sportsmanship
             </p>
-            <h2 className="mt-3 font-headline text-3xl font-bold text-primary sm:text-4xl">
+            <h2 className="mt-2.5 font-headline text-2xl font-bold text-primary sm:mt-3 sm:text-4xl">
               Our Three Proud{" "}
               <span className="italic text-sky-deep">Sports Houses</span>
             </h2>
-            <p className="mt-3 text-sm text-on-surface-variant sm:text-base">
+            <p className="mt-2.5 text-sm text-on-surface-variant sm:mt-3 sm:text-base">
               Every Precious Sprouts student belongs to a house that builds teamwork,
               house pride, leadership, and healthy athletic rivalry at Sports Fest.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-7 md:grid-cols-3">
+          <div className="mt-9 grid gap-5 sm:mt-12 md:grid-cols-3 md:gap-7">
             {SCHOOL_HOUSES.map((house, idx) => (
               <AnimatedSection key={house.id} delay={idx * 0.08}>
-                <article className="flex h-full flex-col overflow-hidden rounded-[2rem] border border-outline-variant bg-surface-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-outline-variant bg-surface-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:rounded-[2rem]">
                   <div className="relative aspect-[16/10] w-full overflow-hidden">
                     <Image
                       src={house.image}
                       alt={house.alt}
                       fill
                       sizes="(max-width: 768px) 92vw, 31vw"
-                      className="object-cover"
+                      className="object-cover object-top"
                     />
                   </div>
-                  <div className={`px-6 py-3 ${getHouseHeaderClasses(house.id)}`}>
-                    <h3 className="font-headline text-xl font-bold">{house.name}</h3>
-                    <p className="text-xs font-semibold opacity-90">{house.motto}</p>
+                  <div className="flex items-center justify-between gap-3 bg-primary-deep px-5 py-3.5 text-white sm:px-6">
+                    <div>
+                      <h3 className="font-headline text-lg font-bold sm:text-xl">
+                        {house.name}
+                      </h3>
+                      <p className="text-xs font-medium text-sky-100/85">{house.motto}</p>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="h-4 w-4 shrink-0 rounded-full border-2 border-white/80 shadow-xs"
+                      style={{ backgroundColor: house.colorHex }}
+                    />
                   </div>
-                  <p className="p-6 text-sm leading-relaxed text-on-surface-variant">
+                  <p className="p-5 text-sm leading-relaxed text-on-surface-variant sm:p-6">
                     {house.description}
                   </p>
                 </article>
@@ -259,32 +258,32 @@ export default function StudentLifePage() {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
               Co-Curricular Enrichment
             </p>
-            <h2 className="mt-3 font-headline text-3xl font-bold text-primary sm:text-4xl">
+            <h2 className="mt-2.5 font-headline text-2xl font-bold text-primary sm:mt-3 sm:text-4xl">
               Clubs, Sports &amp;{" "}
               <span className="italic text-sky-deep">Practical Life Skills</span>
             </h2>
-            <p className="mt-3 text-sm text-on-surface-variant sm:text-base">
+            <p className="mt-2.5 text-sm text-on-surface-variant sm:mt-3 sm:text-base">
               Alongside academics, students discover lifelong passions — from Coding,
               Science, and Quran Halaqah to Taekwondo, Catering, and Tailoring.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-9 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {STUDENT_CLUBS.map((club, idx) => (
               <AnimatedSection key={club.id} delay={(idx % 3) * 0.05}>
-                <div className="flex h-full flex-col rounded-3xl border border-outline-variant bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:bg-surface-lowest hover:shadow-md">
+                <div className="flex h-full flex-col rounded-2xl border border-outline-variant bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:bg-surface-lowest hover:shadow-md sm:rounded-3xl sm:p-6">
                   <div className="flex items-center justify-between gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-fixed text-primary">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-fixed text-primary sm:h-11 sm:w-11 sm:rounded-2xl">
                       {renderClubIcon(club.icon)}
                     </div>
-                    <span className="rounded-full border border-outline-variant bg-surface-lowest px-3 py-1 text-[11px] font-bold text-gold-text">
+                    <span className="rounded-full border border-outline-variant bg-surface-lowest px-2.5 py-1 text-[10.5px] font-bold text-gold-text sm:px-3 sm:text-[11px]">
                       {club.category}
                     </span>
                   </div>
-                  <h3 className="mt-4 font-headline text-lg font-bold text-primary">
+                  <h3 className="mt-3.5 font-headline text-lg font-bold text-primary sm:mt-4">
                     {club.name}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">
+                  <p className="mt-1.5 text-sm leading-relaxed text-on-surface-variant sm:mt-2">
                     {club.description}
                   </p>
                 </div>
@@ -308,30 +307,30 @@ export default function StudentLifePage() {
         />
 
         <div className="relative z-10 mx-auto max-w-7xl">
-          <div className="grid gap-12 lg:grid-cols-12">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">
               <div className="lg:sticky lg:top-28">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-light">
                   Day in the Life of a Boarder
                 </p>
-                <h2 className="mt-3 font-headline text-3xl font-bold leading-tight text-white sm:text-4xl">
+                <h2 className="mt-2.5 font-headline text-2xl font-bold leading-tight text-white sm:mt-3 sm:text-4xl">
                   From Fajr to Isha:{" "}
                   <span className="italic text-gold-light">Balanced Rhythm</span>
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed text-sky-100/85 sm:text-base">
+                <p className="mt-3.5 text-sm leading-relaxed text-sky-100/85 sm:mt-4 sm:text-base">
                   Every hour of our JSS &amp; SSS boarding routine balances all five daily
                   prayers, wholesome halal meals, focused academics, co-curricular play, and
                   peaceful supervised rest.
                 </p>
 
-                <div className="mt-8 grid grid-cols-2 gap-4">
+                <div className="mt-6 grid grid-cols-2 gap-3.5 sm:mt-8 sm:gap-4">
                   <div className="curve-organic-1 relative aspect-square overflow-hidden border-2 border-gold/40 bg-primary shadow-xl">
                     <Image
                       src={SITE_CONFIG.art.chibiBoarding}
                       alt="Secondary boarding student studying at twilight desk"
                       fill
                       sizes="(max-width: 1024px) 45vw, 18vw"
-                      className="object-cover"
+                      className="object-cover object-top"
                     />
                   </div>
                   <div className="curve-organic-2 relative aspect-square overflow-hidden border-2 border-gold/40 bg-primary shadow-xl">
@@ -345,10 +344,10 @@ export default function StudentLifePage() {
                   </div>
                 </div>
 
-                <div className="mt-7">
+                <div className="mt-6 sm:mt-7">
                   <Link
                     href="/admissions?level=jss-boarding#inquiry-form"
-                    className="btn-asymmetric btn-press inline-flex items-center gap-2 bg-gold px-6 py-3.5 text-sm font-bold text-primary-deep hover:bg-gold-light"
+                    className="btn-asymmetric btn-press inline-flex w-full items-center justify-center gap-2 bg-gold px-6 py-3.5 text-sm font-bold text-primary-deep hover:bg-gold-light sm:w-auto"
                   >
                     <span>Apply for Secondary Boarding</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -358,19 +357,19 @@ export default function StudentLifePage() {
             </div>
 
             <div className="lg:col-span-7">
-              <ol className="relative space-y-4 border-l-2 border-gold/35 pl-6 sm:pl-8">
+              <ol className="relative space-y-3.5 border-l-2 border-gold/35 pl-5 sm:space-y-4 sm:pl-8">
                 {BOARDING_DAILY_SCHEDULE.map((slot) => (
                   <li key={`${slot.time}-${slot.title}`} className="relative">
                     <span
                       aria-hidden="true"
-                      className="absolute -left-[33px] top-5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-gold bg-primary-deep sm:-left-[41px]"
+                      className="absolute -left-[29px] top-5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-gold bg-primary-deep sm:-left-[41px]"
                     >
                       <span className="h-1.5 w-1.5 rounded-full bg-gold-light" />
                     </span>
 
-                    <div className="glass-navy rounded-2xl p-5">
+                    <div className="glass-navy rounded-2xl p-4 sm:p-5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 font-headline text-sm font-bold text-gold-light">
+                        <span className="inline-flex items-center gap-1.5 font-headline text-xs font-bold text-gold-light sm:text-sm">
                           <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                           {slot.time}
                         </span>
@@ -382,7 +381,7 @@ export default function StudentLifePage() {
                           {slot.category}
                         </span>
                       </div>
-                      <h3 className="mt-2 font-headline text-lg font-bold text-white">
+                      <h3 className="mt-2 font-headline text-base font-bold text-white sm:text-lg">
                         {slot.title}
                       </h3>
                       <p className="mt-1 text-sm leading-relaxed text-sky-100/80">
@@ -404,30 +403,30 @@ export default function StudentLifePage() {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
               Cherished Milestones
             </p>
-            <h2 className="mt-3 font-headline text-3xl font-bold text-primary sm:text-4xl">
+            <h2 className="mt-2.5 font-headline text-2xl font-bold text-primary sm:mt-3 sm:text-4xl">
               Signature Precious Sprouts{" "}
               <span className="italic text-sky-deep">Traditions</span>
             </h2>
           </div>
 
-          <div className="mt-12 grid gap-7 md:grid-cols-2">
+          <div className="mt-9 grid gap-5 sm:mt-12 md:grid-cols-2 md:gap-7">
             {SCHOOL_TRADITIONS.map((tradition, idx) => (
               <AnimatedSection key={tradition.id} delay={idx * 0.07}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-outline-variant bg-surface-lowest shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:flex-row">
-                  <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden sm:aspect-auto sm:w-52">
+                <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-outline-variant bg-surface-lowest shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:flex-row sm:rounded-[2rem]">
+                  <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden sm:aspect-auto sm:w-52">
                     <Image
                       src={tradition.image}
                       alt={tradition.alt}
                       fill
                       sizes="(max-width: 640px) 92vw, 220px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
-                  <div className="flex flex-1 flex-col justify-center p-6">
+                  <div className="flex flex-1 flex-col justify-center p-5 sm:p-6">
                     <span className="inline-block w-fit rounded-full bg-primary-fixed px-3 py-1 text-[11px] font-bold text-primary">
                       {tradition.tag}
                     </span>
-                    <h3 className="mt-3 font-headline text-xl font-bold text-primary">
+                    <h3 className="mt-3 font-headline text-lg font-bold text-primary sm:text-xl">
                       {tradition.title}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">

@@ -1,6 +1,6 @@
 # Precious Sprouts Schools
 
-> Sprouting Graciously (إنبات بكل رقي · إكتساب العلم) — Premier Islamic & modern 21st-century school in Ikotun, Lagos, Nigeria, serving Crèche, Nursery, Primary, Junior Secondary (JSS), and Senior Secondary (SSS) students with Day and Boarding options.
+> Sprouting Graciously (إنبات بكل رقي · اكتساب العلم) — Premier Islamic & modern 21st-century school in Ikotun, Lagos, Nigeria, serving Crèche, Nursery, Primary, Junior Secondary (JSS), and Senior Secondary (SSS) students with Day and Boarding options.
 
 ## Key Facts
 - **Location:** 53, Oduduwa Street, Governor Road, Ikotun, Lagos State, Nigeria
@@ -15,13 +15,13 @@
 - [Home](https://precious-sprouts-schools.vercel.app/): Overview, Islamic & African heritage, academic journey, stats, testimonials
 - [About Us](https://precious-sprouts-schools.vercel.app/about): Our 15+ year story, Vision, Mission, Core Values (Inzibat, Itqan, Akhlaq, Aman), Leadership
 - [Academics](https://precious-sprouts-schools.vercel.app/academics): Crèche & Nursery, Primary, JSS & SSS curriculum, Pathway Finder, Boarding, STEM & Islamic Studies
-- [Admissions](https://precious-sprouts-schools.vercel.app/admissions): 5-step process, on-site inquiry form, document checklist, sibling discounts & fee info
+- [Admissions](https://precious-sprouts-schools.vercel.app/admissions): 5-step process, on-site enquiry form, document checklist, sibling discounts & fee info
 - [Student Life](https://precious-sprouts-schools.vercel.app/student-life): 11 clubs, Sports Houses (Blue, Red, Yellow), chronological daily boarding schedule & traditions
 - [Faculty & Leadership](https://precious-sprouts-schools.vercel.app/faculty): Head of School welcome message & full 14-member leadership and teaching directory
-- [Photo Gallery](https://precious-sprouts-schools.vercel.app/gallery): 36 authentic campus, classroom, mosque, sports, vocational & excursion photos
-- [News & Notices](https://precious-sprouts-schools.vercel.app/news): School achievements, excursions, RER symposium, events & live 2026/2027 notices
+- [Photo Gallery](https://precious-sprouts-schools.vercel.app/gallery): Authentic campus, classroom, mosque, sports, vocational & excursion photos
+- [News & Notices](https://precious-sprouts-schools.vercel.app/news): School achievements, excursions, Recognize, Encourage, Reward (RER), Sports Fest & live 2026/2027 notices
 - [Academic Calendar](https://precious-sprouts-schools.vercel.app/calendar): 2026/2027 3-term schedule, Islamic observances & .ics calendar downloads
-- [Contact Us](https://precious-sprouts-schools.vercel.app/contact): Campus visit booking, fee inquiry, WhatsApp & directions in Ikotun, Lagos
+- [Contact Us](https://precious-sprouts-schools.vercel.app/contact): Campus visit booking, fee enquiry, WhatsApp & directions in Ikotun, Lagos
 - [Careers](https://precious-sprouts-schools.vercel.app/careers): Open teaching & pastoral roles at Precious Sprouts Schools
 
 ## Printable Resources & Policies

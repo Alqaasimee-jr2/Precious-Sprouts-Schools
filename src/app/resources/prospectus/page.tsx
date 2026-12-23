@@ -51,10 +51,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${SITE_URL}/images/campus/school-campus.webp`,
+        url: `${SITE_URL}${SITE_CONFIG.art.ogBanner}`,
         width: 1200,
-        height: 1600,
-        alt: "Precious Sprouts Schools Ikotun campus building",
+        height: 630,
+        alt: "Precious Sprouts Schools 2026/2027 Official Family Prospectus",
       },
     ],
   },
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     title: "2026/2027 School Prospectus | Precious Sprouts Schools",
     description:
       "Official printable school prospectus covering Crèche–SSS academics, Islamic values, boarding, and admissions.",
-    images: [`${SITE_URL}/images/campus/school-campus.webp`],
+    images: [`${SITE_URL}${SITE_CONFIG.art.ogBanner}`],
   },
 };
 
@@ -78,11 +78,11 @@ export default function ProspectusPage() {
     <>
       <JsonLd data={breadcrumbSchema} />
 
-      <div className="bg-surface pb-20 pt-28 sm:pt-32 print:bg-white print:p-0">
-        <div className="mx-auto max-w-5xl px-5 sm:px-8 print:max-w-none print:px-0">
+      <div className="bg-surface pb-16 pt-24 sm:pb-20 sm:pt-32 print:bg-white print:p-0">
+        <div className="mx-auto max-w-5xl px-4 sm:px-8 print:max-w-none print:px-0">
           {/* Screen-Only Utility & Resource Switcher Bar */}
-          <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-4 rounded-[1.75rem] border border-outline-variant bg-surface-lowest px-5 py-4 shadow-xs">
-            <div className="flex flex-wrap items-center gap-3">
+          <div className="no-print mb-5 flex flex-col gap-3 rounded-3xl border border-outline-variant bg-surface-lowest p-4 shadow-xs sm:mb-6 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <Link
                 href="/admissions"
                 className="inline-flex items-center gap-1.5 rounded-full border border-outline-variant bg-surface px-3.5 py-1.5 text-xs font-bold text-primary transition-colors hover:border-primary hover:bg-primary-fixed/40"
@@ -101,23 +101,23 @@ export default function ProspectusPage() {
                 href="/resources/application-form"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-on-surface-variant transition-colors hover:text-primary"
               >
-                <ClipboardList className="h-3.5 w-3.5 text-secondary" aria-hidden="true" />
+                <ClipboardList className="h-3.5 w-3.5 text-gold-text" aria-hidden="true" />
                 <span>Application Form</span>
               </Link>
             </div>
 
-            <PrintButton label="Print / Save Prospectus PDF" />
+            <PrintButton label="Print / Save Prospectus PDF" className="w-full sm:w-auto" />
           </div>
 
           {/* Printable Branded Document Sheet */}
-          <article className="overflow-hidden rounded-[2rem] border border-outline-variant bg-surface-lowest shadow-lg shadow-primary/5 print:rounded-none print:border-0 print:shadow-none">
+          <article className="overflow-hidden rounded-3xl border border-outline-variant bg-surface-lowest shadow-lg shadow-primary/5 sm:rounded-[2rem] print:rounded-none print:border-0 print:shadow-none">
             {/* Official School Crest Letterhead */}
-            <header className="border-b-4 border-gold bg-primary-deep px-6 py-8 text-white sm:px-10 sm:py-10 print:bg-white print:px-0 print:py-4 print:text-black">
-              <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-center gap-4">
-                  <SchoolCrest className="h-16 w-16 shrink-0 sm:h-20 sm:w-20 print:h-14 print:w-14" />
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-light print:text-gold-text">
+            <header className="border-b-4 border-gold bg-primary-deep px-5 py-6 text-white sm:px-10 sm:py-10 print:bg-white print:px-0 print:py-4 print:text-black">
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-3.5 sm:gap-4">
+                  <SchoolCrest className="h-14 w-14 shrink-0 sm:h-20 sm:w-20 print:h-14 print:w-14" />
+                  <div className="min-w-0">
+                    <p className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-gold-light sm:text-[11px] print:text-gold-text">
                       {PROSPECTUS_SECTIONS.tagline}
                     </p>
                     <h1 className="mt-1 font-headline text-2xl font-bold leading-tight text-white sm:text-4xl print:text-2xl print:text-primary">
@@ -125,7 +125,11 @@ export default function ProspectusPage() {
                     </h1>
                     <p className="mt-1 text-xs font-semibold text-sky-100/90 sm:text-sm print:text-on-surface-variant">
                       {SITE_CONFIG.mottoExpanded} ·{" "}
-                      <span dir="rtl" lang="ar" className="font-arabic text-gold-light print:text-primary">
+                      <span
+                        dir="rtl"
+                        lang="ar"
+                        className="font-arabic text-gold-light print:text-primary"
+                      >
                         {SITE_CONFIG.arabicMotto}
                       </span>
                     </p>
@@ -142,9 +146,9 @@ export default function ProspectusPage() {
               </div>
             </header>
 
-            <div className="space-y-10 p-6 sm:p-10 lg:p-12 print:space-y-6 print:px-0 print:py-6">
-              {/* Executive Overview + Campus Photo */}
-              <section className="grid gap-8 md:grid-cols-12 md:items-center">
+            <div className="space-y-8 p-5 sm:space-y-10 sm:p-10 lg:p-12 print:space-y-6 print:px-0 print:py-6">
+              {/* Executive Overview + Crisp Landscape Campus Classroom Photo */}
+              <section className="grid gap-6 md:grid-cols-12 md:items-center md:gap-8">
                 <div className="md:col-span-7">
                   <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-text">
                     Welcome Families
@@ -152,7 +156,7 @@ export default function ProspectusPage() {
                   <h2 className="mt-1 font-headline text-2xl font-bold text-primary">
                     {SITE_CONFIG.tagline}
                   </h2>
-                  <div className="mt-4 space-y-3 text-sm leading-relaxed text-on-surface">
+                  <div className="mt-3.5 space-y-3 text-sm leading-relaxed text-on-surface">
                     {STORY_PARAGRAPHS.map((paragraph, idx) => (
                       <p key={idx}>{paragraph}</p>
                     ))}
@@ -160,18 +164,18 @@ export default function ProspectusPage() {
                 </div>
 
                 <div className="md:col-span-5">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] border-2 border-primary-fixed bg-surface-low shadow-sm print:aspect-[16/10] print:rounded-xl">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border-2 border-primary-fixed bg-surface-low shadow-sm print:aspect-[16/10] print:rounded-xl">
                     <Image
-                      src="/images/campus/school-campus.webp"
-                      alt="Precious Sprouts Schools Ikotun campus building and courtyard"
+                      src="/images/campus/upper-primary.webp"
+                      alt="Precious Sprouts Schools students learning attentively inside a bright sky-blue classroom"
                       fill
                       priority
                       sizes="(max-width: 768px) 92vw, 380px"
-                      className="object-cover"
+                      className="object-cover object-top"
                     />
                   </div>
                   <p className="mt-2 text-center text-xs text-on-surface-variant">
-                    Our serene, eco-conscious Ikotun campus in Lagos State
+                    Focused classroom learning at our Ikotun campus in Lagos State
                   </p>
                 </div>
               </section>
@@ -179,7 +183,7 @@ export default function ProspectusPage() {
               {/* Key Statistics Strip */}
               <section
                 aria-label="School achievements at a glance"
-                className="grid grid-cols-2 gap-4 rounded-3xl border border-primary/15 bg-primary-fixed/35 p-5 sm:grid-cols-4 print:bg-white"
+                className="grid grid-cols-2 gap-4 rounded-3xl border border-primary/15 bg-primary-fixed/45 p-4 sm:grid-cols-4 sm:p-5 print:bg-white"
               >
                 {KEY_STATS.map((stat) => (
                   <div key={stat.label} className="text-center">
@@ -194,8 +198,8 @@ export default function ProspectusPage() {
               </section>
 
               {/* Vision, Mission & Prospectus Highlights */}
-              <section className="grid gap-6 md:grid-cols-2">
-                <div className="rounded-3xl border border-outline-variant bg-surface p-6 print:bg-white">
+              <section className="grid gap-5 md:grid-cols-2 md:gap-6">
+                <div className="rounded-3xl border border-outline-variant bg-surface p-5 sm:p-6 print:bg-white">
                   <h2 className="font-headline text-xl font-bold text-primary">
                     {VISION_MISSION.vision.title}
                   </h2>
@@ -211,7 +215,7 @@ export default function ProspectusPage() {
                   </p>
                 </div>
 
-                <div className="rounded-3xl border border-gold/40 bg-surface p-6 print:bg-white">
+                <div className="rounded-3xl border border-gold/45 bg-[#FDF6E3]/55 p-5 sm:p-6 print:bg-white">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-gold-text">
                     <Sparkles className="h-4 w-4" aria-hidden="true" />
                     <span>Why Families Choose Us</span>
@@ -220,7 +224,7 @@ export default function ProspectusPage() {
                     {PROSPECTUS_SECTIONS.highlights.map((highlight) => (
                       <li key={highlight} className="flex items-start gap-2.5">
                         <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-secondary"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-sky-deep"
                           aria-hidden="true"
                         />
                         <span>{highlight}</span>
@@ -245,7 +249,11 @@ export default function ProspectusPage() {
                         <h3 className="font-headline text-base font-bold text-primary">
                           {val.title}
                         </h3>
-                        <span dir="rtl" lang="ar" className="font-arabic text-base text-gold-text">
+                        <span
+                          dir="rtl"
+                          lang="ar"
+                          className="font-arabic text-base text-gold-text"
+                        >
                           {val.arabicScript}
                         </span>
                       </div>
@@ -270,11 +278,11 @@ export default function ProspectusPage() {
                   Academic Wings (Crèche to Senior Secondary)
                 </h2>
 
-                <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                <div className="mt-5 grid gap-4 sm:grid-cols-2 sm:gap-5">
                   {ACADEMIC_WINGS.map((wing) => (
                     <div
                       key={wing.id}
-                      className="rounded-3xl border border-outline-variant bg-surface-lowest p-5 print:break-inside-avoid"
+                      className="rounded-3xl border border-outline-variant bg-surface-lowest p-4 sm:p-5 print:break-inside-avoid"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <h3 className="font-headline text-lg font-bold text-primary">
@@ -298,7 +306,7 @@ export default function ProspectusPage() {
                           </span>
                         ))}
                       </div>
-                      <p className="mt-3 text-[11px] font-bold text-secondary">
+                      <p className="mt-3 text-[11px] font-bold text-gold-text">
                         {wing.boardingAvailable
                           ? "Day & Safe 24/7 Supervised Boarding Available"
                           : "Full Day Programme (Mon–Fri, 7:30 AM – 3:30 PM)"}
@@ -309,8 +317,8 @@ export default function ProspectusPage() {
               </section>
 
               {/* Boarding Life & Essentials */}
-              <section className="rounded-3xl border border-secondary/25 bg-secondary-soft/40 p-6 sm:p-8 print:bg-white">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-secondary">
+              <section className="rounded-3xl border border-sky-deep/25 bg-primary-fixed/40 p-5 sm:p-8 print:bg-white">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-sky-deep">
                   <Home className="h-4 w-4" aria-hidden="true" />
                   <span>Secondary Residential Life (JSS &amp; SSS)</span>
                 </div>
@@ -325,7 +333,7 @@ export default function ProspectusPage() {
                       {BOARDING_FEATURES.map((feature) => (
                         <li key={feature} className="flex items-start gap-2">
                           <CheckCircle2
-                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-secondary"
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-deep"
                             aria-hidden="true"
                           />
                           <span>{feature}</span>
@@ -388,7 +396,7 @@ export default function ProspectusPage() {
                       {ADMISSION_REQUIREMENTS.map((req) => (
                         <li key={req} className="flex items-start gap-2">
                           <CheckCircle2
-                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-secondary"
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-deep"
                             aria-hidden="true"
                           />
                           <span>{req}</span>
@@ -397,7 +405,7 @@ export default function ProspectusPage() {
                     </ul>
                   </div>
 
-                  <div className="rounded-3xl border border-gold/40 bg-surface p-5 print:bg-white">
+                  <div className="rounded-3xl border border-gold/45 bg-[#FDF6E3]/55 p-5 print:bg-white">
                     <h3 className="font-headline text-lg font-bold text-primary">
                       Tuition &amp; Sibling Discounts
                     </h3>
@@ -417,32 +425,32 @@ export default function ProspectusPage() {
               </section>
 
               {/* Official Contact Footer */}
-              <footer className="rounded-3xl border-2 border-primary/20 bg-primary-fixed/30 p-6 print:bg-white">
+              <footer className="rounded-3xl border-2 border-primary/20 bg-primary-fixed/35 p-5 sm:p-6 print:bg-white">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                  <div>
+                  <div className="min-w-0">
                     <h2 className="font-headline text-xl font-bold text-primary">
                       Admissions &amp; Campus Contact
                     </h2>
-                    <div className="mt-2 space-y-1 text-xs text-on-surface">
-                      <p className="flex items-center gap-2">
-                        <MapPin className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+                    <div className="mt-2 space-y-1.5 text-xs text-on-surface">
+                      <p className="flex items-start gap-2">
+                        <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
                         <span>{SITE_CONFIG.address.full}</span>
                       </p>
                       <p className="flex items-center gap-2">
-                        <Phone className="h-3.5 w-3.5 shrink-0 text-secondary" aria-hidden="true" />
+                        <Phone className="h-3.5 w-3.5 shrink-0 text-sky-deep" aria-hidden="true" />
                         <span>
                           {SITE_CONFIG.contact.phoneDisplay} (Calls &amp; WhatsApp ·{" "}
                           {SITE_CONFIG.contact.hours})
                         </span>
                       </p>
                       <p className="flex items-center gap-2">
-                        <Mail className="h-3.5 w-3.5 shrink-0 text-sky-deep" aria-hidden="true" />
-                        <span>{SITE_CONFIG.contact.email}</span>
+                        <Mail className="h-3.5 w-3.5 shrink-0 text-gold-text" aria-hidden="true" />
+                        <span className="break-all">{SITE_CONFIG.contact.email}</span>
                       </p>
                     </div>
                   </div>
 
-                  <div className="no-print flex flex-wrap gap-3">
+                  <div className="no-print flex flex-wrap gap-2.5 sm:gap-3">
                     <Link
                       href="/admissions#inquiry-form"
                       className="btn-asymmetric btn-press inline-flex items-center justify-center bg-primary px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-primary-container"

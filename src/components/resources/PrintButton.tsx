@@ -27,7 +27,7 @@ export default function PrintButton({
     <button
       type="button"
       onClick={handlePrint}
-      className={`no-print btn-asymmetric btn-press inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-bold transition-colors ${variantClasses} ${className}`}
+      className={`no-print btn-asymmetric btn-press inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold transition-colors sm:px-5 sm:text-sm ${variantClasses} ${className}`}
     >
       <Printer className="h-4 w-4 shrink-0" aria-hidden="true" />
       <span>{label}</span>
