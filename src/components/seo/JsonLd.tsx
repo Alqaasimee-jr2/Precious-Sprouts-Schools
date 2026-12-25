@@ -31,6 +31,7 @@ export interface SchoolGraphInput {
   logoPath?: string;
   imagePath?: string;
   sameAs?: string[];
+  memberOf?: string;
   educationalLevels?: string[];
 }
 
@@ -40,6 +41,8 @@ export function buildSchoolGraph(input: SchoolGraphInput): Record<string, unknow
   const websiteId = `${baseUrl}/#website`;
   const logoUrl = `${baseUrl}${input.logoPath ?? "/icon.png"}`;
   const imageUrl = `${baseUrl}${input.imagePath ?? "/images/og-banner.jpg"}`;
+  const memberOfName =
+    input.memberOf ?? "League of Muslim School Proprietors (LEAMSP)";
 
   const schoolNode: Record<string, unknown> = {
     "@type": ["School", "EducationalOrganization"],
@@ -80,6 +83,14 @@ export function buildSchoolGraph(input: SchoolGraphInput): Record<string, unknow
       "Junior Secondary School (JSS)",
       "Senior Secondary School (SSS)",
     ],
+    ...(memberOfName
+      ? {
+          memberOf: {
+            "@type": "Organization",
+            name: memberOfName,
+          },
+        }
+      : {}),
     ...(input.latitude !== undefined && input.longitude !== undefined
       ? {
           geo: {

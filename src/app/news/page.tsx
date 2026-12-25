@@ -12,14 +12,14 @@ import { SITE_CONFIG, SITE_URL } from "@/data/site";
 export const metadata: Metadata = {
   title: "News, Stories & School Notices",
   description:
-    "Stay connected with Precious Sprouts Schools in Ikotun, Lagos — read about our 96% WAEC/NECO distinctions, Recognize, Encourage, Reward (RER) celebration, Ramadan Tarbiyah, excursions, Sports Fest, and 2026/2027 notices.",
+    "Stay connected with Precious Sprouts Schools in Ikotun, Lagos — read about our inclusive academic excellence, Annual Recognize, Encourage, Reward (RER) celebration, Ramadan Tarbiyah, Lagos Rail / Blue Line & Olumo Rock excursions, 4-House Sports Fest, and 2026/2027 notices.",
   alternates: {
     canonical: `${SITE_URL}/news`,
   },
   openGraph: {
     title: "News, Stories & School Notices | Precious Sprouts Schools",
     description:
-      "Campus achievements, Recognize, Encourage, Reward (RER) highlights, educational excursions, Islamic reflections, and official 2026/2027 parent notices.",
+      "Campus achievements, Annual Recognize, Encourage, Reward (RER) highlights, Lagos Rail / Blue Line & Olumo Rock excursions, Islamic reflections, and official 2026/2027 parent notices.",
     url: `${SITE_URL}/news`,
     siteName: SITE_CONFIG.name,
     locale: SITE_CONFIG.locale,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/images/campus/rer-performance.webp`,
         width: 1200,
         height: 900,
-        alt: "Precious Sprouts Schools students performing on stage during Recognize, Encourage, Reward (RER)",
+        alt: "Precious Sprouts Schools students performing on stage during the Annual Recognize, Encourage, Reward (RER) celebration",
       },
     ],
   },
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "News, Stories & School Notices | Precious Sprouts Schools",
     description:
-      "Latest stories, Recognize, Encourage, Reward (RER) moments, excursions, and 2026/2027 notices from Precious Sprouts Schools, Ikotun, Lagos.",
+      "Latest stories, Annual Recognize, Encourage, Reward (RER) moments, Lagos Rail / Blue Line excursions, and 2026/2027 notices from Precious Sprouts Schools, Ikotun, Lagos.",
     images: [`${SITE_URL}/images/campus/rer-performance.webp`],
   },
 };
@@ -58,7 +58,7 @@ export default function NewsPage() {
         eyebrow={`Campus Chronicle · ${ACADEMIC_SESSION.label}`}
         title="News, Stories &"
         titleAccent="School Notices"
-        subtitle="Celebrate our students' academic milestones, Recognize, Encourage, Reward (RER) showcases, Quranic programmes, Nigerian heritage excursions, Sports Fest highlights, and essential announcements for parents."
+        subtitle="Celebrate our students' inclusive learning milestones, Annual Recognize, Encourage, Reward (RER) showcases, Quranic programmes, Olumo Rock & Lagos Rail / Blue Line excursions, 4-House Sports Fest highlights, and essential announcements for parents."
         arabicWatermark="أخبار المدرسة"
         breadcrumbs={[
           { label: "Home", href: "/" },
@@ -66,8 +66,8 @@ export default function NewsPage() {
         ]}
         image={{
           src: "/images/campus/rer-performance.webp",
-          alt: "Precious Sprouts Schools students showcasing confidence and values on stage during Recognize, Encourage, Reward (RER)",
-          badge: "Recognize, Encourage, Reward",
+          alt: "Precious Sprouts Schools students showcasing confidence and values on stage during Annual Recognize, Encourage, Reward (RER)",
+          badge: "Annual RER · Recognize, Encourage, Reward",
           badgeSubtext: "Celebrating excellence, faith & community",
           curve: 2,
           priority: true,

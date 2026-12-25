@@ -5,7 +5,47 @@ import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import SchoolCrest from "@/components/brand/SchoolCrest";
 import NewsletterForm from "@/components/layout/NewsletterForm";
 import { FOOTER_COLUMNS, LEGAL_FOOTER_LINKS } from "@/data/navigation";
-import { SITE_CONFIG, SOCIAL_LINKS, buildWhatsAppUrl } from "@/data/site";
+import {
+  SITE_CONFIG,
+  SOCIAL_LINKS,
+  buildWhatsAppUrl,
+  type SocialLink,
+} from "@/data/site";
+
+function renderSocialIcon(id: SocialLink["id"]) {
+  switch (id) {
+    case "instagram":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="h-3.5 w-3.5 shrink-0"
+          aria-hidden="true"
+        >
+          <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+          <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+        </svg>
+      );
+    case "facebook":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          className="h-3.5 w-3.5 shrink-0"
+          aria-hidden="true"
+        >
+          <path d="M13.5 22v-8.2h2.8l.42-3.2h-3.22V8.55c0-.93.26-1.56 1.59-1.56h1.7V4.12c-.3-.04-1.3-.12-2.48-.12-2.45 0-4.13 1.5-4.13 4.24v2.36H7.4v3.2h2.78V22h3.32z" />
+        </svg>
+      );
+    default:
+      return <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />;
+  }
+}
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -132,20 +172,28 @@ export default function Footer() {
               </li>
             </ul>
 
-            {/* Verified Direct Channels (Strict 2-Blue + Gold, Zero # Placeholders) */}
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
-              {SOCIAL_LINKS.map((social) => (
-                <a
-                  key={social.id}
-                  href={social.id === "whatsapp" ? waEnquiryUrl : social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-primary/70 px-4 py-2 text-xs font-bold text-gold-light transition-colors hover:bg-gold hover:text-primary-deep"
-                >
-                  <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Enquire on {social.label}</span>
-                </a>
-              ))}
+            {/* Live Social Channels (WhatsApp, Instagram, Facebook — Strict 2-Blue + Gold) */}
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              {SOCIAL_LINKS.map((social) => {
+                const isWhatsApp = social.id === "whatsapp";
+                return (
+                  <a
+                    key={social.id}
+                    href={isWhatsApp ? waEnquiryUrl : social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${social.label} — ${SITE_CONFIG.name}`}
+                    className={
+                      isWhatsApp
+                        ? "inline-flex items-center gap-1.5 rounded-full border border-gold/45 bg-primary/75 px-3.5 py-2 text-xs font-bold text-gold-light transition-colors hover:bg-gold hover:text-primary-deep"
+                        : "inline-flex items-center gap-1.5 rounded-full border border-sky/30 bg-white/8 px-3.5 py-2 text-xs font-semibold text-sky transition-colors hover:border-gold/50 hover:bg-primary hover:text-white"
+                    }
+                  >
+                    {renderSocialIcon(social.id)}
+                    <span>{social.label}</span>
+                  </a>
+                );
+              })}
             </div>
           </div>
 
@@ -180,11 +228,20 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Legal & Identity Bar */}
+        {/* Bottom Legal, Identity & Quiet-Luxury NIT7ER Credit Bar */}
         <div className="flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-center text-xs text-slate-300/80 sm:flex-row sm:pt-8 sm:text-left">
-          <p>
-            © {year} {SITE_CONFIG.name}. All rights reserved.
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 sm:justify-start">
+            <p>
+              © {year} {SITE_CONFIG.name}. All rights reserved.
+            </p>
+            <span aria-hidden="true" className="text-white/30">
+              ·
+            </span>
+            <span className="text-white/55">
+              Crafted by{" "}
+              <strong className="font-semibold text-white/75">NIT7ER</strong>
+            </span>
+          </div>
 
           <nav
             aria-label="Legal and sitemap"

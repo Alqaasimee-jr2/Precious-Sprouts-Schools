@@ -8,12 +8,14 @@ import {
   Clock,
   ExternalLink,
   FileText,
+  Globe,
   Mail,
   MapPin,
   Megaphone,
   MessageCircle,
   Phone,
   Shirt,
+  Sparkles,
   Wallet,
 } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
@@ -22,21 +24,21 @@ import FaqAccordion from "@/components/ui/FaqAccordion";
 import CtaBand from "@/components/ui/CtaBand";
 import JsonLd, { buildBreadcrumbSchema } from "@/components/seo/JsonLd";
 import ContactForm from "@/components/contact/ContactForm";
-import { SITE_CONFIG, SITE_URL, buildWhatsAppUrl } from "@/data/site";
+import { SITE_CONFIG, SITE_URL, SOCIAL_LINKS, buildWhatsAppUrl } from "@/data/site";
 import { PARENT_QUICK_LINKS, type ParentQuickLink } from "@/data/navigation";
 import { FAQ_ITEMS } from "@/data/faq";
 
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact Precious Sprouts Schools in Ikotun, Lagos for admissions enquiries, campus tours, boarding questions, or fee schedules. Call 0809 939 7370 or visit 53, Oduduwa Street, Governor Road.",
+    "Contact Precious Sprouts Schools in Ikotun, Lagos for admissions enquiries, morning campus visits, boarding questions, or fee schedules. Call or WhatsApp 0806 008 9905 or visit 53, Oduduwa Street, Governor Road.",
   alternates: {
     canonical: `${SITE_URL}/contact`,
   },
   openGraph: {
     title: "Contact Precious Sprouts Schools | Ikotun, Lagos",
     description:
-      "Reach our Ikotun campus team by phone, WhatsApp, email, or visit us at 53, Oduduwa Street, Governor Road, Ikotun, Lagos.",
+      "Reach our Ikotun campus team by phone (0806 008 9905), WhatsApp, Instagram, Facebook, email, or visit us at 53, Oduduwa Street, Governor Road, Ikotun, Lagos.",
     url: `${SITE_URL}/contact`,
     images: [{ url: `${SITE_URL}${SITE_CONFIG.art.ogBanner}`, width: 1200, height: 630 }],
   },
@@ -80,16 +82,18 @@ export default function ContactPage() {
   ]);
 
   const mapEmbedUrl = `https://maps.google.com/maps?q=${SITE_CONFIG.address.mapsEmbedQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+  const instagramLink = SOCIAL_LINKS.find((s) => s.id === "instagram");
+  const facebookLink = SOCIAL_LINKS.find((s) => s.id === "facebook");
 
   return (
     <>
       <JsonLd data={breadcrumbSchema} />
 
       <PageHero
-        eyebrow="We'd Love to Hear From You"
+        eyebrow="Come See a Precious Sprouts Morning"
         title="Connect With Our"
         titleAccent="Ikotun Campus."
-        subtitle="Have questions about admissions, boarding life, tuition schedules, or booking a school tour? Our warm administrative team is ready to welcome your family."
+        subtitle="Meet Madam Gbadamosi-Falade, step into a live classroom, explore our strong foundations at accessible fees, or ask us anything about boarding and inclusive learning support."
         arabicWatermark="السلام عليكم"
         breadcrumbs={[
           { label: "Home", href: "/" },
@@ -114,7 +118,7 @@ export default function ContactPage() {
             </a>
             <a
               href={buildWhatsAppUrl(
-                "Assalamu Alaikum! I would like to make an enquiry about Precious Sprouts Schools."
+                "Assalamu Alaikum! I would like to book a morning campus visit or make an enquiry at Precious Sprouts Schools."
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -182,7 +186,7 @@ export default function ContactPage() {
                         Instant WhatsApp Desk
                       </span>
                       <span className="block break-words text-sm font-bold text-primary">
-                        Fastest reply for parents
+                        {SITE_CONFIG.contact.phoneDisplay} · Fast parent replies
                       </span>
                     </div>
                   </div>
@@ -214,6 +218,64 @@ export default function ContactPage() {
                   </span>
                 </a>
               </div>
+
+              {/* Official Social Channels (Instagram & Facebook) */}
+              {instagramLink || facebookLink ? (
+                <div className="mt-5 border-t border-outline-variant/70 pt-4">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-text">
+                    Follow Daily Campus Moments
+                  </p>
+                  <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    {instagramLink ? (
+                      <a
+                        href={instagramLink.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex min-w-0 items-center justify-between gap-2 rounded-2xl border border-outline-variant bg-surface p-3 transition-colors hover:border-primary/40 hover:bg-primary-fixed/40"
+                      >
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-gold-light">
+                            <Sparkles className="h-4 w-4" aria-hidden="true" />
+                          </span>
+                          <div className="min-w-0">
+                            <span className="block text-[11px] font-bold uppercase tracking-wide text-on-surface-variant">
+                              Instagram
+                            </span>
+                            <span className="block truncate text-xs font-bold text-primary">
+                              {instagramLink.handle}
+                            </span>
+                          </div>
+                        </div>
+                        <ExternalLink className="h-3.5 w-3.5 shrink-0 text-primary/60" aria-hidden="true" />
+                      </a>
+                    ) : null}
+
+                    {facebookLink ? (
+                      <a
+                        href={facebookLink.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex min-w-0 items-center justify-between gap-2 rounded-2xl border border-outline-variant bg-surface p-3 transition-colors hover:border-primary/40 hover:bg-primary-fixed/40"
+                      >
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-deep text-white">
+                            <Globe className="h-4 w-4" aria-hidden="true" />
+                          </span>
+                          <div className="min-w-0">
+                            <span className="block text-[11px] font-bold uppercase tracking-wide text-on-surface-variant">
+                              Facebook
+                            </span>
+                            <span className="block truncate text-xs font-bold text-primary">
+                              {facebookLink.handle}
+                            </span>
+                          </div>
+                        </div>
+                        <ExternalLink className="h-3.5 w-3.5 shrink-0 text-primary/60" aria-hidden="true" />
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+              ) : null}
             </AnimatedSection>
 
             {/* Campus Location & Hours */}
@@ -397,7 +459,7 @@ export default function ContactPage() {
               href="/admissions#faq"
               className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:text-sky-deep"
             >
-              <span>See all 10 FAQs</span>
+              <span>See all {FAQ_ITEMS.length} FAQs</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </AnimatedSection>
@@ -409,10 +471,10 @@ export default function ContactPage() {
       </section>
 
       <CtaBand
-        eyebrow="Ready to Enrol?"
+        eyebrow="Strong Foundations at Accessible Fees"
         title="Give Your Child a Faith-Rooted"
         titleAccent="Future."
-        description="Submit your child's admission enquiry online in under two minutes or download our printable 2026/2027 prospectus."
+        description="Submit your child's admission enquiry online in under two minutes or download our printable 2026/2027 family prospectus."
         primaryAction={{ label: "Apply for Admission", href: "/admissions" }}
         secondaryAction={{ label: "Read School Prospectus", href: "/resources/prospectus" }}
       />

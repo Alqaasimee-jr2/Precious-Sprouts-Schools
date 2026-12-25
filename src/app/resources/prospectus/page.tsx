@@ -3,16 +3,21 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
+  Award,
   BookOpen,
   CheckCircle2,
   ClipboardList,
+  ExternalLink,
+  Globe,
   GraduationCap,
   Home,
   Mail,
   MapPin,
   Phone,
+  ShieldCheck,
   Shirt,
   Sparkles,
+  Trophy,
 } from "lucide-react";
 import SchoolCrest from "@/components/brand/SchoolCrest";
 import PrintButton from "@/components/resources/PrintButton";
@@ -27,24 +32,28 @@ import {
 import { ACADEMIC_SESSION } from "@/data/session";
 import {
   CORE_VALUES,
+  HONOURS_AND_CREDENTIALS,
   KEY_STATS,
+  SAFEGUARDING_PILLARS,
   SITE_CONFIG,
   SITE_URL,
+  SOCIAL_LINKS,
   STORY_PARAGRAPHS,
   VISION_MISSION,
 } from "@/data/site";
+import { SCHOOL_HOUSES } from "@/data/student-life";
 
 export const metadata: Metadata = {
   title: "School Prospectus (2026/2027)",
   description:
-    "Read or print the official Precious Sprouts Schools 2026/2027 Family Prospectus — vision, Crèche to Senior Secondary curriculum, safe boarding life, achievements, and admissions steps in Ikotun, Lagos.",
+    "Read or print the official Precious Sprouts Schools 2026/2027 Family Prospectus — LEAMSP membership, inclusive dyslexia-aware learning, 5-pillar safeguarding, Crèche to Senior Secondary wings, 4 School Houses, safe boarding, and admissions steps in Ikotun, Lagos.",
   alternates: {
     canonical: `${SITE_URL}/resources/prospectus`,
   },
   openGraph: {
     title: "2026/2027 School Prospectus | Precious Sprouts Schools",
     description:
-      "Complete printable family prospectus for Precious Sprouts Schools, Ikotun, Lagos — Crèche, Nursery, Primary, JSS & SSS (Day & Boarding).",
+      "Complete printable family prospectus for Precious Sprouts Schools, Ikotun, Lagos — LEAMSP accredited, inclusive support, Crèche to SSS (Day & Boarding), and 5-pillar safeguarding.",
     url: `${SITE_URL}/resources/prospectus`,
     siteName: SITE_CONFIG.name,
     locale: SITE_CONFIG.locale,
@@ -62,7 +71,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "2026/2027 School Prospectus | Precious Sprouts Schools",
     description:
-      "Official printable school prospectus covering Crèche–SSS academics, Islamic values, boarding, and admissions.",
+      "Official printable school prospectus covering LEAMSP accreditation, inclusive teaching, Crèche–SSS academics, safeguarding, boarding, and admissions.",
     images: [`${SITE_URL}${SITE_CONFIG.art.ogBanner}`],
   },
 };
@@ -73,6 +82,10 @@ export default function ProspectusPage() {
     { name: "Admissions", path: "/admissions" },
     { name: "School Prospectus", path: "/resources/prospectus" },
   ]);
+
+  const publicSocials = SOCIAL_LINKS.filter(
+    (link) => link.id === "instagram" || link.id === "facebook"
+  );
 
   return (
     <>
@@ -118,7 +131,7 @@ export default function ProspectusPage() {
                   <SchoolCrest className="h-14 w-14 shrink-0 sm:h-20 sm:w-20 print:h-14 print:w-14" />
                   <div className="min-w-0">
                     <p className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-gold-light sm:text-[11px] print:text-gold-text">
-                      {PROSPECTUS_SECTIONS.tagline}
+                      {PROSPECTUS_SECTIONS.tagline} · LEAMSP Accredited Member
                     </p>
                     <h1 className="mt-1 font-headline text-2xl font-bold leading-tight text-white sm:text-4xl print:text-2xl print:text-primary">
                       {SITE_CONFIG.name}
@@ -141,7 +154,7 @@ export default function ProspectusPage() {
                     Session: {ACADEMIC_SESSION.label}
                   </p>
                   <p className="mt-0.5">Theme: {ACADEMIC_SESSION.theme}</p>
-                  <p className="mt-0.5">{SITE_CONFIG.contact.phoneDisplay}</p>
+                  <p className="mt-0.5">Tel: {SITE_CONFIG.contact.phoneDisplay}</p>
                 </div>
               </div>
             </header>
@@ -182,7 +195,7 @@ export default function ProspectusPage() {
 
               {/* Key Statistics Strip */}
               <section
-                aria-label="School achievements at a glance"
+                aria-label="School highlights at a glance"
                 className="grid grid-cols-2 gap-4 rounded-3xl border border-primary/15 bg-primary-fixed/45 p-4 sm:grid-cols-4 sm:p-5 print:bg-white"
               >
                 {KEY_STATS.map((stat) => (
@@ -195,6 +208,35 @@ export default function ProspectusPage() {
                     <p className="mt-0.5 text-[11px] text-on-surface-variant">{stat.sublabel}</p>
                   </div>
                 ))}
+              </section>
+
+              {/* Verified Credentials, LEAMSP & Inclusive Support */}
+              <section>
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-gold-text">
+                  <Award className="h-4 w-4" aria-hidden="true" />
+                  <span>Accreditation, Care &amp; Distinctions</span>
+                </div>
+                <h2 className="mt-1 font-headline text-2xl font-bold text-primary">
+                  LEAMSP Standards &amp; Inclusive Learning Support
+                </h2>
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  {HONOURS_AND_CREDENTIALS.map((item) => (
+                    <div
+                      key={item.id}
+                      className="rounded-2xl border border-outline-variant bg-surface p-4 print:break-inside-avoid print:bg-white"
+                    >
+                      <span className="inline-block rounded-full bg-primary-fixed px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sky-deep">
+                        {item.badge}
+                      </span>
+                      <h3 className="mt-2 font-headline text-base font-bold text-primary">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-on-surface-variant">
+                        {item.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </section>
 
               {/* Vision, Mission & Prospectus Highlights */}
@@ -231,6 +273,40 @@ export default function ProspectusPage() {
                       </li>
                     ))}
                   </ul>
+                </div>
+              </section>
+
+              {/* 5-Pillar Safeguarding & Child Protection Promise */}
+              <section className="rounded-3xl border-2 border-primary/20 bg-primary-fixed/35 p-5 sm:p-7 print:break-inside-avoid print:bg-white">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-primary">
+                  <ShieldCheck className="h-4 w-4 text-sky-deep" aria-hidden="true" />
+                  <span>Child Protection &amp; Campus Safety</span>
+                </div>
+                <h2 className="mt-1 font-headline text-2xl font-bold text-primary">
+                  Our 5-Pillar Safeguarding Commitment
+                </h2>
+                <p className="mt-1.5 text-xs leading-relaxed text-on-surface-variant">
+                  Every child&apos;s physical, emotional, and spiritual safety is a sacred trust
+                  (Amanah) upheld daily by our leadership, educators, and residential care team.
+                </p>
+
+                <div className="mt-4 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+                  {SAFEGUARDING_PILLARS.map((pillar, idx) => (
+                    <div
+                      key={pillar.id}
+                      className="rounded-2xl border border-outline-variant bg-surface-lowest p-4"
+                    >
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-gold-text">
+                        Commitment 0{idx + 1}
+                      </p>
+                      <h3 className="mt-1 font-headline text-sm font-bold text-primary">
+                        {pillar.title}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-on-surface-variant">
+                        {pillar.description}
+                      </p>
+                    </div>
+                  ))}
                 </div>
               </section>
 
@@ -310,6 +386,42 @@ export default function ProspectusPage() {
                         {wing.boardingAvailable
                           ? "Day & Safe 24/7 Supervised Boarding Available"
                           : "Full Day Programme (Mon–Fri, 7:30 AM – 3:30 PM)"}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              {/* 4 School Houses & Co-Curricular Spirit */}
+              <section className="print:break-inside-avoid">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-gold-text">
+                  <Trophy className="h-4 w-4" aria-hidden="true" />
+                  <span>Sportsmanship, Leadership &amp; Annual RER</span>
+                </div>
+                <h2 className="mt-1 font-headline text-2xl font-bold text-primary">
+                  Our 4 School Houses
+                </h2>
+                <p className="mt-1 text-xs text-on-surface-variant">
+                  Every student joins one of four historic houses fostering teamwork, inter-house
+                  sportsmanship, and character mentorship across the session.
+                </p>
+
+                <div className="mt-4 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+                  {SCHOOL_HOUSES.map((house) => (
+                    <div
+                      key={house.id}
+                      className="rounded-2xl border border-outline-variant bg-surface p-4 print:bg-white"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="font-headline text-base font-bold text-primary">
+                          {house.name}
+                        </h3>
+                        <span className="rounded-full border border-primary/20 bg-surface-lowest px-2.5 py-0.5 text-[10px] font-bold text-sky-deep">
+                          {house.colorName}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 text-[11px] font-semibold text-gold-text">
+                        {house.motto}
                       </p>
                     </div>
                   ))}
@@ -407,7 +519,7 @@ export default function ProspectusPage() {
 
                   <div className="rounded-3xl border border-gold/45 bg-[#FDF6E3]/55 p-5 print:bg-white">
                     <h3 className="font-headline text-lg font-bold text-primary">
-                      Tuition &amp; Sibling Discounts
+                      Accessible Tuition &amp; Sibling Discounts
                     </h3>
                     <ul className="mt-3 space-y-2 text-xs leading-relaxed text-on-surface-variant">
                       {TUITION_HIGHLIGHTS.map((note) => (
@@ -424,14 +536,14 @@ export default function ProspectusPage() {
                 </div>
               </section>
 
-              {/* Official Contact Footer */}
+              {/* Official Contact & Social Channels Footer */}
               <footer className="rounded-3xl border-2 border-primary/20 bg-primary-fixed/35 p-5 sm:p-6 print:bg-white">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0">
                     <h2 className="font-headline text-xl font-bold text-primary">
-                      Admissions &amp; Campus Contact
+                      Admissions, Campus Contact &amp; Official Socials
                     </h2>
-                    <div className="mt-2 space-y-1.5 text-xs text-on-surface">
+                    <div className="mt-2.5 space-y-1.5 text-xs text-on-surface">
                       <p className="flex items-start gap-2">
                         <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
                         <span>{SITE_CONFIG.address.full}</span>
@@ -447,6 +559,25 @@ export default function ProspectusPage() {
                         <Mail className="h-3.5 w-3.5 shrink-0 text-gold-text" aria-hidden="true" />
                         <span className="break-all">{SITE_CONFIG.contact.email}</span>
                       </p>
+                      {publicSocials.length > 0 ? (
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs font-semibold text-primary">
+                          {publicSocials.map((social) => (
+                            <a
+                              key={social.id}
+                              href={social.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 transition-colors hover:text-sky-deep"
+                            >
+                              <Globe className="h-3.5 w-3.5 shrink-0 text-sky-deep" aria-hidden="true" />
+                              <span>
+                                {social.label}: {social.handle}
+                              </span>
+                              <ExternalLink className="no-print h-3 w-3 opacity-70" aria-hidden="true" />
+                            </a>
+                          ))}
+                        </div>
+                      ) : null}
                     </div>
                   </div>
 

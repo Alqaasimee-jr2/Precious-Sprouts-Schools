@@ -132,7 +132,7 @@ export const PARENT_QUICK_LINKS: ParentQuickLink[] = [
     id: "whatsapp",
     title: "WhatsApp Support",
     subtitle: "Chat with admissions desk",
-    href: "https://wa.me/2348099397370",
+    href: "https://wa.me/2348060089905",
     external: true,
     icon: "message-circle",
   },
@@ -147,10 +147,10 @@ export const SITEMAP_GROUPS: SitemapGroup[] = [
   {
     category: "Core Pages",
     links: [
-      { label: "Home", href: "/", description: "Overview, heritage, academic journey, and parent voices" },
-      { label: "About Us", href: "/about", description: "School story, vision, mission, core values, and leadership" },
-      { label: "Academics", href: "/academics", description: "Crèche to SSS wings, subjects, pathway finder, and boarding" },
-      { label: "Student Life", href: "/student-life", description: "11 clubs, school houses, boarding schedule, and traditions" },
+      { label: "Home", href: "/", description: "Overview, heritage, academic journey, safeguarding, and parent voices" },
+      { label: "About Us", href: "/about", description: "School story, LEAMSP accreditation, vision, mission, core values, and safeguarding" },
+      { label: "Academics", href: "/academics", description: "Crèche to SSS wings, inclusive support, pathway finder, and boarding" },
+      { label: "Student Life", href: "/student-life", description: "11 clubs, 4 school houses (Abu Bakr, Umar, Uthman & Ali), boarding schedule, and traditions" },
       { label: "Faculty & Staff", href: "/faculty", description: "Leadership team and teaching staff directory" },
       { label: "Photo Gallery", href: "/gallery", description: "Filterable visual tour of campus life, trips, and sports" },
     ],

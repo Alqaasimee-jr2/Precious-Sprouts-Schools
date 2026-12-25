@@ -193,9 +193,9 @@ export const ACADEMIC_WINGS: AcademicWing[] = [
     minAge: 14,
     maxAge: 16,
     boardingAvailable: true,
-    tagline: "WAEC/NECO excellence, career streaming & global readiness",
+    tagline: "NECO & university readiness, career streaming & global competence",
     summary:
-      "Our Senior Secondary wing equips young men and women not only to achieve distinction in WAEC, NECO, and JAMB, but to step confidently into leading Nigerian and international universities with unshakeable Islamic values and 21st-century digital fluency.",
+      "Our Senior Secondary wing equips young men and women to excel in national secondary examinations, JAMB, and university admission — stepping confidently into leading Nigerian and international institutions with unshakeable Islamic values and 21st-century digital fluency.",
     chibiImage: "/images/art/chibi-sss-robotics.webp",
     chibiAlt: "Precious Sprouts Senior Secondary student building a robotics project in the ICT lab",
     campusPhoto: "/images/campus/olumo-rock-trip-4294.webp",
@@ -218,8 +218,8 @@ export const ACADEMIC_WINGS: AcademicWing[] = [
     ],
     highlights: [
       {
-        title: "WAEC & NECO Excellence",
-        detail: "96% distinction track record powered by intensive coaching, mock exams, and progress tracking.",
+        title: "Exam & Academic Distinction",
+        detail: "Focused preparation for national secondary examinations powered by intensive coaching, mock tests, and continuous progress tracking.",
       },
       {
         title: "Focused Subject Streaming",
@@ -231,7 +231,7 @@ export const ACADEMIC_WINGS: AcademicWing[] = [
       },
       {
         title: "Structured Boarding Life",
-        detail: "Distraction-free evening prep halls, pastoral mentoring, and daily Quran circles.",
+        detail: "Distraction-free evening prep halls, 24/7 pastoral mentoring, weekly parent reports, and daily Quran circles.",
       },
     ],
   },
@@ -243,7 +243,7 @@ export const BOARDING_FEATURES: string[] = [
   "Supervised daily evening prep (quiet study halls) for exam excellence",
   "Five daily congregational prayers (Fajr through Isha) plus Quran & Tahajjud circles",
   "Weekend sports, inter-house recreation, and structured rest",
-  "Regular health checks, school counselling, and pastoral mentoring",
+  "On-site first aid, health monitoring, school counselling, and pastoral mentoring",
   "Weekly parent communication reports for complete peace of mind",
 ];
 
@@ -263,31 +263,31 @@ export const SPECIAL_FOCUS_AREAS: SpecialFocusArea[] = [
     icon: "mosque",
   },
   {
-    id: "multilingual",
-    title: "Multilingual Programme",
+    id: "inclusive-support",
+    title: "Inclusive & Dyslexia-Aware Support",
     description:
-      "English, Yoruba, Hausa, and Arabic — cultivating grounded Nigerian citizens ready for a globalised world.",
+      "Individualised, patient guidance led by PGDE-trained educators who recognise diverse learning styles and help every child thrive.",
     icon: "globe",
   },
   {
     id: "pbl",
-    title: "Project-Based Learning",
+    title: "Project-Based & Multilingual Learning",
     description:
-      "Real-world STEAM challenges, recycling innovation showcases, science fairs, and entrepreneurship weeks.",
+      "English, Yoruba, Hausa, and Arabic alongside real-world STEAM challenges, recycling showcases, and entrepreneurship weeks.",
     icon: "flask",
   },
   {
     id: "competitions",
-    title: "Competitions & RER Honours",
+    title: "Annual RER & Academic Honours",
     description:
-      "Flagship Recognize, Encourage, Reward (RER) celebrations, inter-school Olympiads, spelling bees, and debate contests.",
+      "Annual Recognize, Encourage, Reward (RER) celebrations, inter-school Olympiads, spelling bees, and debate contests.",
     icon: "trophy",
   },
   {
     id: "green-earth",
-    title: "Environmental & Eco Club",
+    title: "LEAMSP Standards & Eco Stewardship",
     description:
-      "Environmental stewardship, sanitation days, school gardening, and recycling drives built into school culture.",
+      "Verified Islamic and academic standards as a LEAMSP member, paired with campus sanitation days and eco-club leadership.",
     icon: "leaf",
   },
 ];

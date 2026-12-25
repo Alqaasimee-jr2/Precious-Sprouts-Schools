@@ -63,7 +63,7 @@ const POLICY_SECTIONS = [
       "We only collect personal information that you voluntarily provide to us when communicating with the school, plus minimal technical information required to keep our website secure and fast:",
     ],
     bullets: [
-      "Admissions & Parent Enquiries: parent/guardian name, phone/WhatsApp number, email address, prospective student's age, desired wing (Crèche, Nursery, Primary, JSS, or SSS), Day/Boarding preference, and any optional notes you submit.",
+      "Admissions & Parent Enquiries: parent/guardian name, phone/WhatsApp number, email address, prospective student's age, desired wing (Crèche, Nursery, Primary, JSS, or SSS), Day/Boarding preference, optional referral source (how you heard about us), and optional learning-support, dyslexia-aware, or medical notes.",
       "General Contact & Campus Tour Requests: your name, contact details, subject of enquiry, and message content.",
       "Careers & Educator Applications: applicant name, contact information, teaching qualifications, experience summary, and subject speciality.",
       "Technical & Security Metadata: standard server request logs (such as anonymised IP routing and browser headers) processed automatically by our hosting infrastructure to prevent abuse and ensure reliable page delivery.",
@@ -78,9 +78,10 @@ const POLICY_SECTIONS = [
     ],
     bullets: [
       "Responding to admissions enquiries, scheduling campus tours, and coordinating friendly placement assessments.",
+      "Handling any optional learning-support, dyslexia-aware, or medical notes strictly confidentially to guide sensitive student placement, educator preparation, and pastoral care.",
+      "Understanding marketing referral sources (such as parent recommendations, Instagram, Facebook, or Google Maps) solely to improve how we reach and serve Ikotun and Lagos families.",
       "Answering parent, bursary, uniform, calendar, and general school enquiries within our 24-hour school-day response window.",
-      "Evaluating teaching and support-staff career applications.",
-      "Improving the clarity, accessibility, and reliability of our school website for Ikotun and Lagos families.",
+      "Evaluating teaching and support-staff career applications and maintaining the accessibility and reliability of our school website.",
     ],
   },
   {

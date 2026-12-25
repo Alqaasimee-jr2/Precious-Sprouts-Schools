@@ -36,14 +36,14 @@ import PageHero from "@/components/ui/PageHero";
 export const metadata: Metadata = {
   title: "Student Life & Boarding",
   description:
-    "Discover clubs, Sports Houses (Blue, Red, Yellow), Taekwondo, Catering, Tailoring, daily boarding routine from Fajr to Isha, and campus traditions at Precious Sprouts Schools.",
+    "Discover 20+ clubs, our 4 School Houses (Abu Bakr, Umar, Uthman & Ali), Taekwondo, Catering, Tailoring, Annual RER, and 24/7 supervised boarding life at Precious Sprouts Schools.",
   alternates: {
     canonical: "/student-life",
   },
   openGraph: {
     title: "Student Life & Boarding | Precious Sprouts Schools",
     description:
-      "20+ clubs and co-curriculars, Blue/Red/Yellow Sports Houses, vocational life skills, and structured Islamic boarding life in Ikotun, Lagos.",
+      "20+ clubs and co-curriculars, 4 School Houses (Abu Bakr, Umar, Uthman & Ali), vocational life skills, Annual RER, and structured Islamic boarding life in Ikotun, Lagos.",
     url: `${SITE_URL}/student-life`,
     images: [{ url: SITE_CONFIG.art.ogBanner, width: 1200, height: 630 }],
   },
@@ -105,13 +105,13 @@ export default function StudentLifePage() {
         eyebrow="Campus Spirit & Boarding"
         title="Where Joy, Discipline &"
         titleAccent="Talent Flourish"
-        subtitle="Life at Precious Sprouts extends far beyond the classroom — uniting sports, Taekwondo, coding, vocational mastery, Quran circles, and unforgettable Nigerian heritage excursions."
+        subtitle="Life at Precious Sprouts extends far beyond the classroom — uniting sports, Taekwondo, coding, vocational mastery, Quran circles, Annual RER, and unforgettable Nigerian heritage excursions."
         arabicWatermark="الأخلاق والهمة"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Student Life" }]}
         image={{
           src: SITE_CONFIG.art.chibiSports,
           alt: "Precious Sprouts student in modest sky-blue and gold sports kit on the campus pitch",
-          badge: "20+ Clubs & Activities",
+          badge: "4 Houses · 20+ Clubs",
           badgeSubtext: "Sports · STEM · Quran · Vocational Skills",
           curve: 3,
           priority: true,
@@ -198,50 +198,47 @@ export default function StudentLifePage() {
         </div>
       </section>
 
-      {/* 3 Inter-House Sports Houses */}
+      {/* 4 Inter-House Sports Houses (Abu Bakr, Umar, Uthman & Ali) */}
       <section id="houses" className="section-pad scroll-mt-24 bg-surface-low">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
-              Brotherhood &amp; Sportsmanship
+              Brotherhood &amp; Noble Leadership
             </p>
             <h2 className="mt-2.5 font-headline text-2xl font-bold text-primary sm:mt-3 sm:text-4xl">
-              Our Three Proud{" "}
-              <span className="italic text-sky-deep">Sports Houses</span>
+              Our Four Proud{" "}
+              <span className="italic text-sky-deep">School Houses</span>
             </h2>
             <p className="mt-2.5 text-sm text-on-surface-variant sm:mt-3 sm:text-base">
-              Every Precious Sprouts student belongs to a house that builds teamwork,
-              house pride, leadership, and healthy athletic rivalry at Sports Fest.
+              Named after the four Rightly Guided Caliphs — Abu Bakr (Red), Umar (Blue),
+              Uthman (Yellow), and Ali (Green) — our house system builds teamwork,
+              leadership, and healthy sportsmanship across every term.
             </p>
           </div>
 
-          <div className="mt-9 grid gap-5 sm:mt-12 md:grid-cols-3 md:gap-7">
+          <div className="mt-9 grid grid-cols-1 gap-5 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {SCHOOL_HOUSES.map((house, idx) => (
-              <AnimatedSection key={house.id} delay={idx * 0.08}>
+              <AnimatedSection key={house.id} delay={idx * 0.07}>
                 <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-outline-variant bg-surface-lowest shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:rounded-[2rem]">
                   <div className="relative aspect-[16/10] w-full overflow-hidden">
                     <Image
                       src={house.image}
                       alt={house.alt}
                       fill
-                      sizes="(max-width: 768px) 92vw, 31vw"
+                      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 24vw"
                       className="object-cover object-top"
                     />
+                    <span className="absolute right-3 top-3 rounded-full bg-surface-lowest/95 px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-wider text-primary shadow-xs">
+                      {house.colorName} House
+                    </span>
                   </div>
-                  <div className="flex items-center justify-between gap-3 bg-primary-deep px-5 py-3.5 text-white sm:px-6">
-                    <div>
-                      <h3 className="font-headline text-lg font-bold sm:text-xl">
-                        {house.name}
-                      </h3>
-                      <p className="text-xs font-medium text-sky-100/85">{house.motto}</p>
-                    </div>
-                    <span
-                      aria-hidden="true"
-                      className="h-4 w-4 shrink-0 rounded-full border-2 border-white/80 shadow-xs"
-                      style={{ backgroundColor: house.colorHex }}
-                    />
+                  <div className="bg-primary-deep px-5 py-3.5 text-white">
+                    <h3 className="font-headline text-lg font-bold">{house.name}</h3>
+                    <p className="mt-0.5 text-xs font-medium text-gold-light">
+                      {house.motto}
+                    </p>
                   </div>
-                  <p className="p-5 text-sm leading-relaxed text-on-surface-variant sm:p-6">
+                  <p className="p-5 text-sm leading-relaxed text-on-surface-variant">
                     {house.description}
                   </p>
                 </article>
@@ -318,9 +315,9 @@ export default function StudentLifePage() {
                   <span className="italic text-gold-light">Balanced Rhythm</span>
                 </h2>
                 <p className="mt-3.5 text-sm leading-relaxed text-sky-100/85 sm:mt-4 sm:text-base">
-                  Every hour of our JSS &amp; SSS boarding routine balances all five daily
-                  prayers, wholesome halal meals, focused academics, co-curricular play, and
-                  peaceful supervised rest.
+                  Every hour of our 24/7 supervised JSS &amp; SSS boarding routine balances
+                  all five daily prayers, wholesome halal meals, focused academics,
+                  co-curricular play, and peaceful rest.
                 </p>
 
                 <div className="mt-6 grid grid-cols-2 gap-3.5 sm:mt-8 sm:gap-4">
@@ -401,7 +398,7 @@ export default function StudentLifePage() {
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
-              Cherished Milestones
+              Cherished Annual Milestones
             </p>
             <h2 className="mt-2.5 font-headline text-2xl font-bold text-primary sm:mt-3 sm:text-4xl">
               Signature Precious Sprouts{" "}

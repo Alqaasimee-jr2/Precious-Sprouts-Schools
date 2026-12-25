@@ -6,6 +6,7 @@ import {
   AlertCircle,
   ArrowRight,
   CheckCircle2,
+  HeartHandshake,
   Loader2,
   MessageCircle,
   RotateCcw,
@@ -24,6 +25,17 @@ const LEVEL_OPTIONS = [
   { value: "sss-boarding", label: "Senior Secondary — SSS Boarding (Ages 14–16)", boardingEligible: true },
 ] as const;
 
+const REFERRAL_SOURCES = [
+  "Instagram (@precious_sprouts_school)",
+  "Facebook",
+  "WhatsApp",
+  "Google Search / Maps",
+  "Friend or Current Parent",
+  "LEAMSP / SchoolsCompass",
+  "Passing by Ikotun Campus",
+  "Other",
+] as const;
+
 type LevelValue = (typeof LEVEL_OPTIONS)[number]["value"];
 
 function normalizeLevelParam(raw: string | null): LevelValue | "" {
@@ -32,6 +44,12 @@ function normalizeLevelParam(raw: string | null): LevelValue | "" {
   if (lower === "creche-nursery") return "nursery";
   const match = LEVEL_OPTIONS.find((opt) => opt.value === lower);
   return match ? match.value : "";
+}
+
+interface UtmAttribution {
+  utm_source: string;
+  utm_medium: string;
+  utm_campaign: string;
 }
 
 interface FormState {
@@ -43,6 +61,8 @@ interface FormState {
   level: string;
   enrollmentMode: "Day" | "Boarding";
   session: string;
+  referralSource: string;
+  learningSupportNotes: string;
   message: string;
   gotcha: string;
 }
@@ -56,6 +76,8 @@ const INITIAL_STATE: FormState = {
   level: "",
   enrollmentMode: "Day",
   session: ADMISSION_SESSION_OPTIONS[0] ?? "2026/2027 — Second Term (Jan 2027)",
+  referralSource: "",
+  learningSupportNotes: "",
   message: "",
   gotcha: "",
 };
@@ -71,6 +93,11 @@ export default function AdmissionsPortal() {
   const initialLevel = normalizeLevelParam(searchParams.get("level"));
   const rawAge = searchParams.get("age")?.trim() ?? "";
   const initialAge = /^\d{1,2}$/.test(rawAge) ? rawAge : "";
+  const utm: UtmAttribution = {
+    utm_source: searchParams.get("utm_source")?.trim() ?? "",
+    utm_medium: searchParams.get("utm_medium")?.trim() ?? "",
+    utm_campaign: searchParams.get("utm_campaign")?.trim() ?? "",
+  };
   const paramKey = `${initialLevel}|${initialAge}`;
 
   return (
@@ -78,6 +105,7 @@ export default function AdmissionsPortal() {
       key={paramKey}
       initialLevel={initialLevel}
       initialAge={initialAge}
+      utm={utm}
     />
   );
 }
@@ -85,9 +113,11 @@ export default function AdmissionsPortal() {
 function AdmissionsPortalInner({
   initialLevel,
   initialAge,
+  utm,
 }: {
   initialLevel: LevelValue | "";
   initialAge: string;
+  utm: UtmAttribution;
 }) {
   const [form, setForm] = useState<FormState>(() => ({
     ...INITIAL_STATE,
@@ -132,6 +162,7 @@ function AdmissionsPortalInner({
       `Applying For: ${levelLabel}`,
       `Programme Preference: ${form.enrollmentMode}`,
       `Preferred Session: ${form.session}`,
+      form.referralSource ? `Heard About Us Via: ${form.referralSource}` : "",
       form.message.trim() ? `Notes: ${form.message.trim()}` : "",
     ].filter(Boolean);
     return lines.join("\n");
@@ -178,7 +209,12 @@ function AdmissionsPortalInner({
           level: selectedLevelOption?.label ?? form.level,
           enrolmentMode: form.enrollmentMode,
           session: form.session,
+          referralSource: form.referralSource || "Not specified",
+          learningSupportNotes: form.learningSupportNotes.trim() || "None provided",
           message: form.message.trim() || "No additional notes",
+          ...(utm.utm_source ? { utm_source: utm.utm_source } : {}),
+          ...(utm.utm_medium ? { utm_medium: utm.utm_medium } : {}),
+          ...(utm.utm_campaign ? { utm_campaign: utm.utm_campaign } : {}),
         }),
       });
 
@@ -481,7 +517,7 @@ function AdmissionsPortalInner({
                 type="tel"
                 required
                 autoComplete="tel"
-                placeholder="e.g. 0809 939 7370"
+                placeholder="e.g. 0806 008 9905"
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
                 className="form-input-base"
@@ -508,32 +544,78 @@ function AdmissionsPortalInner({
               />
             </div>
           </div>
+
+          <div className="min-w-0">
+            <label
+              htmlFor="adm-referral"
+              className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-primary"
+            >
+              How did you hear about Precious Sprouts?
+            </label>
+            <select
+              id="adm-referral"
+              name="referralSource"
+              value={form.referralSource}
+              onChange={(e) => setForm({ ...form, referralSource: e.target.value })}
+              className="form-input-base"
+            >
+              <option value="">— Select an option (Optional) —</option>
+              {REFERRAL_SOURCES.map((source) => (
+                <option key={source} value={source}>
+                  {source}
+                </option>
+              ))}
+            </select>
+          </div>
         </fieldset>
 
-        {/* Section 3: Notes */}
+        {/* Section 3: Inclusive Support & Tour Notes */}
         <fieldset className="space-y-4 border-t border-outline-variant/70 pt-6">
           <legend className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-wider text-primary sm:text-sm">
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-sky-deep text-xs font-bold text-white">
               3
             </span>
-            Questions &amp; Campus Tour Preference
+            Learning Support &amp; Morning Visit Notes
           </legend>
+
+          <div className="min-w-0 rounded-2xl border border-primary-fixed-dim bg-primary-fixed/35 p-4">
+            <label
+              htmlFor="adm-learningSupport"
+              className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-primary"
+            >
+              <HeartHandshake className="h-3.5 w-3.5 shrink-0 text-sky-deep" aria-hidden="true" />
+              <span>Learning Support, Dyslexia, or Medical Notes (Optional)</span>
+            </label>
+            <p className="mb-2.5 text-xs leading-relaxed text-on-surface-variant">
+              We welcome diverse learners and offer inclusive, dyslexia-aware support led by
+              PGDE-trained educators. Any note shared here is kept strictly confidential.
+            </p>
+            <textarea
+              id="adm-learningSupport"
+              name="learningSupportNotes"
+              rows={3}
+              placeholder="Share any reading/learning preferences, allergies, or medical care we should know about..."
+              value={form.learningSupportNotes}
+              onChange={(e) => setForm({ ...form, learningSupportNotes: e.target.value })}
+              className="form-input-base min-h-[84px] resize-y"
+            />
+          </div>
 
           <div className="min-w-0">
             <label
               htmlFor="adm-message"
               className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-primary"
             >
-              Questions or Notes (Optional)
+              Questions or Morning Visit Preference (Optional)
             </label>
             <textarea
               id="adm-message"
               name="message"
-              rows={4}
-              placeholder="Ask about placement assessment dates, fee schedule, sibling discounts, boarding, or preferred campus tour day..."
+              rows={3}
+              placeholder="Ask about placement assessment dates, fee schedule, sibling discounts, boarding, or your preferred morning visit day..."
               value={form.message}
               onChange={(e) => setForm({ ...form, message: e.target.value })}
-              className="form-input-base min-h-[110px] resize-y"
+              className="form-input-base min-h-[96px] resize-y"
             />
           </div>
         </fieldset>

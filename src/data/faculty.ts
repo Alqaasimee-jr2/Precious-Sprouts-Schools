@@ -226,7 +226,7 @@ export const STAFF_GROUP_BANNER = {
   alt: "The dedicated teaching and leadership team of Precious Sprouts Schools at Recognize, Encourage, Reward (RER) and Graduation",
   title: "Our Dedicated Educators",
   subtitle:
-    "A united team of qualified, values-driven mentors committed to academic excellence and moral uprightness in every sprout.",
+    "A united team of vetted, PGDE-trained, values-driven mentors committed to inclusive academic excellence and moral uprightness in every sprout.",
 } as const;
 
 export const CAREER_PERKS: CareerPerk[] = [
@@ -241,7 +241,7 @@ export const CAREER_PERKS: CareerPerk[] = [
     id: "professional-growth",
     title: "Continuous Development",
     description:
-      "Regular pedagogical workshops, phonics and STEM training, and leadership pathways across wings.",
+      "Regular pedagogical workshops, inclusive & dyslexia-aware teaching training, phonics, and STEM leadership pathways.",
     icon: "book-open",
   },
   {
@@ -268,11 +268,11 @@ export const CAREER_OPENINGS: CareerOpening[] = [
     employmentType: "Full-Time",
     location: "Ikotun, Lagos (On-site)",
     summary:
-      "Prepare JSS and SSS students for BECE, WAEC, NECO, and JAMB with clear conceptual instruction and practical STEM labs.",
+      "Prepare JSS and SSS students for BECE, NECO, and JAMB with clear conceptual instruction and practical STEM labs.",
     requirements: [
-      "B.Sc. / B.Ed. in Mathematics, Physics, or related discipline (TRCN is an advantage)",
-      "Minimum 2 years teaching experience with strong WAEC/NECO track record",
-      "Alignment with Islamic values and positive classroom mentorship",
+      "B.Sc. / B.Ed. / PGDE in Mathematics, Physics, or related discipline (TRCN is an advantage)",
+      "Minimum 2 years teaching experience with strong secondary examination track record",
+      "Alignment with Islamic values, child safeguarding, and positive classroom mentorship",
     ],
   },
   {

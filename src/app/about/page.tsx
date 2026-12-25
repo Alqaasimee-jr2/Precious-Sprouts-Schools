@@ -8,11 +8,18 @@ import {
   BookOpen,
   Compass,
   Eye,
+  HeartHandshake,
+  HeartPulse,
+  Home,
+  Lock,
+  PhoneCall,
   Quote,
   Scale,
   ShieldCheck,
   Sprout,
   Target,
+  Trophy,
+  UserCheck,
   Users,
 } from "lucide-react";
 
@@ -24,6 +31,8 @@ import {
 import {
   CORE_VALUES,
   HERITAGE_PILLARS,
+  HONOURS_AND_CREDENTIALS,
+  SAFEGUARDING_PILLARS,
   SITE_CONFIG,
   SITE_URL,
   STORY_PARAGRAPHS,
@@ -37,14 +46,14 @@ import PageHero from "@/components/ui/PageHero";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Discover the 15+ year heritage, Vision, Mission, Islamic Core Values (Inzibat, Itqan, Akhlaq, Aman), and visionary leadership of Precious Sprouts Schools in Ikotun, Lagos.",
+    "Discover the 15+ year heritage, LEAMSP membership, Vision, Mission, inclusive dyslexia-aware care, Safeguarding promise, and leadership of Precious Sprouts Schools in Ikotun, Lagos.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
     title: "About Precious Sprouts Schools | Ikotun, Lagos",
     description:
-      "Over 15 years of nurturing confident, God-fearing young leaders from Crèche to Senior Secondary in Ikotun, Lagos.",
+      "LEAMSP-accredited Islamic & modern school with 15+ years of trusted service, inclusive learning support, and strong safeguarding standards in Ikotun, Lagos.",
     url: `${SITE_URL}/about`,
     images: [{ url: SITE_CONFIG.art.ogBanner, width: 1200, height: 630 }],
   },
@@ -63,6 +72,34 @@ function renderValueIcon(icon: (typeof CORE_VALUES)[number]["icon"]) {
   }
 }
 
+function renderCredentialIcon(icon: (typeof HONOURS_AND_CREDENTIALS)[number]["icon"]) {
+  switch (icon) {
+    case "award":
+      return <Award className="h-5 w-5 text-gold-text" aria-hidden="true" />;
+    case "heart-handshake":
+      return <HeartHandshake className="h-5 w-5 text-sky-deep" aria-hidden="true" />;
+    case "shield-check":
+      return <ShieldCheck className="h-5 w-5 text-primary" aria-hidden="true" />;
+    case "trophy":
+      return <Trophy className="h-5 w-5 text-gold-text" aria-hidden="true" />;
+  }
+}
+
+function renderSafeguardingIcon(icon: (typeof SAFEGUARDING_PILLARS)[number]["icon"]) {
+  switch (icon) {
+    case "lock":
+      return <Lock className="h-5 w-5 text-primary" aria-hidden="true" />;
+    case "home":
+      return <Home className="h-5 w-5 text-sky-deep" aria-hidden="true" />;
+    case "user-check":
+      return <UserCheck className="h-5 w-5 text-primary" aria-hidden="true" />;
+    case "heart-pulse":
+      return <HeartPulse className="h-5 w-5 text-sky-deep" aria-hidden="true" />;
+    case "phone-call":
+      return <PhoneCall className="h-5 w-5 text-gold-text" aria-hidden="true" />;
+  }
+}
+
 export default function AboutPage() {
   const breadcrumbLd = buildBreadcrumbSchema(SITE_URL, [
     { name: "Home", path: "/" },
@@ -74,16 +111,16 @@ export default function AboutPage() {
       <JsonLd data={breadcrumbLd} />
 
       <PageHero
-        eyebrow="Our Story & Heritage"
+        eyebrow="Our Story & Heritage · LEAMSP Member"
         title="Rooted in Faith,"
         titleAccent="Built for Leadership"
-        subtitle="For over 15 years in Ikotun, Lagos, Precious Sprouts Schools has nurtured whole children — combining academic mastery, Islamic Tarbiyah, and proud Nigerian heritage."
+        subtitle="For over 15 years in Ikotun, Lagos, Precious Sprouts Schools has nurtured whole children — combining academic mastery, Islamic Tarbiyah, inclusive learning care, and genuine home–school partnership."
         arabicWatermark={SITE_CONFIG.arabicMotto}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
         image={{
           src: "/images/campus/upper-primary.webp",
           alt: "Precious Sprouts Schools students smiling in their classroom at Governor Road, Ikotun, Lagos",
-          badge: "15+ Years in Ikotun",
+          badge: "15+ Years · LEAMSP Member",
           badgeSubtext: SITE_CONFIG.address.short,
           curve: 1,
           priority: true,
@@ -98,10 +135,10 @@ export default function AboutPage() {
               <ArrowRight className="h-4 w-4 text-gold-light" aria-hidden="true" />
             </Link>
             <Link
-              href="/faculty"
+              href="/contact?topic=tour"
               className="btn-press inline-flex items-center gap-2 rounded-full border border-primary/25 bg-surface-lowest px-6 py-3.5 text-sm font-bold text-primary hover:border-primary"
             >
-              <span>Meet All Educators</span>
+              <span>Book a Morning Visit</span>
             </Link>
           </>
         }
@@ -163,8 +200,8 @@ export default function AboutPage() {
                       {SITE_CONFIG.establishedNote}
                     </p>
                     <p className="mt-1.5 text-xs leading-relaxed text-sky-100/85">
-                      Serving Crèche, Nursery, Primary, Junior Secondary &amp; Senior
-                      Secondary families across Ikotun, Alimosho, and Greater Lagos.
+                      Proud LEAMSP member serving Crèche, Nursery, Primary, Junior
+                      Secondary &amp; Senior Secondary families across Ikotun and Lagos.
                     </p>
                   </div>
                 </div>
@@ -174,8 +211,77 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* LEAMSP Membership, Inclusive Care & Home–School Partnership */}
+      <section className="section-pad bg-surface-low">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
+              Accreditation, Inclusion &amp; Partnership
+            </p>
+            <h2 className="mt-2.5 font-headline text-2xl font-bold text-primary sm:mt-3 sm:text-4xl">
+              Every Child Known,{" "}
+              <span className="italic text-sky-deep">Every Family Partnered With</span>
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-on-surface-variant sm:text-base">
+              We uphold verified LEAMSP standards, nurture diverse learners through
+              inclusive dyslexia-aware support, and maintain close, transparent home–school
+              communication with parents every term.
+            </p>
+          </div>
+
+          <div className="mt-9 grid gap-4 sm:mt-11 sm:grid-cols-2 lg:grid-cols-4">
+            {HONOURS_AND_CREDENTIALS.map((cred, idx) => (
+              <AnimatedSection key={cred.id} delay={idx * 0.06}>
+                <div className="flex h-full flex-col rounded-2xl border border-outline-variant bg-surface-lowest p-5 shadow-xs sm:rounded-3xl sm:p-6">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-fixed">
+                      {renderCredentialIcon(cred.icon)}
+                    </div>
+                    <span className="rounded-full bg-gold-soft px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold-text">
+                      {cred.badge}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 font-headline text-lg font-bold text-primary">
+                    {cred.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">
+                    {cred.description}
+                  </p>
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
+
+          {/* Home–School Partnership Highlight Banner */}
+          <AnimatedSection delay={0.12} className="mt-7">
+            <div className="flex flex-col items-start justify-between gap-5 rounded-3xl border border-gold/40 bg-surface-lowest p-6 shadow-xs sm:p-8 lg:flex-row lg:items-center">
+              <div className="max-w-3xl">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-text">
+                  Home–School Partnership
+                </p>
+                <h3 className="mt-1.5 font-headline text-xl font-bold text-primary sm:text-2xl">
+                  Transparent Weekly Boarding Updates, Open Doors &amp; Accessible Fees
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">
+                  Parents are never kept at arm&apos;s length at Precious Sprouts. From
+                  continuous assessment feedback and PTA fellowship to direct access to our
+                  Head of School, we walk hand-in-hand with every family.
+                </p>
+              </div>
+              <Link
+                href="/contact?topic=tour"
+                className="btn-asymmetric btn-press inline-flex shrink-0 items-center gap-2 bg-primary px-6 py-3.5 text-sm font-bold text-white hover:bg-primary-deep"
+              >
+                <span>Experience a Morning Visit</span>
+                <ArrowRight className="h-4 w-4 text-gold-light" aria-hidden="true" />
+              </Link>
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
       {/* Mission & Vision Organic Sculptural Cards */}
-      <section className="section-pad overflow-x-clip bg-surface-low">
+      <section className="section-pad overflow-x-clip bg-surface-lowest">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
@@ -188,7 +294,7 @@ export default function AboutPage() {
 
           <div className="mt-9 grid gap-6 sm:mt-12 lg:grid-cols-2 lg:gap-8">
             <AnimatedSection direction="left">
-              <div className="curve-organic-2 h-full border border-primary-fixed-dim bg-surface-lowest p-6 shadow-sm sm:p-10">
+              <div className="curve-organic-2 h-full border border-primary-fixed-dim bg-surface p-6 shadow-sm sm:p-10">
                 <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-fixed text-primary sm:h-12 sm:w-12">
                   <Eye className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
                 </div>
@@ -223,6 +329,47 @@ export default function AboutPage() {
                 </div>
               </div>
             </AnimatedSection>
+          </div>
+        </div>
+      </section>
+
+      {/* Dedicated Safeguarding & Child Protection Section */}
+      <section
+        id="safeguarding"
+        className="section-pad scroll-mt-24 bg-surface-low"
+      >
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
+              Aman · Safety &amp; Child Welfare
+            </p>
+            <h2 className="mt-2.5 font-headline text-2xl font-bold text-primary sm:mt-3 sm:text-4xl">
+              Safeguarding &amp;{" "}
+              <span className="italic text-sky-deep">Child Protection Standards</span>
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-on-surface-variant sm:text-base">
+              Safety (Aman) is a core Islamic amanah (sacred trust). Every family who
+              entrusts their child to Precious Sprouts Schools can count on these five
+              active campus commitments:
+            </p>
+          </div>
+
+          <div className="mt-9 grid gap-4 sm:mt-11 sm:grid-cols-2 lg:grid-cols-5">
+            {SAFEGUARDING_PILLARS.map((pillar, idx) => (
+              <AnimatedSection key={pillar.id} delay={idx * 0.05}>
+                <div className="flex h-full flex-col rounded-2xl border border-outline-variant bg-surface-lowest p-5 shadow-xs">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-fixed">
+                    {renderSafeguardingIcon(pillar.icon)}
+                  </div>
+                  <h3 className="mt-3.5 font-headline text-base font-bold leading-snug text-primary">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-on-surface-variant">
+                    {pillar.description}
+                  </p>
+                </div>
+              </AnimatedSection>
+            ))}
           </div>
         </div>
       </section>
@@ -418,11 +565,11 @@ export default function AboutPage() {
 
       <CtaBand
         eyebrow="Experience Precious Sprouts"
-        title="Come See Our Ikotun Campus"
-        titleAccent="In Person"
-        description="Meet our educators, tour our classrooms, ICT lab, and campus mosque, and explore the right wing for your child."
+        title="Come See a Precious Sprouts"
+        titleAccent="Morning in Ikotun"
+        description="Meet Madam Gbadamosi-Falade, tour our classrooms, ICT lab, and campus mosque, and explore the right wing for your child."
         primaryAction={{ label: "Apply for Admission", href: "/admissions" }}
-        secondaryAction={{ label: "Schedule a Campus Tour", href: "/contact" }}
+        secondaryAction={{ label: "Book a Morning Visit", href: "/contact?topic=tour" }}
       />
     </>
   );

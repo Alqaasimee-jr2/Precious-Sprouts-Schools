@@ -169,7 +169,8 @@ export const CALENDAR_TERMS: TermCalendarGroup[] = [
         endDate: "2027-01-30",
         title: "Annual Inter-House SPORTS FEST",
         category: "Sports & Events",
-        description: "Blue, Red, and Yellow Houses compete in march-past, relays, long jump, and Taekwondo.",
+        description:
+          "Abu Bakr, Umar, Uthman, and Ali Houses compete in march-past, relays, athletics, and Taekwondo.",
       },
       {
         id: "t2-welcome-ramadan",

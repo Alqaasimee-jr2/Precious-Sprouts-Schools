@@ -12,14 +12,14 @@ const PHOTO_COUNT = GALLERY_PHOTOS.length;
 
 export const metadata: Metadata = {
   title: "Campus Photo Gallery",
-  description: `Explore ${PHOTO_COUNT} authentic photographs of life at Precious Sprouts Schools in Ikotun, Lagos — classrooms, campus mosque prayers, Sports Fest, Taekwondo, Olumo Rock & rail excursions, and Recognize, Encourage, Reward (RER) & Graduation.`,
+  description: `Explore ${PHOTO_COUNT} authentic photographs of life at Precious Sprouts Schools in Ikotun, Lagos — classrooms, campus mosque prayers, 4-House Inter-House Sports Fest (Abu Bakr, Umar, Uthman & Ali), Taekwondo, Olumo Rock & Lagos Rail / Blue Line excursions, and Annual Recognize, Encourage, Reward (RER) & Graduation.`,
   alternates: {
     canonical: `${SITE_URL}/gallery`,
   },
   openGraph: {
     title: "Campus Photo Gallery | Precious Sprouts Schools",
     description:
-      "A visual tour of Precious Sprouts Schools: classrooms, Islamic spiritual life, Inter-House Sports Fest, vocational clubs, and Nigerian heritage excursions.",
+      "A visual tour of Precious Sprouts Schools: classrooms, Islamic spiritual life, 4-House Sports Fest, vocational clubs, Annual RER, and Lagos Rail / Blue Line & Olumo Rock excursions.",
     url: `${SITE_URL}/gallery`,
     siteName: SITE_CONFIG.name,
     locale: SITE_CONFIG.locale,
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Campus Photo Gallery | Precious Sprouts Schools",
-    description: `${PHOTO_COUNT} authentic snapshots of campus learning, mosque prayers, sports, vocational craft, and excursions.`,
+    description: `${PHOTO_COUNT} authentic snapshots of campus learning, mosque prayers, 4-House sports, Annual RER, vocational craft, and Lagos Rail / Blue Line excursions.`,
     images: [`${SITE_URL}/images/campus/olumo-rock-trip-4285.webp`],
   },
 };
@@ -55,7 +55,7 @@ export default function GalleryPage() {
         eyebrow={`Campus Life · ${PHOTO_COUNT} Real Photographs`}
         title="Moments That Shape"
         titleAccent="Future Leaders"
-        subtitle="Step inside Precious Sprouts Schools through real moments from our Ikotun classrooms, campus mosque, vocational workshops, Inter-House Sports arena, and heritage excursions."
+        subtitle="Step inside Precious Sprouts Schools through real moments from our Ikotun classrooms, campus mosque, vocational workshops, 4-House Inter-House Sports arena, Annual RER, and Olumo Rock & Lagos Rail / Blue Line excursions."
         arabicWatermark="حياة المدرسة"
         breadcrumbs={[
           { label: "Home", href: "/" },

@@ -7,9 +7,11 @@ import {
   CheckCircle2,
   FlaskConical,
   Globe,
+  HeartHandshake,
   Home,
   Laptop,
   Leaf,
+  ShieldCheck,
   Sparkles,
   Trophy,
 } from "lucide-react";
@@ -30,14 +32,14 @@ import PageHero from "@/components/ui/PageHero";
 export const metadata: Metadata = {
   title: "Academics & Curriculum",
   description:
-    "Explore Crèche, Nursery, Primary, Junior Secondary (JSS), and Senior Secondary (SSS) programmes at Precious Sprouts Schools in Ikotun, Lagos — blending WAEC/NECO mastery, STEM, and Islamic Studies.",
+    "Explore LEAMSP-accredited Crèche, Nursery, Primary, Junior Secondary (JSS), and Senior Secondary (SSS) programmes at Precious Sprouts Schools in Ikotun, Lagos — featuring STEM, Islamic Studies, and inclusive dyslexia-aware support.",
   alternates: {
     canonical: "/academics",
   },
   openGraph: {
     title: "Academics & Curriculum | Precious Sprouts Schools",
     description:
-      "Crèche to SSS 3 integrated modern & Islamic curriculum with STEM labs, multilingual education, and structured JSS/SSS boarding.",
+      "Crèche to SSS 3 integrated modern & Islamic curriculum with STEM labs, inclusive dyslexia-aware learning support, multilingual education, and 24/7 supervised JSS/SSS boarding.",
     url: `${SITE_URL}/academics`,
     images: [{ url: SITE_CONFIG.art.ogBanner, width: 1200, height: 630 }],
   },
@@ -88,14 +90,14 @@ export default function AcademicsPage() {
         eyebrow="Curriculum & Academic Wings"
         title="Integrated Excellence from"
         titleAccent="Crèche to SSS 3"
-        subtitle="We unite the rigorous Nigerian national curriculum, hands-on STEM and ICT literacy, multilingual fluency, and deep Quranic & Islamic education across four tailored developmental wings."
+        subtitle="We unite the rigorous Nigerian national curriculum, hands-on STEM and ICT literacy, inclusive dyslexia-aware support, multilingual fluency, and deep Quranic & Islamic education across four tailored wings."
         arabicWatermark={SITE_CONFIG.arabicTagline}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Academics" }]}
         image={{
           src: "/images/art/chibi-sss-robotics.webp",
           alt: "Precious Sprouts Senior Secondary student building a robotics prototype in the ICT lab",
-          badge: "96% Exam Distinction",
-          badgeSubtext: "WAEC · NECO · BECE · Quran Mastery",
+          badge: "LEAMSP Accredited Member",
+          badgeSubtext: "Crèche to SSS · Inclusive Support",
           curve: 2,
           priority: true,
         }}
@@ -123,6 +125,44 @@ export default function AcademicsPage() {
         <div className="mx-auto max-w-7xl">
           <AnimatedSection>
             <PathwayFinder />
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* Inclusive & Dyslexia-Aware Learning Support Spotlight */}
+      <section className="bg-surface-lowest px-4 pt-12 sm:px-8 sm:pt-16 lg:px-16">
+        <div className="mx-auto max-w-7xl">
+          <AnimatedSection>
+            <div className="grid items-center gap-6 rounded-3xl border border-gold/40 bg-gradient-to-r from-primary-fixed/60 via-surface-lowest to-gold-soft/60 p-6 shadow-xs sm:p-8 lg:grid-cols-12">
+              <div className="lg:col-span-8">
+                <div className="inline-flex items-center gap-2 rounded-full bg-surface-lowest px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-gold-text shadow-xs">
+                  <HeartHandshake className="h-3.5 w-3.5 text-sky-deep" aria-hidden="true" />
+                  <span>Inclusive &amp; Dyslexia-Aware Learning Support</span>
+                </div>
+                <h2 className="mt-3 font-headline text-2xl font-bold text-primary sm:text-3xl">
+                  Every Learner Seen, Supported &amp; Guided to Thrive
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-on-surface-variant sm:text-base">
+                  No two children learn at the exact same pace. Led by PGDE-trained
+                  educators and our school counsellor, we recognise diverse learning styles
+                  early — offering structured phonics scaffolding, dyslexia-aware classroom
+                  accommodations, and compassionate individual mentoring so every child builds
+                  genuine confidence.
+                </p>
+              </div>
+              <div className="flex flex-col gap-2.5 lg:col-span-4 lg:items-end">
+                <Link
+                  href="/admissions#inquiry-form"
+                  className="btn-asymmetric btn-press inline-flex w-full items-center justify-center gap-2 bg-primary px-6 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-primary-deep lg:w-auto"
+                >
+                  <span>Share Learning Needs Confidentially</span>
+                  <ArrowRight className="h-4 w-4 text-gold-light" aria-hidden="true" />
+                </Link>
+                <p className="text-xs text-on-surface-variant lg:text-right">
+                  Optional learning-support field included on our admissions form.
+                </p>
+              </div>
+            </div>
           </AnimatedSection>
         </div>
       </section>
@@ -310,16 +350,18 @@ export default function AcademicsPage() {
             </AnimatedSection>
 
             <AnimatedSection direction="right" className="lg:col-span-7">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-light">
-                Residential Excellence (JSS 1 – SSS 3)
-              </p>
-              <h2 className="mt-2.5 font-headline text-2xl font-bold text-white sm:mt-3 sm:text-4xl">
+              <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/15 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-gold-light">
+                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>24/7 Supervised Hostels &amp; Weekly Parent Updates</span>
+              </div>
+              <h2 className="mt-3 font-headline text-2xl font-bold text-white sm:text-4xl">
                 Boarding Built for{" "}
                 <span className="italic text-gold-light">Focus, Safety &amp; Imaan</span>
               </h2>
               <p className="mt-3.5 text-sm leading-relaxed text-sky-100/85 sm:mt-4 sm:text-base">
-                Our secondary boarding community pairs caring pastoral mentorship with
-                structured academic discipline so parents enjoy complete peace of mind.
+                Our secondary boarding community (JSS 1 – SSS 3) pairs 24/7 house-parent
+                supervision, structured academic prep, and weekly parent communication
+                updates so families enjoy complete peace of mind.
               </p>
 
               <ul className="mt-6 space-y-2.5 sm:mt-7 sm:space-y-3">
@@ -394,9 +436,9 @@ export default function AcademicsPage() {
         eyebrow="Admissions Open"
         title="Ready to Enrol Your Child at"
         titleAccent="Precious Sprouts?"
-        description="Start your online enquiry or explore our printable Prospectus and Uniform Policy to prepare for the new term."
+        description="Start your online enquiry or book a morning visit to experience our inclusive classrooms, ICT lab, and warm educators firsthand."
         primaryAction={{ label: "Apply Online Now", href: "/admissions" }}
-        secondaryAction={{ label: "View School Calendar", href: "/calendar" }}
+        secondaryAction={{ label: "Book a Morning Visit", href: "/contact?topic=tour" }}
       />
     </>
   );

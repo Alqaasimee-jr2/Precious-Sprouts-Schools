@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Amiri, Manrope, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import AnalyticsScripts from "@/components/analytics/AnalyticsScripts";
 import AnnouncementBar from "@/components/layout/AnnouncementBar";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
@@ -8,7 +9,7 @@ import WhatsAppFab from "@/components/layout/WhatsAppFab";
 import JsonLd, { buildSchoolGraph } from "@/components/seo/JsonLd";
 import MotionProvider from "@/components/ui/MotionProvider";
 import ScrollToTop from "@/components/ui/ScrollToTop";
-import { SITE_CONFIG, SITE_URL } from "@/data/site";
+import { SITE_CONFIG, SITE_URL, SOCIAL_LINKS } from "@/data/site";
 
 const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
@@ -35,7 +36,7 @@ const amiri = Amiri({
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 
 export const viewport: Viewport = {
-  themeColor: "#003366",
+  themeColor: "#0B4EA2",
   width: "device-width",
   initialScale: 1,
 };
@@ -47,16 +48,17 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description:
-    "Precious Sprouts Schools in Ikotun, Lagos — a premier Islamic and modern Nigerian school offering Crèche, Nursery, Primary, Junior & Senior Secondary education (Day & Boarding). 15+ years of excellence and 96% WAEC/NECO distinction.",
+    "Precious Sprouts Schools in Ikotun, Lagos — a premier LEAMSP-member Islamic and modern Nigerian school offering Crèche, Nursery, Primary, Junior & Senior Secondary education (Day & Boarding), inclusive learning support, and 15+ years of trusted excellence.",
   keywords: [
     "Precious Sprouts Schools",
     "Islamic school in Ikotun Lagos",
     "Islamic boarding school Lagos",
-    "best Islamic school Alimosho Lagos",
+    "LEAMSP Islamic school Lagos",
+    "inclusive learning school Ikotun",
+    "dyslexia-aware school Lagos",
     "Crèche Nursery Primary Secondary Ikotun",
-    "Nigerian Islamic school",
+    "day and boarding school Ikotun Lagos",
     "Quran and STEM school Lagos",
-    "WAEC NECO BECE school Ikotun",
   ],
   authors: [{ name: SITE_CONFIG.name, url: SITE_URL }],
   creator: SITE_CONFIG.name,
@@ -71,7 +73,7 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     title: `${SITE_CONFIG.name} | ${SITE_CONFIG.motto}`,
     description:
-      "Islamic · Nigerian · 21st Century — Nurturing Sprouts into Global Leaders from Crèche to SSS (Day & Boarding) in Ikotun, Lagos.",
+      "Islamic · Nigerian · 21st Century — Nurturing Sprouts into Global Leaders from Crèche to SSS (Day & Boarding) with inclusive learning support in Ikotun, Lagos.",
     images: [
       {
         url: "/images/og-banner.jpg",
@@ -85,7 +87,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${SITE_CONFIG.name} | ${SITE_CONFIG.motto}`,
     description:
-      "Premier Islamic and modern school in Ikotun, Lagos — Crèche to Senior Secondary, Day & Boarding.",
+      "LEAMSP-member Islamic and modern school in Ikotun, Lagos — Crèche to Senior Secondary, Day & Boarding, with inclusive learning support.",
     images: ["/images/og-banner.jpg"],
   },
   robots: {
@@ -113,12 +115,18 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const sameAs = SOCIAL_LINKS.filter(
+    (s) =>
+      s.href.startsWith("https://www.instagram.com") ||
+      s.href.startsWith("https://www.facebook.com")
+  ).map((s) => s.href);
+
   const schoolGraph = buildSchoolGraph({
     siteUrl: SITE_URL,
     name: SITE_CONFIG.name,
     alternateName: SITE_CONFIG.arabicMotto,
     description:
-      "Premier Islamic and modern educational institution in Ikotun, Lagos State, Nigeria offering Crèche, Nursery, Primary, Junior Secondary, and Senior Secondary (Day & Boarding).",
+      "LEAMSP-member Islamic and modern educational institution in Ikotun, Lagos State, Nigeria offering Crèche, Nursery, Primary, Junior Secondary, and Senior Secondary (Day & Boarding) with inclusive learning support.",
     slogan: SITE_CONFIG.motto,
     streetAddress: SITE_CONFIG.address.street,
     addressLocality: SITE_CONFIG.address.locality,
@@ -130,6 +138,8 @@ export default function RootLayout({
     email: SITE_CONFIG.contact.email,
     logoPath: "/icons/icon-512.png",
     imagePath: "/images/og-banner.jpg",
+    memberOf: "League of Muslim School Proprietors (LEAMSP)",
+    sameAs,
   });
 
   return (
@@ -146,6 +156,7 @@ export default function RootLayout({
         </a>
 
         <JsonLd data={schoolGraph} />
+        <AnalyticsScripts />
 
         <MotionProvider>
           <div className="no-print fixed inset-x-0 top-0 z-50">

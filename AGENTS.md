@@ -12,8 +12,9 @@ description: Core engineering, content, media, and deployment guardrails for the
 
 ## Living-Site Content Discipline
 - **Single Source of Truth:** Edit school contacts, academic years, term calendars, announcements, staff, news, and navigation exclusively inside `src/data/*.ts`. Never hardcode academic years, phone numbers, or email addresses inside JSX.
-- **No Brand or Theme Leaks:** Never ship internal theme names (`Sprout Oasis Legacy`), sister-school names (`Pure Essence`), or retired dev contacts (`temi2teach@gmail.com`, `2348060089905`) in user-facing copy.
-- **Zero Dead Links:** Never commit `href="#"` placeholders. Omit unverified social profiles until real URLs are confirmed, and ensure every CTA, news card, and download button resolves to a real route or file.
+- **Official Live Contacts & Socials:** Official phone/WhatsApp is `0806 008 9905` (`+2348060089905` / `https://wa.me/2348060089905`), email `preciousproutedu@gmail.com`, Instagram `@precious_sprouts_school`, and Facebook `Precious Sprouts Schools`.
+- **No Brand, Retired Contact, or Unapproved Claim Leaks:** Never ship internal theme names (`Sprout Oasis Legacy`), sister-school names (`Pure Essence`), retired contacts (`temi2teach@gmail.com`, `2348099397370`, `08099397370`), or `WAEC` / `WASSCE` claims in user-facing copy.
+- **Zero Dead Links:** Never commit `href="#"` placeholders. Only render confirmed social URLs, and ensure every CTA, news card, and download button resolves to a real route or file.
 
 ## Media & Bespoke Art Standards
 - **Never commit raw camera JPEGs/MPOs** into `public/`. Optimize all photography to WebP (`< 300 KB` per image, EXIF orientation fixed & stripped) via `scripts/optimize-media.py` before committing.

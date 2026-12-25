@@ -67,9 +67,12 @@ FORBIDDEN_SUBSTRINGS = [
     "sprout oasis",
     "pure essence",
     "temi2teach@gmail.com",
-    "2348060089905",
-    "08060089905",
+    "2348099397370",
+    "08099397370",
+    "0809 939 7370",
     "ibogun",
+    "waec",
+    "wassce",
 ]
 
 MAX_IMAGE_BYTES = 400 * 1024

@@ -4,22 +4,29 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  Award,
   BookOpen,
   Calendar,
   Compass,
+  FileText,
   Globe,
   GraduationCap,
   HeartHandshake,
+  HeartPulse,
   Home,
   Images,
   Laptop,
   Leaf,
+  Lock,
   MapPin,
+  MessageCircle,
+  PhoneCall,
   Quote,
   ShieldCheck,
   Sparkles,
   Star,
   Trophy,
+  UserCheck,
 } from "lucide-react";
 
 import { ACADEMIC_WINGS, type AcademicWing } from "@/data/academics";
@@ -27,10 +34,14 @@ import { HEAD_OF_SCHOOL_MESSAGE } from "@/data/faculty";
 import { NEWS_ARTICLES } from "@/data/news";
 import { getAcademicStatus } from "@/data/session";
 import {
+  buildWhatsAppUrl,
+  COMMUNITY_PROGRAMMES,
   FEATURE_PILLARS,
   HERITAGE_PILLARS,
+  HONOURS_AND_CREDENTIALS,
   KEY_STATS,
   MARQUEE_ITEMS,
+  SAFEGUARDING_PILLARS,
   SITE_CONFIG,
   SITE_URL,
   TESTIMONIALS,
@@ -46,14 +57,14 @@ export const metadata: Metadata = {
       "Precious Sprouts Schools | Premier Islamic & Modern Education in Ikotun, Lagos",
   },
   description:
-    "Precious Sprouts Schools in Ikotun, Lagos blends rigorous 21st-century Western education with authentic Islamic values from Crèche to Senior Secondary, with safe JSS & SSS boarding.",
+    "LEAMSP-accredited Islamic & modern school in Ikotun, Lagos. Crèche to Senior Secondary with inclusive dyslexia-aware support, accessible fees, and safe 24/7 supervised JSS & SSS boarding.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "Precious Sprouts Schools | Sprouting Graciously into Global Leaders",
     description:
-      "Premier Islamic and modern 21st-century school in Ikotun, Lagos. Crèche, Nursery, Primary, JSS & SSS — Day & Boarding.",
+      "Never choose between faith and academic excellence. LEAMSP-accredited Islamic & modern school in Ikotun, Lagos — Crèche to SSS, Day & Boarding.",
     url: SITE_URL,
     images: [
       {
@@ -92,6 +103,34 @@ function getFeatureAccentClasses(accent: (typeof FEATURE_PILLARS)[number]["accen
   }
 }
 
+function renderCredentialIcon(icon: (typeof HONOURS_AND_CREDENTIALS)[number]["icon"]) {
+  switch (icon) {
+    case "award":
+      return <Award className="h-5 w-5 text-gold-text" aria-hidden="true" />;
+    case "heart-handshake":
+      return <HeartHandshake className="h-5 w-5 text-sky-deep" aria-hidden="true" />;
+    case "shield-check":
+      return <ShieldCheck className="h-5 w-5 text-primary" aria-hidden="true" />;
+    case "trophy":
+      return <Trophy className="h-5 w-5 text-gold-text" aria-hidden="true" />;
+  }
+}
+
+function renderSafeguardingIcon(icon: (typeof SAFEGUARDING_PILLARS)[number]["icon"]) {
+  switch (icon) {
+    case "lock":
+      return <Lock className="h-5 w-5 text-primary" aria-hidden="true" />;
+    case "home":
+      return <Home className="h-5 w-5 text-sky-deep" aria-hidden="true" />;
+    case "user-check":
+      return <UserCheck className="h-5 w-5 text-primary" aria-hidden="true" />;
+    case "heart-pulse":
+      return <HeartPulse className="h-5 w-5 text-sky-deep" aria-hidden="true" />;
+    case "phone-call":
+      return <PhoneCall className="h-5 w-5 text-gold-text" aria-hidden="true" />;
+  }
+}
+
 function renderHeritageIcon(icon: (typeof HERITAGE_PILLARS)[number]["icon"]) {
   switch (icon) {
     case "mosque":
@@ -116,12 +155,15 @@ export default function HomePage() {
   const featuredNews = NEWS_ARTICLES.slice(0, 3);
   const rerArticle = NEWS_ARTICLES.find((article) => article.slug.includes("rer"));
   const rerHref = rerArticle ? `/news/${rerArticle.slug}` : "/news";
+  const communityWhatsAppUrl = buildWhatsAppUrl(
+    "Assalamu Alaikum Precious Sprouts Schools! I would like to enquire about upcoming Open Days and seasonal Holiday Coaching / Quran / STEAM programmes."
+  );
 
   return (
     <>
       {/* 1. Editorial Hero Section */}
       <section className="relative overflow-hidden bg-surface pb-12 pt-28 sm:pb-16 sm:pt-36 lg:pb-24 lg:pt-40">
-        {/* Seamless Sky-Blue Organic Backdrop (No jarring vertical edge on mobile) */}
+        {/* Seamless Sky-Blue Organic Backdrop */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute right-0 top-0 h-[52%] w-full rounded-b-[3.25rem] bg-primary-fixed/55 lg:h-[86%] lg:w-[50%] lg:rounded-b-none lg:rounded-bl-[24rem]"
@@ -131,7 +173,7 @@ export default function HomePage() {
           className="pointer-events-none absolute -left-24 bottom-8 h-64 w-64 rounded-full bg-gold-soft/75 blur-3xl"
         />
 
-        {/* Giant Subtle Arabic Calligraphy Watermark */}
+        {/* Giant Subtle Arabic Calligraphy Watermark (hidden on mobile for crisp hero & optimal Mobile LCP) */}
         <div
           aria-hidden="true"
           dir="rtl"
@@ -159,7 +201,7 @@ export default function HomePage() {
               </div>
 
               <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.2em] text-gold-text sm:text-xs sm:tracking-[0.22em]">
-                {SITE_CONFIG.eyebrow}
+                {SITE_CONFIG.eyebrow} · LEAMSP Member
               </p>
 
               <h1 className="mt-2.5 font-headline text-[2.1rem] font-bold leading-[1.08] tracking-tight text-primary sm:mt-3 sm:text-5xl lg:text-[3.75rem]">
@@ -177,26 +219,45 @@ export default function HomePage() {
                 {SITE_CONFIG.heroSubtitle}
               </p>
 
-              {/* Neat Balanced Mobile 2-Button Grid -> Desktop Inline Flex */}
-              <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-4">
-                <Link
-                  href="/admissions"
-                  className="btn-asymmetric btn-press inline-flex items-center justify-center gap-2 bg-primary px-4 py-3.5 text-xs font-bold text-white shadow-lg shadow-primary/25 hover:bg-primary-deep sm:px-8 sm:py-4 sm:text-sm"
-                >
-                  <span>Apply Now</span>
-                  <ArrowRight className="h-4 w-4 text-gold-light" aria-hidden="true" />
-                </Link>
-                <Link
-                  href="/academics"
-                  className="btn-press inline-flex items-center justify-center gap-2 rounded-full border border-primary/25 bg-surface-lowest px-4 py-3.5 text-xs font-bold text-primary shadow-xs hover:border-primary hover:bg-primary-fixed/50 sm:px-7 sm:py-4 sm:text-sm"
-                >
-                  <span>Academics</span>
-                  <span className="hidden sm:inline">&amp; Wings</span>
-                </Link>
+              {/* Warm 3-Tier Conversion Ladder: Primary Apply Now + Secondary Morning Visit + Subtle Prospectus Link */}
+              <div className="mt-6 sm:mt-8">
+                <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-4">
+                  <Link
+                    href="/admissions"
+                    className="btn-asymmetric btn-press inline-flex items-center justify-center gap-2 bg-primary px-4 py-3.5 text-xs font-bold text-white shadow-lg shadow-primary/25 hover:bg-primary-deep sm:px-8 sm:py-4 sm:text-sm"
+                  >
+                    <span>Apply Now</span>
+                    <ArrowRight className="h-4 w-4 text-gold-light" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/contact?topic=tour"
+                    className="btn-press inline-flex items-center justify-center gap-1.5 rounded-full border border-primary/25 bg-surface-lowest px-3.5 py-3.5 text-xs font-bold text-primary shadow-xs hover:border-primary hover:bg-primary-fixed/50 sm:px-7 sm:py-4 sm:text-sm"
+                  >
+                    <span className="sm:hidden">Morning Visit</span>
+                    <span className="hidden sm:inline">Book a Morning Visit</span>
+                  </Link>
+                </div>
+
+                <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-semibold text-on-surface-variant">
+                  <Link
+                    href="/resources/prospectus"
+                    className="inline-flex items-center gap-1.5 text-primary underline decoration-gold/70 underline-offset-4 transition-colors hover:text-sky-deep"
+                  >
+                    <FileText className="h-3.5 w-3.5 text-gold-text" aria-hidden="true" />
+                    <span>Read School Prospectus</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                  <span aria-hidden="true" className="hidden text-outline-variant sm:inline">
+                    ·
+                  </span>
+                  <span className="hidden sm:inline">
+                    Strong foundations at accessible fees
+                  </span>
+                </div>
               </div>
 
-              {/* Neat Single-Line Mobile Trust Bar -> Clean Desktop Strip */}
-              <div className="mt-7 grid max-w-xl grid-cols-3 divide-x divide-outline-variant rounded-2xl border border-outline-variant/85 bg-surface-lowest/90 px-1 py-3 shadow-xs sm:mt-9 sm:gap-6 sm:divide-x-0 sm:rounded-none sm:border-0 sm:border-t sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-6 sm:shadow-none">
+              {/* Neat Single-Line Mobile Trust Bar */}
+              <div className="mt-7 grid max-w-xl grid-cols-3 divide-x divide-outline-variant rounded-2xl border border-outline-variant/85 bg-surface-lowest/90 px-1 py-3 shadow-xs sm:mt-8 sm:gap-6 sm:divide-x-0 sm:rounded-none sm:border-0 sm:border-t sm:bg-transparent sm:px-0 sm:pb-0 sm:pt-6 sm:shadow-none">
                 <div className="px-2 text-center sm:px-0 sm:text-left">
                   <p className="whitespace-nowrap font-headline text-sm font-bold text-primary sm:text-xl">
                     15+ Years
@@ -210,7 +271,7 @@ export default function HomePage() {
                     Crèche–SSS
                   </p>
                   <p className="mt-0.5 text-[10.5px] leading-tight text-on-surface-variant sm:text-xs">
-                    Complete Journey
+                    Inclusive Journey
                   </p>
                 </div>
                 <div className="px-2 text-center sm:px-0 sm:text-left">
@@ -265,7 +326,7 @@ export default function HomePage() {
                 />
               </div>
 
-              {/* Floating Frosted Glass Motto Badge (Inside frame on mobile so zero FAB overlap) */}
+              {/* Floating Frosted Glass Motto Badge */}
               <div className="glass absolute bottom-3 left-3 max-w-[14.5rem] rounded-2xl px-3.5 py-2.5 shadow-xl sm:-bottom-5 sm:-left-6 sm:max-w-[17rem] sm:px-5 sm:py-3.5">
                 <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-text sm:text-[11px] sm:tracking-[0.18em]">
                   {SITE_CONFIG.motto}
@@ -291,7 +352,7 @@ export default function HomePage() {
       {/* 2. Bilingual Arabic / English Marquee */}
       <BilingualMarquee items={MARQUEE_ITEMS} />
 
-      {/* 3. Animated Stats Strip & 4 Feature Pillars */}
+      {/* 3. Animated Stats Strip & Honours / Trusted Credentials */}
       <section className="section-pad bg-surface-lowest">
         <div className="mx-auto max-w-7xl">
           <AnimatedSection>
@@ -308,7 +369,55 @@ export default function HomePage() {
             </div>
           </AnimatedSection>
 
-          <AnimatedSection delay={0.12} className="mt-10 sm:mt-14">
+          {/* Verified Honours & Trusted Credentials Strip */}
+          <AnimatedSection delay={0.1} className="mt-10 sm:mt-14">
+            <div className="rounded-3xl border border-gold/35 bg-gradient-to-br from-surface via-surface-lowest to-primary-fixed/40 p-5 shadow-xs sm:rounded-[2rem] sm:p-8 lg:p-10">
+              <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                <div className="max-w-2xl">
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
+                    Accreditation &amp; Verified Credentials
+                  </p>
+                  <h2 className="mt-2 font-headline text-2xl font-bold text-primary sm:text-3xl">
+                    Honours Built on{" "}
+                    <span className="italic text-sky-deep">Trust &amp; Inclusive Care</span>
+                  </h2>
+                </div>
+                <Link
+                  href="/about#safeguarding"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary hover:text-sky-deep"
+                >
+                  <span>Our Standards &amp; Ethos</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+
+              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {HONOURS_AND_CREDENTIALS.map((cred) => (
+                  <div
+                    key={cred.id}
+                    className="flex h-full flex-col rounded-2xl border border-outline-variant bg-surface-lowest p-4 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-md sm:p-5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-fixed">
+                        {renderCredentialIcon(cred.icon)}
+                      </div>
+                      <span className="rounded-full bg-gold-soft px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold-text">
+                        {cred.badge}
+                      </span>
+                    </div>
+                    <h3 className="mt-3.5 font-headline text-base font-bold leading-snug text-primary sm:text-lg">
+                      {cred.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-on-surface-variant sm:text-sm">
+                      {cred.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </AnimatedSection>
+
+          <AnimatedSection delay={0.14} className="mt-8 sm:mt-10">
             <div className="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
               {FEATURE_PILLARS.map((pillar) => (
                 <div
@@ -322,9 +431,9 @@ export default function HomePage() {
                   >
                     {renderFeatureIcon(pillar.icon)}
                   </div>
-                  <h2 className="mt-3.5 font-headline text-lg font-bold text-primary sm:mt-4 sm:text-xl">
+                  <h3 className="mt-3.5 font-headline text-lg font-bold text-primary sm:mt-4 sm:text-xl">
                     {pillar.title}
-                  </h2>
+                  </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-on-surface-variant sm:mt-2">
                     {pillar.description}
                   </p>
@@ -371,9 +480,14 @@ export default function HomePage() {
                 Head of School&apos;s Welcome
               </p>
               <h2 className="mt-2.5 font-headline text-2xl font-bold leading-tight text-primary sm:mt-3 sm:text-4xl">
-                The Best of Both Worlds:{" "}
+                Never Choose Between{" "}
                 <span className="italic text-sky-deep">Faith &amp; Modern Mastery</span>
               </h2>
+              <p className="mt-3 text-sm leading-relaxed text-on-surface-variant sm:text-base">
+                Come see a Precious Sprouts morning — meet Madam Gbadamosi-Falade, step
+                into a live class, and experience strong foundations delivered with genuine
+                care at accessible fees.
+              </p>
 
               <blockquote className="mt-5 rounded-2xl border border-gold/35 bg-surface-lowest p-5 shadow-xs sm:mt-6 sm:rounded-3xl sm:p-7">
                 <Quote className="h-6 w-6 text-gold sm:h-7 sm:w-7" aria-hidden="true" />
@@ -432,9 +546,9 @@ export default function HomePage() {
                 <span className="italic text-sky-deep">One Unbroken Foundation</span>
               </h2>
               <p className="mt-2.5 text-sm text-on-surface-variant sm:mt-3 sm:text-base">
-                From gentle Montessori beginnings at age 1 to WAEC, NECO, and university
-                readiness at 16 — every wing integrates Islamic Tarbiyah with modern
-                scholarship.
+                From gentle Montessori beginnings at age 1 to Senior Secondary graduation
+                and university readiness at 16 — every wing integrates Islamic Tarbiyah,
+                inclusive support, and modern scholarship.
               </p>
             </div>
             <Link
@@ -519,7 +633,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. NEW: Sports & Campus Life Highlights (Real Authentic Photography Showcase) */}
+      {/* 6. Sports & Campus Life Highlights */}
       <section className="section-pad bg-surface-low">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -532,8 +646,9 @@ export default function HomePage() {
                 <span className="italic text-sky-deep">Confident on Every Stage</span>
               </h2>
               <p className="mt-2.5 text-sm text-on-surface-variant sm:text-base">
-                Real moments from our Inter-House Sports Fest, Taekwondo Club, Cultural Day,
-                rail excursions, and Recognize, Encourage, Reward (RER) showcases.
+                Real moments from our 4-House Inter-House Sports Fest (Abu Bakr, Umar,
+                Uthman &amp; Ali), Taekwondo Club, Cultural Day, Lagos Rail excursions, and
+                Annual Recognize, Encourage, Reward (RER) showcases.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -579,11 +694,14 @@ export default function HomePage() {
                   </h3>
                   <p className="mt-2 max-w-md text-xs leading-relaxed text-sky-100/90 sm:text-sm">
                     Building agility, discipline, and joyful brotherhood across athletics,
-                    football, martial arts, and spirited inter-house competitions.
+                    football, martial arts, and spirited 4-house competitions.
                   </p>
                   <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gold-light">
                     <span>Explore Sports &amp; Clubs</span>
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
                   </span>
                 </div>
               </Link>
@@ -596,7 +714,7 @@ export default function HomePage() {
                 >
                   <Image
                     src="/images/campus/blue-house.webp"
-                    alt="Blue House students marching proudly during Inter-House Sports Fest"
+                    alt="Umar House (Blue) students marching proudly during Inter-House Sports Fest"
                     fill
                     sizes="(max-width: 1024px) 46vw, 24vw"
                     className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
@@ -604,10 +722,10 @@ export default function HomePage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-primary-deep/85 via-primary-deep/15 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-3.5 text-white sm:p-4">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-gold-light">
-                      Sports Houses
+                      4 School Houses
                     </span>
                     <p className="mt-0.5 font-headline text-sm font-bold leading-snug sm:text-base">
-                      Inter-House Spirit
+                      Abu Bakr · Umar · Uthman · Ali
                     </p>
                   </div>
                 </Link>
@@ -618,7 +736,7 @@ export default function HomePage() {
                 >
                   <Image
                     src="/images/campus/rer-talk.webp"
-                    alt="Precious Sprouts students presenting confidently on stage during Recognize, Encourage, Reward (RER)"
+                    alt="Precious Sprouts students presenting confidently on stage during Annual Recognize, Encourage, Reward (RER)"
                     fill
                     sizes="(max-width: 1024px) 46vw, 24vw"
                     className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
@@ -626,7 +744,7 @@ export default function HomePage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-primary-deep/85 via-primary-deep/15 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-3.5 text-white sm:p-4">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-gold-light">
-                      RER Showcase
+                      Annual RER
                     </span>
                     <p className="mt-0.5 font-headline text-sm font-bold leading-snug sm:text-base">
                       Recognize, Encourage, Reward
@@ -640,7 +758,7 @@ export default function HomePage() {
                 >
                   <Image
                     src="/images/campus/train-trip-20240524.webp"
-                    alt="Precious Sprouts primary students seated inside a modern Lagos train on an educational excursion"
+                    alt="Precious Sprouts primary students seated inside the Lagos Rail Blue Line train on an educational excursion"
                     fill
                     sizes="(max-width: 1024px) 46vw, 24vw"
                     className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
@@ -651,7 +769,7 @@ export default function HomePage() {
                       Excursions
                     </span>
                     <p className="mt-0.5 font-headline text-sm font-bold leading-snug sm:text-base">
-                      Adventures on Rail
+                      Lagos Rail Excursion
                     </p>
                   </div>
                 </Link>
@@ -683,7 +801,54 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. Islamic Heritage Pillars & Secondary Boarding Spotlight */}
+      {/* 7. NEW: Safeguarding & Child Protection Promise Band */}
+      <section className="section-pad bg-surface-lowest">
+        <div className="mx-auto max-w-7xl">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
+                Peace of Mind for Every Parent
+              </p>
+              <h2 className="mt-2 font-headline text-2xl font-bold leading-tight text-primary sm:text-4xl">
+                Our Safeguarding &amp;{" "}
+                <span className="italic text-sky-deep">Child Protection Promise</span>
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-on-surface-variant sm:text-base">
+                Your child&apos;s physical, emotional, and spiritual safety comes before
+                everything else — backed by verified campus protocols from morning arrival
+                through boarding lights-out.
+              </p>
+            </div>
+            <Link
+              href="/about#safeguarding"
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-primary hover:text-sky-deep"
+            >
+              <span>Read Full Safeguarding Commitment</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 lg:grid-cols-5">
+            {SAFEGUARDING_PILLARS.map((pillar, idx) => (
+              <AnimatedSection key={pillar.id} delay={idx * 0.05}>
+                <div className="flex h-full flex-col rounded-2xl border border-outline-variant bg-surface p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:bg-surface-lowest hover:shadow-md">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-fixed">
+                    {renderSafeguardingIcon(pillar.icon)}
+                  </div>
+                  <h3 className="mt-3.5 font-headline text-base font-bold leading-snug text-primary">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-on-surface-variant">
+                    {pillar.description}
+                  </p>
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Islamic Heritage Pillars & Secondary Boarding Spotlight */}
       <section className="section-pad relative overflow-hidden bg-primary-deep text-white">
         <Image
           src={SITE_CONFIG.art.arabesque}
@@ -770,9 +935,10 @@ export default function HomePage() {
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-sky-100/85 sm:text-base">
                   With 24/7 pastoral supervision, three nutritious halal meals daily, five
-                  congregational prayers, Quran circles, and distraction-free evening prep
-                  study halls, our secondary boarders thrive spiritually and academically —
-                  achieving top marks including 9 A&apos;s in BECE.
+                  congregational prayers, Quran circles, weekly parent updates, and
+                  distraction-free evening prep study halls, our secondary boarders thrive
+                  spiritually and academically — achieving top marks including 9 A&apos;s in
+                  BECE.
                 </p>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <Link
@@ -807,7 +973,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. Featured News & Campus Highlights */}
+      {/* 9. Featured News & Campus Highlights */}
       <section className="section-pad bg-surface">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -831,7 +997,6 @@ export default function HomePage() {
 
           <div className="mt-8 grid gap-5 sm:mt-10 md:grid-cols-3 md:gap-7">
             {featuredNews.map((article, idx) => {
-              // Avoid showing the same sports image twice on the homepage (Sports Highlight already features taekwondo-action)
               const cardImage =
                 article.coverImage === "/images/campus/taekwondo-action.webp"
                   ? "/images/campus/taekwondo-group.webp"
@@ -881,7 +1046,67 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. Parent Testimonials */}
+      {/* 10. NEW: Open Days & Community Holiday Programmes */}
+      <section className="section-pad bg-surface-lowest">
+        <div className="mx-auto max-w-7xl">
+          <div className="rounded-3xl border border-primary-fixed-dim bg-primary-fixed/45 p-5 sm:rounded-[2.25rem] sm:p-8 lg:p-11">
+            <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+              <div className="max-w-2xl">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-text">
+                  Welcoming Ikotun Families
+                </p>
+                <h2 className="mt-2 font-headline text-2xl font-bold leading-tight text-primary sm:text-4xl">
+                  Open Days &amp;{" "}
+                  <span className="italic text-sky-deep">Community Holiday Programmes</span>
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-on-surface-variant sm:text-base">
+                  Whether your child is already enrolled or you are exploring schools in
+                  Ikotun, our doors are warmly open for morning visits and seasonal holiday
+                  learning circles.
+                </p>
+              </div>
+              <a
+                href={communityWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-press inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-3 text-xs font-bold text-white shadow-sm hover:bg-primary-deep sm:text-sm"
+              >
+                <MessageCircle className="h-4 w-4 text-gold-light" aria-hidden="true" />
+                <span>Ask on WhatsApp</span>
+              </a>
+            </div>
+
+            <div className="mt-7 grid gap-4 md:grid-cols-3 md:gap-5">
+              {COMMUNITY_PROGRAMMES.map((prog, idx) => (
+                <AnimatedSection key={prog.id} delay={idx * 0.06}>
+                  <div className="flex h-full flex-col rounded-2xl border border-outline-variant bg-surface-lowest p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md sm:p-6">
+                    <span className="inline-block w-fit rounded-full bg-gold-soft px-3 py-1 text-[10.5px] font-bold uppercase tracking-wider text-gold-text">
+                      {prog.badge}
+                    </span>
+                    <h3 className="mt-3.5 font-headline text-lg font-bold leading-snug text-primary">
+                      {prog.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">
+                      {prog.description}
+                    </p>
+                    <div className="mt-auto pt-4">
+                      <Link
+                        href={prog.href}
+                        className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary hover:text-sky-deep"
+                      >
+                        <span>{prog.ctaLabel}</span>
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                </AnimatedSection>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 11. Parent Testimonials */}
       <section className="section-pad bg-surface-low">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-2xl text-center">
@@ -944,25 +1169,25 @@ export default function HomePage() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-on-surface-variant sm:mt-10 sm:gap-4">
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheck className="h-4 w-4 text-sky-deep" aria-hidden="true" />
-              Safe Campus &amp; Supervised Boarding
+              LEAMSP Member &amp; Safeguarded Campus
             </span>
             <span aria-hidden="true">·</span>
             <span className="inline-flex items-center gap-1.5">
               <GraduationCap className="h-4 w-4 text-primary" aria-hidden="true" />
-              Sibling Discounts up to 10%
+              Accessible Fees &amp; Sibling Discounts up to 10%
             </span>
           </div>
         </div>
       </section>
 
-      {/* 10. Dark Arabesque Call-to-Action Band */}
+      {/* 12. Dark Arabesque Call-to-Action Band */}
       <CtaBand
         eyebrow={status.admissionsBadge}
-        title="Give Your Child a Foundation of"
-        titleAccent="Faith & Excellence"
-        description="Schedule a campus visit at Governor Road, Ikotun or submit an online admissions enquiry today — our team responds within 24 hours, in shaa Allah."
-        primaryAction={{ label: "Begin Admissions", href: "/admissions" }}
-        secondaryAction={{ label: "Book a Campus Visit", href: "/contact" }}
+        title="Come See a Precious Sprouts"
+        titleAccent="Morning in Person"
+        description="Meet Madam Gbadamosi-Falade, step into a live classroom at Governor Road, Ikotun, and ask us anything — strong foundations at accessible fees, in shaa Allah."
+        primaryAction={{ label: "Apply Now", href: "/admissions" }}
+        secondaryAction={{ label: "Book a Morning Visit", href: "/contact?topic=tour" }}
       />
     </>
   );

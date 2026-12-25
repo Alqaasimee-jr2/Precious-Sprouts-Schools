@@ -64,11 +64,11 @@ export const ADMISSION_REQUIREMENTS: string[] = [
 ];
 
 export const TUITION_HIGHLIGHTS: string[] = [
-  "Competitive, accessible tuition designed for Lagos families without compromising educational quality.",
-  "Tuition covers core Western & Islamic academics, ICT lab sessions, and standard extracurriculars.",
+  "Strong foundations at accessible fees — designed for Ikotun and Lagos families without compromising educational or Islamic quality.",
+  "Tuition covers core Western & Islamic academics, ICT lab sessions, inclusive learning support, and standard extracurriculars.",
   "Sibling discounts available — up to 10% tuition reduction starting from the third enrolled child.",
   "Flexible termly or annual payment plans accepted through the school bursary.",
-  "Secondary boarding fees are billed separately and cover accommodation, 24/7 care, and all daily halal meals.",
+  "Secondary boarding fees are billed separately and cover accommodation, 24/7 supervised care, and all daily halal meals.",
 ];
 
 export const RESOURCE_PACK: ResourcePackItem[] = [
@@ -79,7 +79,7 @@ export const RESOURCE_PACK: ResourcePackItem[] = [
     href: "/resources/prospectus",
     badge: "Printable PDF View",
     description:
-      "Our full overview of vision, Crèche–SSS curriculum, boarding life, clubs, achievements, and admissions steps.",
+      "Our full overview of vision, LEAMSP accreditation, Crèche–SSS curriculum, inclusive support, safeguarding, boarding life, and admissions steps.",
   },
   {
     slug: "uniform-policy",
@@ -88,7 +88,7 @@ export const RESOURCE_PACK: ResourcePackItem[] = [
     href: "/resources/uniform-policy",
     badge: "Parent Guide",
     description:
-      "Exact uniform specifications for Primary, Junior Secondary, Senior Secondary, Inter-House Sports, and Friday Jumu'ah.",
+      "Exact uniform specifications for Primary, Junior Secondary, Senior Secondary, 4-House Inter-House Sports, and Friday Jumu'ah.",
   },
   {
     slug: "application-form",
@@ -165,7 +165,7 @@ export const UNIFORM_POLICY = {
     {
       day: "Sports & Inter-House Days",
       detail:
-        "Assigned House sportswear (Blue House, Red House, or Yellow House jersey/track wear) with modest long undersleeves/trousers and clean athletic sneakers.",
+        "Assigned House sportswear for Abu Bakr (Red), Umar (Blue), Uthman (Yellow), or Ali (Green) House with modest long undersleeves/trousers and clean athletic sneakers.",
     },
     {
       day: "Friday Jumu'ah & Islamic Days",
@@ -188,12 +188,12 @@ export const UNIFORM_POLICY = {
 export const PROSPECTUS_SECTIONS = {
   tagline: "2026/2027 Official Family Prospectus",
   highlights: [
-    "15+ years of trusted Islamic and academic leadership in Ikotun, Lagos",
-    "Seamless pathway: Crèche & Nursery → Primary → JSS → SSS",
-    "96% WAEC/NECO pass & distinction rate plus 9 A's BECE achievers",
+    "LEAMSP Accredited Member with 15+ years of trusted leadership in Ikotun, Lagos",
+    "Seamless pathway: Crèche & Nursery → Primary → JSS → SSS at accessible fees",
+    "Inclusive, dyslexia-aware learning support led by PGDE-trained educators",
     "Safe, 24/7 supervised secondary boarding with halal meals & daily prayers",
-    "Multilingual instruction (English, Yoruba, Hausa, Arabic) & modern ICT/STEM labs",
-    "20+ clubs including Coding, Taekwondo, Quran Circle, Tailoring & Catering",
+    "5-Pillar Safeguarding Promise: controlled gate, vetted staff & direct Head access",
+    "4 School Houses (Abu Bakr, Umar, Uthman & Ali) plus 20+ clubs & Annual RER honours",
   ],
   boardingChecklist: [
     "3+ sets of school uniform & modest evening Islamic attire (thobe/abaya/hijab)",

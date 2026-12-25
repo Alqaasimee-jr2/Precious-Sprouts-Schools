@@ -18,8 +18,9 @@ export interface ClubItem {
 }
 
 export interface SchoolHouse {
-  id: "blue" | "red" | "yellow";
+  id: "abubakr" | "umar" | "uthman" | "ali";
   name: string;
+  colorName: "Red" | "Blue" | "Yellow" | "Green";
   motto: string;
   colorHex: string;
   bgClass: string;
@@ -146,37 +147,52 @@ export const STUDENT_CLUBS: ClubItem[] = [
 
 export const SCHOOL_HOUSES: SchoolHouse[] = [
   {
-    id: "blue",
-    name: "Blue House",
-    motto: "Wisdom, Calm & Determination",
+    id: "abubakr",
+    name: "Abu Bakr House",
+    colorName: "Red",
+    motto: "Truthfulness, Courage & Resilience",
     colorHex: "#0B4EA2",
-    bgClass: "bg-[#0B4EA2]",
+    bgClass: "bg-primary",
     description:
-      "Known for disciplined teamwork, tactical relay finishes, and proud sportsmanship across track and field events.",
-    image: "/images/campus/blue-house.webp",
-    alt: "Blue House students marching in unity during Inter-House Sports Fest",
-  },
-  {
-    id: "red",
-    name: "Red House",
-    motto: "Courage, Energy & Resilience",
-    colorHex: "#0284C7",
-    bgClass: "bg-[#0284C7]",
-    description:
-      "Fierce competitors with unstoppable spirit, vibrant house marches, and standout athletic performances.",
+      "Inspired by noble truthfulness and courage — bringing unstoppable energy, spirited marches, and determined track performances.",
     image: "/images/campus/red-house.webp",
-    alt: "Red House participants displaying team pride at Sports Fest",
+    alt: "Abu Bakr House (Red) students showing team pride at Precious Sprouts Sports Fest",
   },
   {
-    id: "yellow",
-    name: "Yellow House",
-    motto: "Radiance, Excellence & Unity",
-    colorHex: "#D4A12A",
-    bgClass: "bg-[#D4A12A]",
+    id: "umar",
+    name: "Umar House",
+    colorName: "Blue",
+    motto: "Justice, Discipline & Determination",
+    colorHex: "#0284C7",
+    bgClass: "bg-sky-deep",
     description:
-      "Radiating warmth and golden determination in track sprints, long jump, and spirited inter-house cheers.",
-    image: "/images/campus/yellow-house-2.webp",
-    alt: "Yellow House students cheering and competing at Precious Sprouts Sports Fest",
+      "Known for disciplined teamwork, sharp march-past formation, tactical relays, and dignified sportsmanship across every arena.",
+    image: "/images/campus/blue-house.webp",
+    alt: "Umar House (Blue) students marching in unity during Inter-House Sports Fest",
+  },
+  {
+    id: "uthman",
+    name: "Uthman House",
+    colorName: "Yellow",
+    motto: "Generosity, Radiance & Unity",
+    colorHex: "#D4A12A",
+    bgClass: "bg-gold",
+    description:
+      "Radiating warmth, camaraderie, and golden determination in track sprints, field contests, and enthusiastic inter-house cheers.",
+    image: "/images/campus/yellow-house.webp",
+    alt: "Uthman House (Yellow) students cheering and competing at Precious Sprouts Sports Fest",
+  },
+  {
+    id: "ali",
+    name: "Ali House",
+    colorName: "Green",
+    motto: "Wisdom, Strength & Perseverance",
+    colorHex: "#072A5E",
+    bgClass: "bg-primary-deep",
+    description:
+      "Grounded in wisdom, athletic poise, and steady perseverance — excelling in team relays, martial arts discipline, and brotherhood.",
+    image: "/images/campus/taekwondo-group.webp",
+    alt: "Students representing Ali House (Green) spirit and athletic discipline on the campus courtyard",
   },
 ];
 
@@ -272,9 +288,9 @@ export const CAMPUS_MOSAIC_ITEMS: CampusMosaicItem[] = [
   {
     id: "rail-excursion",
     label: "Excursion",
-    title: "Rail Discovery Excursion",
+    title: "Lagos Rail / Blue Line Excursion",
     image: "/images/campus/train-trip-20240524.webp",
-    alt: "Primary boys in blue checkered uniforms enjoying views inside a modern Lagos train",
+    alt: "Primary boys in blue checkered uniforms enjoying views inside the Lagos Blue Line metro train",
   },
   {
     id: "independence",
@@ -296,19 +312,19 @@ export const CAMPUS_MOSAIC_ITEMS: CampusMosaicItem[] = [
 export const SCHOOL_TRADITIONS: SchoolTradition[] = [
   {
     id: "rer-celebration",
-    title: "Recognize, Encourage, Reward (RER)",
-    tag: "Flagship Celebration",
+    title: "Annual Recognize, Encourage, Reward (RER)",
+    tag: "Annual Celebration",
     description:
-      "Our flagship RER celebration honours student effort and excellence through stage presentations, Quran mastery, awards, and graduation milestones.",
+      "Our flagship annual RER celebration honours student effort and excellence through stage presentations, Quran mastery, awards, and graduation milestones.",
     image: "/images/campus/rer-performance.webp",
-    alt: "Students presenting on stage during the Recognize, Encourage, Reward (RER) celebration",
+    alt: "Students presenting on stage during the Annual Recognize, Encourage, Reward (RER) celebration",
   },
   {
     id: "excursions",
     title: "Heritage & Discovery Excursions",
     tag: "Field Learning",
     description:
-      "Memorable educational journeys including Olumo Rock in Abeokuta and scenic rail adventures exploring modern Nigerian transit and geography.",
+      "Memorable educational journeys including Olumo Rock in Abeokuta and the Lagos Rail / Blue Line excursion exploring modern urban transit and geography.",
     image: "/images/campus/olumo-rock-trip-4285.webp",
     alt: "Precious Sprouts Primary and Secondary students in school uniform during the Olumo Rock excursion",
   },
@@ -323,10 +339,10 @@ export const SCHOOL_TRADITIONS: SchoolTradition[] = [
   },
   {
     id: "sports-taekwondo",
-    title: "Inter-House Sports & Taekwondo Excellence",
+    title: "4-House Sports Fest & Taekwondo Excellence",
     tag: "Athletic Spirit",
     description:
-      "Spirited house competitions, relay races, march-past parades, and disciplined Taekwondo training building strong minds and healthy bodies.",
+      "Spirited competitions among Abu Bakr, Umar, Uthman, and Ali Houses alongside relay races, march-past parades, and disciplined Taekwondo displays.",
     image: "/images/campus/taekwondo-group.webp",
     alt: "Precious Sprouts Taekwondo Club members lined up in crisp white uniforms on the school courtyard",
   },

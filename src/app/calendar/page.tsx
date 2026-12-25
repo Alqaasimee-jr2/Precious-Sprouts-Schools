@@ -20,7 +20,7 @@ import { SITE_CONFIG, SITE_URL } from "@/data/site";
 export const metadata: Metadata = {
   title: "Academic Calendar 2026/2027",
   description:
-    "View and download the official Precious Sprouts Schools 2026/2027 Academic Calendar (Theme: ALLAH MADE US ALL) — term dates, Sports Fest, Ramadan Tarbiyah, Recognize, Encourage, Reward (RER), exams, and one-click .ics downloads.",
+    "View and download the official Precious Sprouts Schools 2026/2027 Academic Calendar (Theme: ALLAH MADE US ALL) — term dates, 4-House Sports Fest, Ramadan Tarbiyah, Annual Recognize, Encourage, Reward (RER), exams, and one-click .ics downloads.",
   alternates: {
     canonical: `${SITE_URL}/calendar`,
   },
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "2026/2027 Academic Calendar | Precious Sprouts Schools",
     description:
-      "Official 2026/2027 term dates, Islamic observances, Sports Fest, Recognize, Encourage, Reward (RER), and one-click .ics export.",
+      "Official 2026/2027 term dates, Islamic observances, 4-House Sports Fest, Annual Recognize, Encourage, Reward (RER), and one-click .ics export.",
     images: [`${SITE_URL}/images/campus/cultural-day.webp`],
   },
 };
@@ -86,7 +86,7 @@ export default function CalendarPage() {
         eyebrow={`${ACADEMIC_SESSION.label} Academic Session`}
         title="School Academic"
         titleAccent="Calendar"
-        subtitle="Plan your family year with clarity. Explore all three terms, Ramadan & Eid observances, Inter-House Sports Fest, Recognize, Encourage, Reward (RER), and export events straight to your device."
+        subtitle="Plan your family year with clarity. Explore all three terms, Ramadan & Eid observances, our 4-House Inter-House Sports Fest, Annual Recognize, Encourage, Reward (RER), and export events straight to your device."
         arabicWatermark="التقويم الدراسي"
         breadcrumbs={[
           { label: "Home", href: "/" },

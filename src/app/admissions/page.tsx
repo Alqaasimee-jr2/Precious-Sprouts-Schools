@@ -77,7 +77,7 @@ export default function AdmissionsPage() {
         eyebrow={academicStatus.admissionsBadge}
         title="Begin Your Child's Journey at"
         titleAccent="Precious Sprouts."
-        subtitle="From Crèche and Nursery through Primary, Junior Secondary, and Senior Secondary — Day and safe Boarding options built on academic excellence and Islamic values."
+        subtitle="Strong foundations at accessible fees — LEAMSP-accredited Crèche through Senior Secondary education uniting Islamic Tarbiyah, inclusive dyslexia-aware support, and safe Day & Boarding care."
         arabicWatermark="إنبات بكل رقي"
         breadcrumbs={[
           { label: "Home", href: "/" },
@@ -87,7 +87,7 @@ export default function AdmissionsPage() {
           src: "/images/art/chibi-primary.webp",
           alt: "Precious Sprouts student holding a golden globe beside a wooden abacus",
           badge: `${academicStatus.session} Session Open`,
-          badgeSubtext: "Day & JSS/SSS Boarding spaces",
+          badgeSubtext: "LEAMSP Member · Day & Boarding",
           curve: 2,
           priority: true,
         }}
@@ -105,7 +105,7 @@ export default function AdmissionsPage() {
               className="btn-press inline-flex w-full items-center justify-center gap-2 rounded-full border border-primary/20 bg-surface-lowest px-6 py-3.5 text-sm font-semibold text-primary hover:border-primary/40 hover:bg-primary-fixed/40 sm:w-auto"
             >
               <CalendarCheck className="h-4 w-4 text-sky-deep" aria-hidden="true" />
-              <span>Book a Campus Tour</span>
+              <span>Book a Morning Visit</span>
             </Link>
           </>
         }
@@ -346,11 +346,11 @@ export default function AdmissionsPage() {
       </section>
 
       <CtaBand
-        eyebrow="Visit Our Ikotun Campus"
-        title="See Precious Sprouts"
+        eyebrow="Come See a Precious Sprouts Morning"
+        title="Experience Our Ikotun Campus"
         titleAccent="In Person."
-        description="Meet Madam Gbadamosi-Falade and our dedicated teachers, tour our classrooms and mosque, and discover why Ikotun families have trusted us for over 15 years."
-        primaryAction={{ label: "Book a Campus Tour", href: "/contact?topic=tour" }}
+        description="Meet Madam Gbadamosi-Falade, step into a live classroom, tour our mosque and labs, and ask us anything — no obligation."
+        primaryAction={{ label: "Book a Morning Visit", href: "/contact?topic=tour" }}
         secondaryAction={{ label: "Explore Academic Wings", href: "/academics" }}
       />
     </>

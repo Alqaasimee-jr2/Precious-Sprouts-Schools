@@ -75,8 +75,8 @@ async function main() {
     typeof site.address === "object" && site.address?.nearestBusStop
       ? site.address.nearestBusStop
       : "Governor Road, Ikotun";
-  const phone = site.contact?.phoneDisplay || site.phoneDisplay || "0809 939 7370";
-  const whatsappUrl = site.contact?.whatsappUrl || "https://wa.me/2348099397370";
+  const phone = site.contact?.phoneDisplay || site.phoneDisplay || "0806 008 9905";
+  const whatsappUrl = site.contact?.whatsappUrl || "https://wa.me/2348060089905";
   const email = site.contact?.email || site.email || "preciousproutedu@gmail.com";
   const hours = site.contact?.hours || site.hours || "Mon – Fri: 7:30 AM – 3:30 PM";
 
@@ -90,9 +90,13 @@ async function main() {
     (typeof currentSession === "object" && currentSession.theme) ||
     firstDefined(sessionMod, ["ACADEMIC_THEME", "SCHOOL_THEME"], "ALLAH MADE US ALL");
 
+  const socialLinks = firstDefined(siteMod, ["SOCIAL_LINKS"], []);
   const visionMission = firstDefined(siteMod, ["VISION_MISSION"], null);
   const coreValues = firstDefined(siteMod, ["CORE_VALUES"], []);
   const keyStats = firstDefined(siteMod, ["KEY_STATS"], []);
+  const honours = firstDefined(siteMod, ["HONOURS_AND_CREDENTIALS"], []);
+  const safeguarding = firstDefined(siteMod, ["SAFEGUARDING_PILLARS"], []);
+  const communityProgrammes = firstDefined(siteMod, ["COMMUNITY_PROGRAMMES"], []);
 
   const wings = firstDefined(academicsMod, ["ACADEMIC_WINGS", "WINGS", "academicWings"], []);
   const boardingFeatures = firstDefined(academicsMod, ["BOARDING_FEATURES"], []);
@@ -115,31 +119,37 @@ async function main() {
   const admissionReqs = firstDefined(resourcesMod, ["ADMISSION_REQUIREMENTS"], []);
   const tuitionHighlights = firstDefined(resourcesMod, ["TUITION_HIGHLIGHTS"], []);
 
+  const instagramLink = socialLinks.find((s) => s.id === "instagram");
+  const facebookLink = socialLinks.find((s) => s.id === "facebook");
+
   const llmsSummary = [
     `# ${schoolName}`,
     "",
-    `> ${motto} (${arabicMotto} · ${arabicTagline}) — Premier Islamic & modern 21st-century school in Ikotun, Lagos, Nigeria, serving Crèche, Nursery, Primary, Junior Secondary (JSS), and Senior Secondary (SSS) students with Day and Boarding options.`,
+    `> ${motto} (${arabicMotto} · ${arabicTagline}) — LEAMSP-accredited Islamic & modern 21st-century school in Ikotun, Lagos, Nigeria, serving Crèche, Nursery, Primary, Junior Secondary (JSS), and Senior Secondary (SSS) students with Day and Boarding options, inclusive dyslexia-aware learning support, and accessible fees.`,
     "",
     "## Key Facts",
     `- **Location:** ${address}`,
     `- **Nearest Bus Stop:** ${nearestBusStop}`,
+    `- **Accreditation:** LEAMSP Accredited Member (League of Muslim School Proprietors)`,
     `- **Academic Session:** ${sessionLabel} (Theme: ${theme})`,
     `- **School Hours:** ${hours}`,
     `- **Phone / WhatsApp:** ${phone} (${whatsappUrl})`,
     `- **Email:** ${email}`,
+    ...(instagramLink ? [`- **Instagram:** ${instagramLink.handle} (${instagramLink.href})`] : []),
+    ...(facebookLink ? [`- **Facebook:** ${facebookLink.handle} (${facebookLink.href})`] : []),
     `- **Official Website:** ${siteUrl}`,
     "",
     "## Primary Pages",
-    `- [Home](${siteUrl}/): Overview, Islamic & African heritage, academic journey, stats, testimonials`,
-    `- [About Us](${siteUrl}/about): Our 15+ year story, Vision, Mission, Core Values (Inzibat, Itqan, Akhlaq, Aman), Leadership`,
-    `- [Academics](${siteUrl}/academics): Crèche & Nursery, Primary, JSS & SSS curriculum, Pathway Finder, Boarding, STEM & Islamic Studies`,
-    `- [Admissions](${siteUrl}/admissions): 5-step process, on-site enquiry form, document checklist, sibling discounts & fee info`,
-    `- [Student Life](${siteUrl}/student-life): 11 clubs, Sports Houses (Blue, Red, Yellow), chronological daily boarding schedule & traditions`,
-    `- [Faculty & Leadership](${siteUrl}/faculty): Head of School welcome message & full 14-member leadership and teaching directory`,
-    `- [Photo Gallery](${siteUrl}/gallery): Authentic campus, classroom, mosque, sports, vocational & excursion photos`,
-    `- [News & Notices](${siteUrl}/news): School achievements, excursions, Recognize, Encourage, Reward (RER), Sports Fest & live ${sessionLabel} notices`,
+    `- [Home](${siteUrl}/): Overview, LEAMSP accreditation, inclusive support, safeguarding promise, academic wings, stats, testimonials`,
+    `- [About Us](${siteUrl}/about): Our 15+ year story, LEAMSP membership, Vision, Mission, Core Values (Inzibat, Itqan, Akhlaq, Aman), Safeguarding & Leadership`,
+    `- [Academics](${siteUrl}/academics): Crèche & Nursery, Primary, JSS & SSS curriculum, Inclusive & Dyslexia-Aware Support, Pathway Finder, Boarding, STEM & Islamic Studies`,
+    `- [Admissions](${siteUrl}/admissions): 5-step process, on-site enquiry form, document checklist, accessible fees, sibling discounts & morning campus visits`,
+    `- [Student Life](${siteUrl}/student-life): 11 clubs, 4 School Houses (Abu Bakr, Umar, Uthman & Ali), chronological daily boarding schedule & Annual RER traditions`,
+    `- [Faculty & Leadership](${siteUrl}/faculty): Head of School welcome message & full leadership and PGDE-trained teaching directory`,
+    `- [Photo Gallery](${siteUrl}/gallery): Authentic campus, classroom, mosque, sports, vocational & Lagos excursion photos`,
+    `- [News & Notices](${siteUrl}/news): Inclusive academic excellence, Annual Recognize, Encourage, Reward (RER), Sports Fest, Lagos Rail / Blue Line & Olumo Rock excursions & live ${sessionLabel} notices`,
     `- [Academic Calendar](${siteUrl}/calendar): ${sessionLabel} 3-term schedule, Islamic observances & .ics calendar downloads`,
-    `- [Contact Us](${siteUrl}/contact): Campus visit booking, fee enquiry, WhatsApp & directions in Ikotun, Lagos`,
+    `- [Contact Us](${siteUrl}/contact): Morning campus visit booking, fee enquiry, WhatsApp, Instagram, Facebook & directions in Ikotun, Lagos`,
     `- [Careers](${siteUrl}/careers): Open teaching & pastoral roles at Precious Sprouts Schools`,
     "",
     "## Printable Resources & Policies",
@@ -156,6 +166,21 @@ async function main() {
   const fullSections = [
     llmsSummary,
     "---",
+    "",
+    "## Honours, Accreditation & Verified Credentials",
+    ...(Array.isArray(honours)
+      ? honours.map((h) => `- **${h.title}** (${h.badge}): ${h.description}`)
+      : []),
+    "",
+    "## Safeguarding & Child Protection Promise",
+    ...(Array.isArray(safeguarding)
+      ? safeguarding.map((s) => `- **${s.title}:** ${s.description}`)
+      : []),
+    "",
+    "## Open Days & Community Programmes",
+    ...(Array.isArray(communityProgrammes)
+      ? communityProgrammes.map((c) => `- **${c.title}** (${c.badge}): ${c.description}`)
+      : []),
     "",
     "## Vision, Mission & Core Values",
     ...(visionMission
@@ -232,15 +257,15 @@ async function main() {
       ? teachingStaff.map((p) => `- **${p.name}** — ${p.role} (${p.levelScope})`)
       : []),
     "",
-    "## Student Clubs, Houses & Extracurriculars",
+    "## Student Clubs, 4 School Houses & Extracurriculars",
     ...(Array.isArray(clubs)
       ? clubs.map((c) => `- **${c.name}** (${c.category}): ${c.description}`)
       : []),
     ...(Array.isArray(houses) && houses.length > 0
       ? [
           "",
-          `- **School Sports Houses:** ${houses
-            .map((h) => `${h.name} (${h.motto})`)
+          `- **4 School Sports Houses:** ${houses
+            .map((h) => `${h.name} (${h.colorName} · ${h.motto})`)
             .join(" · ")}`,
         ]
       : []),
